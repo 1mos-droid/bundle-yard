@@ -17,7 +17,7 @@ export const icon = (name: string) =>
 /** Picks the colours. AT sells under two names, and each has its own. */
 export const net = (network: string) => (/big ?time/i.test(network) ? "bigtime" : networkFamily(network).toLowerCase() || "other");
 /** The same colours as --net in style.css. Phones paint the browser's own bar with it. */
-const PAINT: Record<string, string> = { mtn: "#ffcb05", telecel: "#d3001f", at: "#1d3fb0", bigtime: "#14286f", other: "#0a5c3c" };
+const PAINT: Record<string, string> = { mtn: "#ffc814", telecel: "#dc001e", at: "#2f62e6", bigtime: "#17358f", other: "#0b7446" };
 export const niceNetwork = (name: string) => name.replace(/^TELECEL/, "Telecel").replace(" - ", " ");
 export const nicePhone = (phone: string) => phone.replace(/^(\d{3})(\d{3})(\d{4})$/, "$1 $2 $3");
 const GMT = { timeZone: "Africa/Accra" } as const;
@@ -85,7 +85,8 @@ function shell(ctx: Context, title: string, attrs: Html, body: Html, head?: Html
 <meta name="description" content="Buy MTN, Telecel and AT data bundles in Ghana with mobile money or card. No account needed.">
 ${paint && html`<meta name="theme-color" content="${day?.paint ?? PAINT[paint]}">`}
 <link rel="icon" href="/public/icon.svg" type="image/svg+xml">
-<link rel="preload" href="/public/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/public/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/public/fonts/paytone-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${asset("style.css")}">
 <script src="${asset("app.js")}" defer></script>
 ${head}
@@ -109,7 +110,7 @@ export function publicPage(ctx: Context, title: string, body: Html, o: { store?:
   <div class="top-tools">${themeButton}<a class="only-small" href="/track">Track</a><button class="only-small" type="button" command="show-modal" commandfor="menu">Menu</button></div>
 </div></header>
 <main id="main">${body}</main>
-<footer class="foot"><div class="edge" aria-hidden="true"><i data-net="mtn"></i><i data-net="telecel"></i><i data-net="at"></i><i data-net="bigtime"></i></div><div class="wrap">
+<footer class="foot"><div class="awning" aria-hidden="true"></div><div class="wrap">
   <div><a class="brand" href="/">${wordmark}</a>
     <p>${store ? html`${store.store_name} sells through ${SITE_NAME}. ` : null}${SITE_NAME} is an independent reseller. Network names belong to their owners.</p></div>
   <nav aria-label="Buyers"><b>Buyers</b><a href="${front}">Buy data</a><a href="/track">Track an order</a></nav>
@@ -119,9 +120,47 @@ export function publicPage(ctx: Context, title: string, body: Html, o: { store?:
 </div></footer>`, o.head, store, paint);
 }
 
-/** A painted panel that says what the page is for, with the form below it, or beside it on wide screens. */
-export const split = (title: string, text: string, form: Html, sign?: Html) => html`<div class="split"><section class="paint"><div class="wrap"><h1>${title}</h1><p>${text}</p></div>${sign ?? html`<div class="art"></div>`}</section><div class="wrap">${form}</div></div>`;
+// The small pictures wait until they're near the screen. Their sizes keep their places free.
+const SMALL: Record<string, string> = { store: `width="1200" height="960"`, code: `width="800" height="720"`, ride: `width="800" height="720"`, home: `width="800" height="720"`, goat: `width="900" height="720"` };
+/** One of the drawn pictures. Phones get the small file of the wide ones. `later` leaves the loading to app.js. */
+export function picture(name: string, o: { wide?: boolean; later?: boolean; attrs?: Html } = {}) {
+  const src = o.later ? "data-src" : "src", set = o.later ? "data-srcset" : "srcset";
+  return html`<picture ${o.attrs}>${o.wide && new Html(`<source media="(min-width: 60rem)" ${set}="${asset(`yard/${name}.webp`)}">`)}${new Html(`<img ${src}="${asset(`yard/${name}${o.wide ? "-small" : ""}.webp`)}" alt="" decoding="async"${SMALL[name] ? ` loading="lazy" ${SMALL[name]}` : ""}>`)}</picture>`;
+}
+// Where the kiosk's sign is in each picture, in its pixels. art/yard.py prints the corners.
+const SIGNS = {
+  yard: { box: "0 0 1800 1200", x: 875, y: 516, turn: -1.6, wide: 440, high: 68 },
+  road: { box: "0 0 2000 900", x: 349, y: 289, turn: 0, wide: 370, high: 56 },
+  store: { box: "0 0 1200 960", x: 608, y: 240, turn: 0, wide: 480, high: 78 },
+};
+/** The letters on the sign. The pictures leave it blank, so a store can have its own name there, and a holiday its greeting. */
+const sign = (where: keyof typeof SIGNS, text: string) => {
+  const { box, x, y, turn, wide, high } = SIGNS[where];
+  return html`<svg class="sign" viewBox="${box}" aria-hidden="true"><text x="${x}" y="${y}" font-size="${Math.min(high, Math.round(wide / (text.length * 0.64)))}" transform="rotate(${turn} ${x} ${y})" data-sign data-wide="${wide}" data-high="${high}">${text}</text></svg>`;
+};
+/** The yard: plain in the network's colours, or dressed for the day. `views` are the networks a buyer can switch to here. */
+export function yard(o: { network?: string; views?: string[]; name?: string; pile?: string } = {}) {
+  const day = today(), on = o.network ? net(o.network) : "mtn";
+  return html`<div class="yard" aria-hidden="true"><div class="set">${day ? picture(day.id, { wide: true })
+    : [...new Set([on, ...(o.views ?? []).map(net)])].map((n) => picture(n, { wide: true, later: n !== on, attrs: html`data-view="${n}" ${n === on && html`class="on"`}` }))}
+    ${sign("yard", day?.greeting ?? o.name ?? SITE_NAME)}${o.pile && html`<img class="pile" data-heap src="${o.pile}" alt="">`}</div></div>`;
+}
+export const PILES = [2000, 5000, 10000, 25000];
+/** More data, more bundles in the yard: 1 to 5. */
+export const pile = (network: string, mb: number) => asset(`yard/pile-${net(network)}-${PILES.filter((top) => mb > top).length + 1}.webp`);
+export const storefront = (name: string) => html`<div class="storefront" aria-hidden="true">${picture("store")}${sign("store", name)}</div>`;
 
+/** The road an order takes, from the shop to the buyer's phone. The taxi is as far as the order is. */
+export const road = (stage: "none" | "paid" | "sent" | "done", o: { network: string; name?: string; live?: boolean; label?: string }) => html`
+<div class="road" data-stage="${stage}" ${o.live && html`data-moving`} aria-hidden="true">${picture("road")}${sign("road", o.name ?? SITE_NAME)}
+  <div class="taxi">${picture(`taxi-${net(o.network)}`)}</div>${o.label && html`<span class="label">${icon(stage === "done" ? "check" : "undo-2")}${o.label}</span>`}</div>`;
+
+/** A painted panel that says what the page is for, with the form below it, or beside it on wide screens. */
+export const split = (title: string, text: string, form: Html, art: Html) => html`<div class="split"><section class="paint"><div class="wrap"><h1>${title}</h1><p>${text}</p></div>${art}</section><div class="wrap">${form}</div></div>`;
+/** On a holiday, the yard stands in for the usual picture. */
+export const spot = (name: string) => today() ? yard() : html`<div class="spot" aria-hidden="true">${picture(name)}</div>`;
+
+const corner = (name: string) => (today() ? html`<div class="mini">${picture(`${today()!.id}-small`)}${sign("yard", name)}</div>` : storefront(name));
 /** Seller and admin pages: a side bar on wide screens, a tab bar at the thumb on phones. */
 export function appPage(ctx: Context, path: string, title: string, body: Html, lead?: Html | string) {
   const user = ctx.user!;
@@ -132,11 +171,12 @@ export function appPage(ctx: Context, path: string, title: string, body: Html, l
   <a class="brand" href="/">${wordmark}</a>
   <nav class="side-nav" aria-label="${user.role === "admin" ? "Admin" : "Store"}">${items.map(([href, text, name]) =>
     html`<a href="${href}" ${href === path && html`aria-current="page"`}>${icon(name)}<span>${text}</span></a>`)}</nav>
+  <div class="corner" aria-hidden="true">${corner(name)}</div>
   <div class="side-foot"><span class="avatar">${initials(name)}</span><div><b>${name}</b><small>${user.email}</small></div>
     <form method="post" action="/logout"><button class="icon-button" aria-label="Log out" title="Log out">${icon("log-out")}</button></form></div>
 </aside>
 <main id="main"><div class="app-head"><div><h1>${title}</h1>${lead && html`<p>${lead}</p>`}</div><div class="top-tools">${searchButton}${themeButton}
-  <button class="icon-button only-small" type="button" command="show-modal" commandfor="menu" aria-label="Menu">${icon("menu")}</button></div></div>
+  <button class="icon-button only-small" type="button" command="show-modal" commandfor="menu" aria-label="Menu">${icon("menu")}</button></div><div class="corner" aria-hidden="true">${corner(name)}</div></div>
 ${body}</main>${palette(user)}`);
 }
 
@@ -169,9 +209,6 @@ export const STATUS: Record<Order["status"], [label: string, tone: string]> = {
 };
 export const badge = (tone: string, label: string) => html`<span class="badge ${tone}">${label}</span>`;
 export const statusBadge = (o: Order) => badge(STATUS[o.status][1], STATUS[o.status][0]);
-
-/** A bar that fills as far as an order has come: with a colour, or with the picture of the day. */
-export const scene = (stage: "none" | "paid" | "sent" | "done", live = false, label?: string) => html`<div class="scene filling" data-stage="${stage}" ${live && html`data-moving`} aria-hidden="true"><div class="art"></div>${label && html`<span class="label">${label}</span>`}</div>`;
 
 export type Day = { day: string; total: number };
 /** Fills the gaps, so that days without sales still show. */

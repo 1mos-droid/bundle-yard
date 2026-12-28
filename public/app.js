@@ -130,26 +130,57 @@ if (shop) {
   const chosen = () => $("input[name=package]:checked", group());
   const size = (t) => `${t.dataset.amount}${t.dataset.unit}`;
 
+  /* The yard: bundles pile up as the size grows, and the kiosk is painted for the network. */
+  const wake = (view) => $$("[data-src], [data-srcset]", view).forEach((el) => {
+    for (const key of ["src", "srcset"]) if (el.dataset[key]) { el[key] = el.dataset[key]; delete el.dataset[key]; }
+  });
+  const views = $$("[data-view]", shop), pileNumber = (src) => +src.match(/-(\d)\.webp/)[1];
+  let wanted = "";
+  async function stack(src) {
+    const heap = $("[data-heap]", shop);
+    if (wanted === src || (!wanted && heap.getAttribute("src") === src)) return;
+    wanted = src;
+    const next = heap.cloneNode();
+    next.src = src;
+    try { await next.decode(); } catch { return; }
+    if (wanted !== src) return; // another size was picked meanwhile
+    const more = pileNumber(src) > pileNumber(heap.getAttribute("src"));
+    heap.replaceWith(next);
+    if (!calm) next.animate(more ? [{ translate: "0 -16%" }, { translate: "0 0", offset: .5, easing: "ease-out" }, { translate: "0 -2.5%", offset: .72, easing: "ease-in" }, { translate: "0 0" }] : [{ scale: "1 1.05" }, { scale: 1 }],
+      { duration: more ? 380 : 160, easing: "ease-in" });
+  }
+  async function dress(name) {
+    const view = views.find((v) => v.dataset.view === name);
+    if (!view) return; // a holiday has one look for every network
+    wake(view);
+    await $("img", view).decode().catch(() => {});
+    if (document.body.dataset.net === name) views.forEach((v) => v.classList.toggle("on", v === view));
+  }
+  // Fetch the other pictures once the page has settled, unless the person is saving data.
+  addEventListener("load", () => setTimeout(() => {
+    if (navigator.connection?.saveData) return;
+    views.forEach(wake);
+    new Set($$("input[data-pile]", group()).map((i) => i.dataset.pile)).forEach((src) => { new Image().src = src; });
+  }, 1200));
+
   function paint() {
     const t = chosen(), g = group();
-    $("[data-size]").dataset.long = t.dataset.amount.length;
-    roll($("[data-roll=size]"), t.dataset.amount);
-    roll($("[data-roll=price]"), t.dataset.price);
-    $("[data-size-unit]").textContent = t.dataset.unit;
     $("[data-rate]").textContent = t.dataset.rate;
     $("[data-net-name]").textContent = g.dataset.name;
     $("[data-bar-size]").textContent = `${size(t)} ${g.dataset.name}`;
     const open = "stock" in t.dataset;
     $("[data-pay]").disabled = !open;
     $("[data-pay-text]").textContent = open ? `Pay ${t.dataset.price}` : "Out of stock";
+    stack(t.dataset.pile);
   }
 
-  /* The tape. Pulling it picks the size under the cut, and picking a size any other way pulls the tape there. */
-  let aim = null; // the mark the tape is on its way to, so that the ones it passes aren't picked
+  /* The price tags. Swiping them picks the one in the middle, and picking one any other way brings it there. Wide screens show them all. */
+  let aim = null; // the tag that is on its way to the middle, so that the ones it passes aren't picked
   const pullOf = (mark) => mark.closest("[data-pull]");
   const place = (mark) => mark.offsetLeft + mark.offsetWidth / 2 - pullOf(mark).clientWidth / 2;
   function pullTo(input, behavior = calm ? "instant" : "smooth") {
     const mark = input.closest(".mark"), pull = pullOf(mark);
+    if (pull.scrollWidth <= pull.clientWidth) return;
     aim = Math.abs(pull.scrollLeft - place(mark)) > 1 ? mark : null;
     pull.scrollTo({ left: place(mark), behavior });
   }
@@ -169,7 +200,7 @@ if (shop) {
     for (const type of ["touchstart", "wheel"]) pull.addEventListener(type, () => { aim = null; }, { passive: true });
     // A mouse can't swipe, so let it drag.
     let from = null, moved = false;
-    pull.addEventListener("pointerdown", (e) => { moved = false; if (e.pointerType === "mouse" && !e.button) from = { x: e.clientX, left: pull.scrollLeft }; });
+    pull.addEventListener("pointerdown", (e) => { moved = false; if (e.pointerType === "mouse" && !e.button && pull.scrollWidth > pull.clientWidth) from = { x: e.clientX, left: pull.scrollLeft }; });
     addEventListener("pointermove", (e) => {
       if (!from || (!moved && Math.abs(e.clientX - from.x) < 5)) return;
       moved = true; aim = null;
@@ -200,6 +231,7 @@ if (shop) {
     next.checked = true;
     shop.elements.network.value = id;
     document.body.dataset.net = link.dataset.net;
+    dress(link.dataset.net);
     if (!document.documentElement.dataset.day) $("meta[name=theme-color]").content = getComputedStyle(link).getPropertyValue("--net");
     pullTo(next, "instant"); paint(); checkPhone();
   }
@@ -222,7 +254,7 @@ if (shop) {
   shop.noValidate = true; // the messages beside each field say more than the browser's own
 
   shop.addEventListener("change", (e) => { if (e.target.name === "package") { paint(); pullTo(e.target); } });
-  // A price in the full list pulls the tape to that bundle.
+  // A price in the full list picks that bundle.
   $$("[data-pick]").forEach((a) => a.addEventListener("click", (e) => {
     if (e.metaKey || e.ctrlKey || e.button) return;
     e.preventDefault(); $("#prices").close();
@@ -277,7 +309,7 @@ if (shop) {
   addEventListener("pageshow", () => { review.returnValue = ""; });
   review.addEventListener("close", () => { if (review.returnValue !== "yes") $("[data-pay]").focus(); });
 
-  // Coming back to this page, the browser restores the fields but not the tape.
+  // Coming back to this page, the browser restores the fields but not the tags' place.
   addEventListener("pageshow", () => { pullTo(chosen(), "instant"); paint(); checkPhone(); });
   pullTo(chosen(), "instant"); paint(); checkPhone();
 }
@@ -346,7 +378,9 @@ const slug = $("[data-slug]");
 if (slug) $("#store").addEventListener("input", (e) => {
   const name = e.target.value.trim();
   slug.textContent = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "your-store";
-  $("[data-store]").textContent = name || "Your store";
+  const sign = $("[data-sign]"), text = name || "Your store";
+  sign.textContent = text;
+  sign.setAttribute("font-size", Math.min(sign.dataset.high, Math.round(sign.dataset.wide / (text.length * 0.64))));
 });
 
 /* Search and status filters over lists. */

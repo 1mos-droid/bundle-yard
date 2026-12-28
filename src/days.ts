@@ -1,13 +1,13 @@
 import { getSetting, setSetting } from "./db.ts";
 import { DAY, now } from "./lib.ts";
 
-/** How the shop looks on public holidays. The pictures are in public/days, and style.css has the same colours. */
+/** How the shop looks on public holidays. art/ draws the pictures in public/yard, and style.css has the same colours. */
 export const LOOKS = {
-  newyear: ["New Year", "Happy New Year", "#241a57"], constitution: ["Constitution Day", "Happy Constitution Day", "#113b4a"],
-  independence: ["Independence Day", "Happy Independence Day", "#006b3f"], eid: ["Eid", "Eid Mubarak", "#0f4c5c"],
-  easter: ["Easter", "Happy Easter", "#6b3a9c"], mayday: ["May Day", "Happy May Day", "#b53a16"],
-  republic: ["Republic Day", "Happy Republic Day", "#1a1714"], founders: ["Founders' Day", "Happy Founders' Day", "#8c3413"],
-  farmers: ["Farmers' Day", "Happy Farmers' Day", "#2a5c22"], christmas: ["Christmas", "Merry Christmas", "#9c1420"],
+  newyear: ["New Year", "Happy New Year", "#1d1750"], constitution: ["Constitution Day", "Happy Constitution Day", "#1a7486"],
+  independence: ["Independence Day", "Happy Independence Day", "#0a7d44"], eid: ["Eid", "Eid Mubarak", "#17405f"],
+  easter: ["Easter", "Happy Easter", "#b48ae6"], mayday: ["May Day", "Happy May Day", "#ff7a35"],
+  republic: ["Republic Day", "Happy Republic Day", "#d2203a"], founders: ["Founders' Day", "Happy Founders' Day", "#e08a4a"],
+  farmers: ["Farmers' Day", "Happy Farmers' Day", "#9ccb4b"], christmas: ["Christmas", "Merry Christmas", "#0f6a45"],
 } as const;
 export type LookId = keyof typeof LOOKS;
 export type Look = { id: LookId; greeting: string; paint: string };
