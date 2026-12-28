@@ -7,6 +7,8 @@ export const PAYMENT_FEE_BPS = 195;
 const MIN_BUNDLE_MB = 100; // MTN AFA is listed as a 1MB "package" but is a registration service, not data
 /** Myztadata's own list also has MTN AFA, and networks it has retired by renaming them "INACTIVE ...". */
 const NOT_DATA = /^INACTIVE\b|\bAFA\b/i;
+/** MTN Mashup is data with minutes and texts. Next to plain data it would look like an odd size at a high price. */
+const WITH_MINUTES = /mash ?up|minute/i;
 
 export const markups = () => ({
   retail: Number(getSetting("retail_markup_bps") ?? 1000),
@@ -85,7 +87,7 @@ export async function syncCatalogue() {
         n.id, n.name, n.description, Number(n.active));
     run("UPDATE packages SET listed = 0, in_stock = 0");
     for (const p of packageRows)
-      if (known.has(p.networkId) && p.mb >= MIN_BUNDLE_MB && p.cost > 0)
+      if (known.has(p.networkId) && p.mb >= MIN_BUNDLE_MB && p.cost > 0 && !WITH_MINUTES.test(p.text))
         run(`INSERT INTO packages (id, network_id, mb, cost, in_stock) VALUES (?, ?, ?, ?, ?)
              ON CONFLICT DO UPDATE SET network_id = excluded.network_id, mb = excluded.mb, cost = excluded.cost,
                in_stock = excluded.in_stock, listed = 1`,

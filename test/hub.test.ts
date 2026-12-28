@@ -3,7 +3,7 @@ import { createHmac } from "node:crypto";
 
 // Stand-ins for both services. Each keeps just enough state to behave like the real API.
 const supplier = {
-  balance: "500.00", mode: "ok" as "ok" | "reject" | "down" | "drop",
+  balance: "500.00", mode: "ok" as "ok" | "reject" | "down" | "drop" | "duplicate", lookup: true,
   orders: new Map<string, { code: string; status: string }>(), calls: [] as any[], stock: "In Stock", cost: "10",
 };
 const pay = { paid: new Map<string, { amount: number; currency: string }>(), refunds: [] as string[], refundOk: true, amounts: new Map<string, number>() };
@@ -18,15 +18,18 @@ const fake = Bun.serve({ port: 0, async fetch(req) {
     { id: 1, network_id: 3, volume: 1, console_price: supplier.cost, status: supplier.stock },
     { id: 2, network_id: 2, volume: 10, console_price: "37", status: "In Stock" },
     { id: 9, network_id: 3, volume: 0.001, console_price: "10.5", status: "In Stock" },
-    { id: 12, network_id: 7, volume: 1, console_price: "4", status: "In Stock" }]);
+    { id: 12, network_id: 7, volume: 1, console_price: "4", status: "In Stock" },
+    { id: 13, network_id: 3, name: "MTN Mashup", description: "881 MTN minutes, 88 SMS", volume: 7.89, console_price: "103", status: "In Stock" },
+    { id: 14, network_id: 3, volume: 2, console_price: null, status: "In Stock" }]);
   if (path === "/m/check-console-balance") return Response.json({ userConsoleWalletBalance: supplier.balance });
   if (path === "/m/fetch-other-network-transaction") {
     const found = [...supplier.orders.values()].find((o) => o.code === body.transaction_id);
-    return found ? Response.json({ order_items: [{ status: found.status }] }) : Response.json({ message: "none" }, { status: 404 });
+    return found && supplier.lookup ? Response.json({ order_items: [{ status: found.status }] }) : Response.json({ message: "none" }, { status: 404 });
   }
   if (path === "/m/buy-other-package") {
     supplier.calls.push({ ...body, key: req.headers.get("idempotency-key") });
     if (supplier.mode === "reject") return Response.json({ success: false, message: "Insufficient balance." }, { status: 400 });
+    if (supplier.mode === "duplicate") return Response.json({ success: false, message: "Duplicate Order Code." }, { status: 409 });
     if (supplier.mode === "down") return new Response("bad gateway", { status: 502 });
     const old = supplier.orders.get(body.external_api_ref);
     const order = old ?? { code: `txn_${supplier.orders.size + 1}`, status: "PLACED" };
@@ -84,6 +87,13 @@ async function paidOrder(path = "/buy") {
   await orders.confirmPayment(ref);
   return ref;
 }
+/** Skips the checkout page, which takes 20 orders from one address and then asks for a break. */
+async function paidDirectly() {
+  const { order: { ref } } = await orders.createOrder({ packageId: 1, phone: "0240000000", email: "a@b.co", ported: false }, null);
+  pay.paid.set(ref, { amount: pay.amounts.get(ref)!, currency: "GHS" });
+  await orders.confirmPayment(ref);
+  return ref;
+}
 const event = (key: string, status: string) => {
   const body = JSON.stringify({ event: "console.order.updated", transaction_code: "txn_w", item: { external_api_ref: key, status } });
   const sign = (secret: string) => createHmac("sha256", secret).update(`1710000000.${body}`).digest("hex");
@@ -102,7 +112,7 @@ beforeAll(async () => {
   admin = sessionOf(await post("/login", { email: "boss@x.co", password: "password2" }));
 });
 beforeEach(() => {
-  supplier.mode = "ok"; supplier.calls.length = 0; pay.refundOk = true;
+  supplier.mode = "ok"; supplier.lookup = true; supplier.calls.length = 0; pay.refundOk = true;
   run("UPDATE orders SET status = 'expired', next_check_at = NULL WHERE status IN ('awaiting_payment','paid','processing')");
 });
 
@@ -119,7 +129,7 @@ test("phone numbers and money are parsed strictly", () => {
   for (const bad of ["-1", "1e5", "", "NaN", "1,000"]) expect(() => lib.toPesewas(bad)).toThrow();
 });
 
-test("catalogue leaves out AFA and retired networks, and paused networks can't be bought", async () => {
+test("catalogue leaves out AFA, minutes, unreadable prices and retired networks, and paused networks can't be bought", async () => {
   expect(catalogue.networks().map((n) => n.name)).toEqual(["MTN", "TELECEL"]);
   const list = catalogue.offers(null);
   expect(list.map((o) => [o.id, o.inStock, o.price])).toEqual([[1, true, 1100], [2, false, 4070]]);
@@ -239,6 +249,31 @@ test("an order the supplier never settles reaches an admin after a day, and can 
   expect(orders.findOrder(ref)!.status).toBe("failed");
   await event(`${ref}-1`, "DELIVERED")();
   expect(orders.findOrder(ref)!.status).toBe("delivered");
+});
+
+test("an order the supplier can't look up still reaches an admin after a day", async () => {
+  const ref = await paidDirectly(); await tick();
+  supplier.lookup = false;
+  await tick();
+  expect(orders.findOrder(ref)!.status).toBe("processing");
+  run("UPDATE orders SET paid_at = paid_at - ? WHERE ref = ?", 25 * lib.HOUR, ref);
+  await tick();
+  expect(orders.findOrder(ref)!.status).toBe("failed");
+});
+
+test("an unverified order goes to an admin at once, but never undoes a delivery", async () => {
+  const ref = await paidDirectly(); await tick();
+  await event(`${ref}-1`, "UNVERIFIED")();
+  expect(orders.findOrder(ref)).toMatchObject({ status: "failed", provider_status: "UNVERIFIED" });
+  await event(`${ref}-1`, "DELIVERED")(); await event(`${ref}-1`, "UNVERIFIED")();
+  expect(orders.findOrder(ref)!.status).toBe("delivered");
+});
+
+test("a duplicate is never sent again by itself", async () => {
+  const ref = await paidDirectly();
+  supplier.mode = "duplicate"; await tick(); await tick();
+  expect(supplier.calls).toHaveLength(1);
+  expect(orders.findOrder(ref)!.status).toBe("failed");
 });
 
 test("seller prices, profit, reversal and withdrawal all add up", async () => {

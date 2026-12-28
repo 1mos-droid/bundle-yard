@@ -23,10 +23,13 @@ function expectOk(path: string, res: Awaited<ReturnType<typeof call>>) {
   return res.data;
 }
 
+/** The documentation lists some of these words in one spelling and some not at all, so capitals don't count. */
+const is = (value: unknown, word: string) => String(value).trim().toLowerCase() === word.toLowerCase();
+
 export async function fetchNetworks() {
   const rows: any[] = expectOk("fetch-networks", await call("fetch-networks"));
   return rows.map((n) => ({
-    id: Number(n.id), name: String(n.name), description: String(n.description ?? ""), active: n.status === "ACTIVE",
+    id: Number(n.id), name: String(n.name), description: String(n.description ?? ""), active: is(n.status, "ACTIVE"),
   }));
 }
 
@@ -34,13 +37,21 @@ export async function fetchPackages() {
   const res = await call("fetch-data-packages");
   if (res.status === 404) return []; // documented as "No active packages found."
   const rows: any[] = expectOk("fetch-data-packages", res);
-  return rows.map((p) => ({
-    id: Number(p.id),
-    networkId: Number(p.network_id),
-    mb: Math.round(Number(p.volume) * 1000),
-    cost: toPesewas(p.console_price),
-    inStock: p.status === "In Stock",
-  }));
+  return rows.flatMap((p) => {
+    try {
+      return [{
+        id: Number(p.id),
+        networkId: Number(p.network_id),
+        text: `${p.name ?? ""} ${p.description ?? ""}`,
+        mb: Math.round(Number(p.volume) * 1000),
+        cost: toPesewas(p.console_price),
+        inStock: is(p.status, "In Stock"),
+      }];
+    } catch { // one unreadable price mustn't stop the others from updating
+      console.error(`Myztadata package ${p.id} left out: its price is ${p.console_price}`);
+      return [];
+    }
+  });
 }
 
 export async function fetchBalance(): Promise<number> {
@@ -71,7 +82,7 @@ export async function buy(o: { key: string; phone: string; networkId: number; mb
     const reason = `${res.status} ${res.data?.message ?? res.data?.error ?? "no message"}`;
     if (res.ok && res.data?.success === true && typeof res.data.transaction_code === "string")
       return { kind: "placed", code: res.data.transaction_code };
-    if (res.status === 400 && /duplicate/i.test(reason)) return { kind: "duplicate" };
+    if ([400, 409].includes(res.status) && /duplicate/i.test(reason)) return { kind: "duplicate" };
     // A conflict, timeout or server error doesn't tell us whether the order exists. 429 is safe to repeat later.
     if (res.ok || res.status >= 500 || [408, 409, 429].includes(res.status)) return { kind: "unknown", reason };
     return { kind: "rejected", reason };
