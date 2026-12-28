@@ -4,7 +4,7 @@
 //   bun demo/stage.ts            serve the shop on http://localhost:3000
 //   bun demo/stage.ts --window   and open it in a Chromium window, ready for Showrun
 //   bun demo/stage.ts --phone    the same, as a phone: its size, its sharpness, and a finger for a pointer.
-//                                Once the first order is delivered, it walks through some holidays
+//                                A little after the first payment, it walks through some holidays
 //   ... --day=christmas          dressed for a holiday, whatever today is. src/days.ts has the names
 import { createHmac } from "node:crypto";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
@@ -36,12 +36,14 @@ const services = Bun.serve({ port: 0, async fetch(req) {
   if (path === "/m/check-console-balance") return Response.json({ userConsoleWalletBalance: "1840.50" });
   if (path === "/m/buy-other-package") {
     const code = `txn_${body.external_api_ref}`;
-    setTimeout(() => delivered(body.external_api_ref, code), 2000);
+    // Orders go out every 4 seconds and the page first checks after 5, so this is always in time for it.
+    setTimeout(() => delivered(body.external_api_ref, code), 500);
     return Response.json({ success: true, transaction_code: code });
   }
   // Skips Paystack's page: the buyer comes straight back, and the payment counts as made.
   if (path === "/p/transaction/initialize") {
     paid.set(body.reference, body.amount);
+    if (show) { setTimeout(parade, 11_000, show); show = undefined; }
     return Response.json({ status: true, data: { authorization_url: `${BASE}/orders/${body.reference}` } });
   }
   if (path.startsWith("/p/transaction/verify/")) {
@@ -55,7 +57,6 @@ async function delivered(key: string, code: string) {
   const stamp = String(Math.floor(Date.now() / 1000));
   await fetch(`${BASE}/webhooks/myztadata`, { method: "POST", body, headers: {
     "x-myztadata-timestamp": stamp, "x-myztadata-signature": createHmac("sha256", SECRET).update(`${stamp}.${body}`).digest("hex") } });
-  if (show) { setTimeout(parade, 7500, show); show = undefined; }
 }
 
 let show: ((script: string) => void) | undefined;

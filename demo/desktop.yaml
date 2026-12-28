@@ -20,37 +20,37 @@ steps:
   - point at: Email for the receipt
   # 10GB
   - click:
-    at: 80.9% 36.5%
+    at: 80.6% 36.8%
     note: It is Independence Day. Pick a size, and that much is stacked outside.
   - wait: 1s
   # 50GB
   - click:
-    at: 87.2% 45.4%
+    at: 86.9% 45.7%
   - wait: 1.2s
   # Telecel
   - click:
-    at: 76.6% 12.9%
+    at: 76.3% 13.2%
     note: The counter keeps each network's colour, so nobody gets lost.
   - wait: 1.2s
   # MTN
   - click:
-    at: 68.1% 12.9%
+    at: 67.8% 13.2%
   # Send it to
   - click:
-    at: 79.3% 59.6%
+    at: 79% 59.9%
     note: Type the number to load.
   - type: "0240001234"
   # Email for the receipt
   - click:
-    at: 80.7% 71%
+    at: 80.4% 71.3%
   - type: buyer@example.com
   # Pay
   - click:
-    at: 85.8% 80.1%
+    at: 85.5% 80.4%
   - wait: 1.5s
   # Yes, pay now
   - click:
-    at: 57.2% 63%
+    at: 56.9% 63.3%
     note: Check the number once more, then pay.
   - wait: 11s
     note: A taxi takes the bundles to the phone.
@@ -58,19 +58,19 @@ steps:
   - chapter: Sell data
   # Sell data
   - click:
-    at: 83.9% 4.1%
+    at: 83.6% 4.4%
     note: Anyone can open a store.
   # Store name
   - click:
-    at: 78% 22.5%
+    at: 77.7% 22.8%
   - type: Kofi's Data
   - wait: 1.5s
   # Log in
   - click:
-    at: 90.3% 4.1%
+    at: 90% 4.4%
   # Email
   - click:
-    at: 78% 22.5%
+    at: 77.7% 22.8%
   - type: ama@example.com
   - press: Tab
   - type: demo-password

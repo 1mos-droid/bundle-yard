@@ -19,41 +19,41 @@ steps:
   - point at: Email for the receipt
   # The price tags
   - drag:
-    at: 88.3% 56.7%
-    to: 24% 56.7%
+    at: 88% 57%
+    to: 23.7% 57%
     note: An ordinary day. Swipe to a size, and that much is stacked outside.
   - wait: 1s
   - drag:
-    at: 88.3% 56.7%
-    to: 24% 56.7%
+    at: 88% 57%
+    to: 23.7% 57%
   - wait: 1.4s
   # Telecel
   - click:
-    at: 38.6% 15.1%
+    at: 38.3% 15.4%
     note: The kiosk is painted for each network.
   - wait: 1.2s
   # Send it to
   - click:
-    at: 40.3% 72.1%
+    at: 40% 72.4%
     note: Type the number to load.
   - type: "0240001234"
   - wait: 1.5s
   # Switch to MTN
   - click:
-    at: 24.8% 75.3%
+    at: 24.5% 75.6%
     note: A number on another network is caught before you pay.
   - wait: 1s
   # Email for the receipt
   - click:
-    at: 40.3% 72%
+    at: 40% 72.3%
   - type: buyer@example.com
   # Pay
   - click:
-    at: 75.1% 81%
+    at: 74.8% 81.3%
   - wait: 1.5s
   # Yes, pay now
   - click:
-    at: 70.5% 93.3%
+    at: 70.2% 93.6%
     note: Check the number once more, then pay.
   - wait: 8s
     note: A taxi takes the bundles to the phone.
