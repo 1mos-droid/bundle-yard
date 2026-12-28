@@ -12,11 +12,13 @@ const fake = Bun.serve({ port: 0, async fetch(req) {
   const path = new URL(req.url).pathname;
   const body: any = req.method === "GET" ? null : await req.json();
   if (path === "/m/fetch-networks") return Response.json([
-    { id: 3, name: "MTN", description: "90 Days", status: "ACTIVE" }, { id: 2, name: "TELECEL", description: null, status: "FROZEN" }]);
+    { id: 3, name: "MTN", description: "90 Days", status: "ACTIVE" }, { id: 2, name: "TELECEL", description: null, status: "FROZEN" },
+    { id: 5, name: "MTN AFA", description: null, status: "ACTIVE" }, { id: 7, name: "INACTIVE MTN XPRESS", description: null, status: "ACTIVE" }]);
   if (path === "/m/fetch-data-packages") return Response.json([
     { id: 1, network_id: 3, volume: 1, console_price: supplier.cost, status: supplier.stock },
     { id: 2, network_id: 2, volume: 10, console_price: "37", status: "In Stock" },
-    { id: 9, network_id: 3, volume: 0.001, console_price: "10.5", status: "In Stock" }]);
+    { id: 9, network_id: 3, volume: 0.001, console_price: "10.5", status: "In Stock" },
+    { id: 12, network_id: 7, volume: 1, console_price: "4", status: "In Stock" }]);
   if (path === "/m/check-console-balance") return Response.json({ userConsoleWalletBalance: supplier.balance });
   if (path === "/m/fetch-other-network-transaction") {
     const found = [...supplier.orders.values()].find((o) => o.code === body.transaction_id);
@@ -117,7 +119,8 @@ test("phone numbers and money are parsed strictly", () => {
   for (const bad of ["-1", "1e5", "", "NaN", "1,000"]) expect(() => lib.toPesewas(bad)).toThrow();
 });
 
-test("catalogue leaves out AFA and paused networks can't be bought", async () => {
+test("catalogue leaves out AFA and retired networks, and paused networks can't be bought", async () => {
+  expect(catalogue.networks().map((n) => n.name)).toEqual(["MTN", "TELECEL"]);
   const list = catalogue.offers(null);
   expect(list.map((o) => [o.id, o.inStock, o.price])).toEqual([[1, true, 1100], [2, false, 4070]]);
   expect((await post("/buy", { ...buyer, package: "2", phone: "0200000000" })).status).toBe(422);

@@ -5,6 +5,8 @@ import * as myzta from "./myzta.ts";
 /** Paystack Ghana's charge, in basis points of what the buyer pays. */
 export const PAYMENT_FEE_BPS = 195;
 const MIN_BUNDLE_MB = 100; // MTN AFA is listed as a 1MB "package" but is a registration service, not data
+/** Myztadata's own list also has MTN AFA, and networks it has retired by renaming them "INACTIVE ...". */
+const NOT_DATA = /^INACTIVE\b|\bAFA\b/i;
 
 export const markups = () => ({
   retail: Number(getSetting("retail_markup_bps") ?? 1000),
@@ -74,9 +76,10 @@ export function setSellerPrices(sellerId: number, prices: Map<number, number>) {
 
 export async function syncCatalogue() {
   const [networkRows, packageRows] = await Promise.all([myzta.fetchNetworks(), myzta.fetchPackages()]);
-  const known = new Set(networkRows.map((n) => n.id));
+  const sold = networkRows.filter((n) => !NOT_DATA.test(n.name));
+  const known = new Set(sold.map((n) => n.id));
   db.transaction(() => {
-    for (const n of networkRows)
+    for (const n of sold)
       run(`INSERT INTO networks (id, name, description, active) VALUES (?, ?, ?, ?)
            ON CONFLICT DO UPDATE SET name = excluded.name, description = excluded.description, active = excluded.active`,
         n.id, n.name, n.description, Number(n.active));

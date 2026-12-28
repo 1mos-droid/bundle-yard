@@ -18,7 +18,10 @@ export const icon = (name: string) =>
 export const net = (network: string) => (/big ?time/i.test(network) ? "bigtime" : networkFamily(network).toLowerCase() || "other");
 /** The same colours as --net in style.css. Phones paint the browser's own bar with it. */
 const PAINT: Record<string, string> = { mtn: "#ffc814", telecel: "#dc001e", at: "#2f62e6", bigtime: "#17358f", other: "#0b7446" };
-export const niceNetwork = (name: string) => name.replace(/^TELECEL/, "Telecel").replace(" - ", " ");
+export const niceNetwork = (name: string) =>
+  name.replace(/^TELECEL/, "Telecel").replace(" - ", " ").replace(/ishare/i, "iShare").replace("XPRESS", "Xpress");
+/** A network that nobody has drawn yet borrows MTN's pictures. */
+const drawn = (paint: string) => (paint === "other" ? "mtn" : paint);
 export const nicePhone = (phone: string) => phone.replace(/^(\d{3})(\d{3})(\d{4})$/, "$1 $2 $3");
 const GMT = { timeZone: "Africa/Accra" } as const;
 export const dateTime = (ms: number) =>
@@ -142,18 +145,18 @@ const sign = (where: keyof typeof SIGNS, text: string) => {
 export function yard(o: { network?: string; views?: string[]; name?: string; pile?: string } = {}) {
   const day = today(), on = o.network ? net(o.network) : "mtn";
   return html`<div class="yard" aria-hidden="true"><div class="set">${day ? picture(day.id, { wide: true })
-    : [...new Set([on, ...(o.views ?? []).map(net)])].map((n) => picture(n, { wide: true, later: n !== on, attrs: html`data-view="${n}" ${n === on && html`class="on"`}` }))}
+    : [...new Set([on, ...(o.views ?? []).map(net)])].map((n) => picture(drawn(n), { wide: true, later: n !== on, attrs: html`data-view="${n}" ${n === on && html`class="on"`}` }))}
     ${sign("yard", day?.greeting ?? o.name ?? SITE_NAME)}${o.pile && html`<img class="pile" data-heap src="${o.pile}" alt="">`}</div></div>`;
 }
 export const PILES = [2000, 5000, 10000, 25000];
 /** More data, more bundles in the yard: 1 to 5. */
-export const pile = (network: string, mb: number) => asset(`yard/pile-${net(network)}-${PILES.filter((top) => mb > top).length + 1}.webp`);
+export const pile = (network: string, mb: number) => asset(`yard/pile-${drawn(net(network))}-${PILES.filter((top) => mb > top).length + 1}.webp`);
 export const storefront = (name: string) => html`<div class="storefront" aria-hidden="true">${picture("store")}${sign("store", name)}</div>`;
 
 /** The road an order takes, from the shop to the buyer's phone. The taxi is as far as the order is. */
 export const road = (stage: "none" | "paid" | "sent" | "done", o: { network: string; name?: string; live?: boolean; label?: string }) => html`
 <div class="road" data-stage="${stage}" ${o.live && html`data-moving`} aria-hidden="true">${picture("road")}${sign("road", o.name ?? SITE_NAME)}
-  <div class="taxi">${picture(`taxi-${net(o.network)}`)}</div>${o.label && html`<span class="label">${icon(stage === "done" ? "check" : "undo-2")}${o.label}</span>`}</div>`;
+  <div class="taxi">${picture(`taxi-${drawn(net(o.network))}`)}</div>${o.label && html`<span class="label">${icon(stage === "done" ? "check" : "undo-2")}${o.label}</span>`}</div>`;
 
 /** A painted panel that says what the page is for, with the form below it, or beside it on wide screens. */
 export const split = (title: string, text: string, form: Html, art: Html) => html`<div class="split"><section class="paint"><div class="wrap"><h1>${title}</h1><p>${text}</p></div>${art}</section><div class="wrap">${form}</div></div>`;
