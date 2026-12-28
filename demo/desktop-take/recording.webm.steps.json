@@ -1,0 +1,589 @@
+{
+	"version": 2,
+	"target": {
+		"kind": "window",
+		"title": "Buy data | Bundle Yard",
+		"size": {
+			"width": 1280,
+			"height": 800
+		}
+	},
+	"steps": [
+		{
+			"id": "script-1",
+			"action": "chapter",
+			"note": "Buy data",
+			"startMs": 174,
+			"endMs": 174
+		},
+		{
+			"id": "script-2",
+			"action": "wait",
+			"startMs": 961,
+			"endMs": 1972
+		},
+		{
+			"id": "script-3",
+			"action": "move",
+			"label": "Email for the receipt",
+			"at": {
+				"cx": 0.4416015625,
+				"cy": 0.7725
+			},
+			"box": {
+				"x": 0.38828125,
+				"y": 0.76375,
+				"width": 0.106640625,
+				"height": 0.0175
+			},
+			"startMs": 3245,
+			"endMs": 3686
+		},
+		{
+			"id": "script-4",
+			"action": "drag",
+			"note": "It is Independence Day. Pull the tape to pick a size.",
+			"at": {
+				"cx": 0.72,
+				"cy": 0.52
+			},
+			"to": {
+				"cx": 0.4699999999999999,
+				"cy": 0.52
+			},
+			"startMs": 3886,
+			"endMs": 5207,
+			"pressMs": 4420
+		},
+		{
+			"id": "script-5",
+			"action": "wait",
+			"startMs": 5981,
+			"endMs": 6992
+		},
+		{
+			"id": "script-6",
+			"action": "click",
+			"note": "Networks keep their colours, so nobody gets lost.",
+			"label": "&y",
+			"count": 1,
+			"button": "left",
+			"at": {
+				"cx": 0.699,
+				"cy": 0.13
+			},
+			"box": {
+				"x": 0.6953125,
+				"y": 0.12875,
+				"width": 0.0140625,
+				"height": 0.0225
+			},
+			"near": {
+				"text": "Buy data",
+				"box": {
+					"x": 0.64140625,
+					"y": 0.03125,
+					"width": 0.04921875,
+					"height": 0.01875
+				}
+			},
+			"startMs": 7202,
+			"endMs": 7807,
+			"pressMs": 7733
+		},
+		{
+			"id": "script-7",
+			"action": "wait",
+			"startMs": 8497,
+			"endMs": 9510
+		},
+		{
+			"id": "script-8",
+			"action": "click",
+			"count": 1,
+			"button": "left",
+			"at": {
+				"cx": 0.592,
+				"cy": 0.13
+			},
+			"near": {
+				"text": "Buy data",
+				"box": {
+					"x": 0.64140625,
+					"y": 0.031875,
+					"width": 0.04921875,
+					"height": 0.018125
+				}
+			},
+			"startMs": 9834,
+			"endMs": 10304,
+			"pressMs": 10224
+		},
+		{
+			"id": "script-9",
+			"action": "click",
+			"note": "Type the number to load.",
+			"label": "024 000 0000",
+			"count": 1,
+			"button": "left",
+			"at": {
+				"cx": 0.189,
+				"cy": 0.815
+			},
+			"box": {
+				"x": 0.0515625,
+				"y": 0.8025,
+				"width": 0.14140625,
+				"height": 0.02375
+			},
+			"near": {
+				"text": "you@example.com",
+				"box": {
+					"x": 0.387890625,
+					"y": 0.8075,
+					"width": 0.112109375,
+					"height": 0.01875
+				}
+			},
+			"startMs": 11483,
+			"endMs": 12188,
+			"pressMs": 12118
+		},
+		{
+			"id": "script-10",
+			"action": "type",
+			"text": "0240001234",
+			"startMs": 12810,
+			"endMs": 13446,
+			"typedAt": {
+				"x": 0.046875,
+				"y": 0.795,
+				"width": 0.159375,
+				"height": 0.0375
+			}
+		},
+		{
+			"id": "script-11",
+			"action": "click",
+			"label": "you@example.con]",
+			"count": 1,
+			"button": "left",
+			"at": {
+				"cx": 0.5,
+				"cy": 0.815
+			},
+			"box": {
+				"x": 0.38828125,
+				"y": 0.80375,
+				"width": 0.114453125,
+				"height": 0.025
+			},
+			"near": {
+				"text": "024 000 1234",
+				"box": {
+					"x": 0.05078125,
+					"y": 0.80125,
+					"width": 0.1515625,
+					"height": 0.025625
+				}
+			},
+			"startMs": 14105,
+			"endMs": 14696,
+			"pressMs": 14626
+		},
+		{
+			"id": "script-12",
+			"action": "type",
+			"text": "buyer@example.com",
+			"startMs": 15318,
+			"endMs": 16376,
+			"typedAt": {
+				"x": 0.384375,
+				"y": 0.8025,
+				"width": 0.13125,
+				"height": 0.03
+			}
+		},
+		{
+			"id": "script-13",
+			"action": "click",
+			"label": "Pay GHZ42.90",
+			"count": 1,
+			"button": "left",
+			"at": {
+				"cx": 0.8379999999999999,
+				"cy": 0.805
+			},
+			"box": {
+				"x": 0.76875,
+				"y": 0.794375,
+				"width": 0.13828125,
+				"height": 0.024375
+			},
+			"near": {
+				"text": "buyer@example.cdm",
+				"box": {
+					"x": 0.38828125,
+					"y": 0.80375,
+					"width": 0.1234375,
+					"height": 0.0225
+				}
+			},
+			"startMs": 17065,
+			"endMs": 17677,
+			"pressMs": 17607
+		},
+		{
+			"id": "script-14",
+			"action": "wait",
+			"startMs": 18378,
+			"endMs": 19889
+		},
+		{
+			"id": "script-15",
+			"action": "click",
+			"note": "Check the number once more, then pay.",
+			"label": "Yes, PRY now",
+			"count": 1,
+			"button": "left",
+			"at": {
+				"cx": 0.569,
+				"cy": 0.652
+			},
+			"box": {
+				"x": 0.519140625,
+				"y": 0.6425,
+				"width": 0.09921875,
+				"height": 0.035
+			},
+			"near": {
+				"text": "Changeiit",
+				"box": {
+					"x": 0.3875,
+					"y": 0.64375,
+					"width": 0.05390625,
+					"height": 0.01875
+				}
+			},
+			"startMs": 20105,
+			"endMs": 20719,
+			"pressMs": 20639
+		},
+		{
+			"id": "script-16",
+			"action": "wait",
+			"note": "The picture fills in as the order moves.",
+			"startMs": 21418,
+			"endMs": 32430
+		},
+		{
+			"id": "script-17",
+			"action": "chapter",
+			"note": "Sell data",
+			"startMs": 32430,
+			"endMs": 32430
+		},
+		{
+			"id": "script-18",
+			"action": "click",
+			"note": "Anyone can open a store.",
+			"label": "Sell",
+			"count": 1,
+			"button": "left",
+			"at": {
+				"cx": 0.819,
+				"cy": 0.04
+			},
+			"box": {
+				"x": 0.7953125,
+				"y": 0.03125,
+				"width": 0.0203125,
+				"height": 0.015625
+			},
+			"near": {
+				"text": "Track order",
+				"box": {
+					"x": 0.7109375,
+					"y": 0.03125,
+					"width": 0.063671875,
+					"height": 0.015625
+				}
+			},
+			"startMs": 33125,
+			"endMs": 33797,
+			"pressMs": 33717
+		},
+		{
+			"id": "script-19",
+			"action": "click",
+			"label": "I",
+			"count": 1,
+			"button": "left",
+			"at": {
+				"cx": 0.7,
+				"cy": 0.229
+			},
+			"box": {
+				"x": 0.696875,
+				"y": 0.2175,
+				"width": 0.005859375,
+				"height": 0.0225
+			},
+			"near": {
+				"text": "Trem —",
+				"box": {
+					"x": 0.12265625,
+					"y": 0.22625,
+					"width": 0.0453125,
+					"height": 0.0375
+				}
+			},
+			"startMs": 34751,
+			"endMs": 35266,
+			"pressMs": 35194
+		},
+		{
+			"id": "script-20",
+			"action": "type",
+			"text": "Kofi's Data",
+			"startMs": 35887,
+			"endMs": 36588,
+			"typedAt": {
+				"x": 0.5484375,
+				"y": 0.2175,
+				"width": 0.065625,
+				"height": 0.0225
+			}
+		},
+		{
+			"id": "script-21",
+			"action": "wait",
+			"startMs": 37365,
+			"endMs": 38876
+		},
+		{
+			"id": "script-22",
+			"action": "click",
+			"label": "Login",
+			"count": 1,
+			"button": "left",
+			"at": {
+				"cx": 0.881,
+				"cy": 0.04
+			},
+			"box": {
+				"x": 0.864453125,
+				"y": 0.0325,
+				"width": 0.033203125,
+				"height": 0.0175
+			},
+			"near": {
+				"text": "Sell data",
+				"box": {
+					"x": 0.7953125,
+					"y": 0.03125,
+					"width": 0.0484375,
+					"height": 0.015625
+				}
+			},
+			"startMs": 39119,
+			"endMs": 39680,
+			"pressMs": 39598
+		},
+		{
+			"id": "script-23",
+			"action": "click",
+			"label": "I",
+			"count": 1,
+			"button": "left",
+			"at": {
+				"cx": 0.7,
+				"cy": 0.229
+			},
+			"box": {
+				"x": 0.696875,
+				"y": 0.2175,
+				"width": 0.005859375,
+				"height": 0.0225
+			},
+			"near": {
+				"text": "Email",
+				"box": {
+					"x": 0.55078125,
+					"y": 0.17375,
+					"width": 0.029296875,
+					"height": 0.014375
+				}
+			},
+			"startMs": 40641,
+			"endMs": 41199,
+			"pressMs": 41123
+		},
+		{
+			"id": "script-24",
+			"action": "type",
+			"text": "ama@example.com",
+			"startMs": 41825,
+			"endMs": 42775,
+			"typedAt": {
+				"x": 0.5484375,
+				"y": 0.2175,
+				"width": 0.121875,
+				"height": 0.0225
+			}
+		},
+		{
+			"id": "script-25",
+			"action": "keys",
+			"keys": "Tab",
+			"startMs": 43463,
+			"endMs": 43497
+		},
+		{
+			"id": "script-26",
+			"action": "type",
+			"text": "demo-password",
+			"startMs": 44189,
+			"endMs": 45017,
+			"typedAt": {
+				"x": 0.5484375,
+				"y": 0.33,
+				"width": 0.0703125,
+				"height": 0.0225
+			}
+		},
+		{
+			"id": "script-27",
+			"action": "keys",
+			"keys": "Enter",
+			"startMs": 45705,
+			"endMs": 45752
+		},
+		{
+			"id": "script-28",
+			"action": "wait",
+			"note": "Sellers see every sale and what they earned.",
+			"startMs": 46541,
+			"endMs": 49553
+		}
+	],
+	"labelsRead": true,
+	"still": [
+		{
+			"startMs": 0,
+			"endMs": 3276
+		},
+		{
+			"startMs": 3606,
+			"endMs": 3902
+		},
+		{
+			"startMs": 5350,
+			"endMs": 7234
+		},
+		{
+			"startMs": 8100,
+			"endMs": 9850
+		},
+		{
+			"startMs": 10600,
+			"endMs": 11500
+		},
+		{
+			"startMs": 12150,
+			"endMs": 12800
+		},
+		{
+			"startMs": 13400,
+			"endMs": 14115
+		},
+		{
+			"startMs": 14650,
+			"endMs": 15300
+		},
+		{
+			"startMs": 15950,
+			"endMs": 16250
+		},
+		{
+			"startMs": 16300,
+			"endMs": 17095
+		},
+		{
+			"startMs": 17850,
+			"endMs": 20134
+		},
+		{
+			"startMs": 21300,
+			"endMs": 21550
+		},
+		{
+			"startMs": 21600,
+			"endMs": 22350
+		},
+		{
+			"startMs": 22600,
+			"endMs": 23500
+		},
+		{
+			"startMs": 23800,
+			"endMs": 24550
+		},
+		{
+			"startMs": 24850,
+			"endMs": 25700
+		},
+		{
+			"startMs": 26650,
+			"endMs": 33150
+		},
+		{
+			"startMs": 34050,
+			"endMs": 34750
+		},
+		{
+			"startMs": 35200,
+			"endMs": 35900
+		},
+		{
+			"startMs": 36550,
+			"endMs": 39151
+		},
+		{
+			"startMs": 39800,
+			"endMs": 40650
+		},
+		{
+			"startMs": 41150,
+			"endMs": 41900
+		},
+		{
+			"startMs": 42350,
+			"endMs": 42600
+		},
+		{
+			"startMs": 42650,
+			"endMs": 43450
+		},
+		{
+			"startMs": 43500,
+			"endMs": 44550
+		},
+		{
+			"startMs": 44600,
+			"endMs": 44900
+		},
+		{
+			"startMs": 44950,
+			"endMs": 45700
+		},
+		{
+			"startMs": 45750,
+			"endMs": 46050
+		},
+		{
+			"startMs": 46200,
+			"endMs": 51050
+		}
+	]
+}

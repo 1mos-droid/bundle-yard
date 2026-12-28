@@ -2,6 +2,7 @@ import { join } from "node:path";
 import { BASE_URL, SITE_NAME, SUPPORT_WHATSAPP } from "../config.ts";
 import type { Order, User } from "../db.ts";
 import { Html, html } from "../html.ts";
+import { today } from "../days.ts";
 import { DAY, ghs, networkFamily, volume } from "../lib.ts";
 
 export type Flash = { kind: "ok" | "error"; text: string } | null;
@@ -13,7 +14,7 @@ export const asset = (name: string) =>
 export const icon = (name: string) =>
   html`<svg class="icon" aria-hidden="true"><use href="${asset("icons.svg")}#${name}"></use></svg>`;
 
-/** Picks the colours and the cloth. AT sells under two names, and each has its own cloth. */
+/** Picks the colours. AT sells under two names, and each has its own. */
 export const net = (network: string) => (/big ?time/i.test(network) ? "bigtime" : networkFamily(network).toLowerCase() || "other");
 /** The same colours as --net in style.css. Phones paint the browser's own bar with it. */
 const PAINT: Record<string, string> = { mtn: "#ffcb05", telecel: "#d3001f", at: "#1d3fb0", bigtime: "#14286f", other: "#0a5c3c" };
@@ -73,15 +74,16 @@ const toasts = (flash: Flash) => html`<div class="toasts" id="toasts">${flash &&
   <button class="icon-button" type="button" data-dismiss aria-label="Dismiss">${icon("x")}</button></div>`}</div>`;
 
 function shell(ctx: Context, title: string, attrs: Html, body: Html, head?: Html, store?: User | null, paint?: string) {
+  const day = today();
   const theme = ctx.theme === "dark" || ctx.theme === "light" ? ctx.theme : null;
   return html`<!doctype html>
-<html lang="en" ${theme && html`data-theme="${theme}"`}>
+<html lang="en" ${theme && html`data-theme="${theme}"`} ${day && html`data-day="${day.id}"`}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>${title}</title>
 <meta name="description" content="Buy MTN, Telecel and AT data bundles in Ghana with mobile money or card. No account needed.">
-${paint && html`<meta name="theme-color" content="${PAINT[paint]}">`}
+${paint && html`<meta name="theme-color" content="${day?.paint ?? PAINT[paint]}">`}
 <link rel="icon" href="/public/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/public/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${asset("style.css")}">
@@ -95,7 +97,7 @@ ${toasts(ctx.flash)}${menu(ctx.user, store)}
 </body></html>`;
 }
 
-/** Shop, order and sign-in pages. With `network`, the page is painted in that network's colour. */
+/** Shop, order and sign-in pages. With `network`, the page is painted in that network's colour, unless it's a holiday. */
 export function publicPage(ctx: Context, title: string, body: Html, o: { store?: User | null; network?: string; head?: Html } = {}) {
   const { user } = ctx;
   const { store } = o, paint = o.network ? net(o.network) : "other", front = store ? `/s/${store.slug}` : "/";
@@ -107,7 +109,7 @@ export function publicPage(ctx: Context, title: string, body: Html, o: { store?:
   <div class="top-tools">${themeButton}<a class="only-small" href="/track">Track</a><button class="only-small" type="button" command="show-modal" commandfor="menu">Menu</button></div>
 </div></header>
 <main id="main">${body}</main>
-<footer class="foot"><div class="bolts" aria-hidden="true"><i data-net="mtn"></i><i data-net="telecel"></i><i data-net="at"></i><i data-net="bigtime"></i></div><div class="wrap">
+<footer class="foot"><div class="edge" aria-hidden="true"><i data-net="mtn"></i><i data-net="telecel"></i><i data-net="at"></i><i data-net="bigtime"></i></div><div class="wrap">
   <div><a class="brand" href="/">${wordmark}</a>
     <p>${store ? html`${store.store_name} sells through ${SITE_NAME}. ` : null}${SITE_NAME} is an independent reseller. Network names belong to their owners.</p></div>
   <nav aria-label="Buyers"><b>Buyers</b><a href="${front}">Buy data</a><a href="/track">Track an order</a></nav>
@@ -118,7 +120,7 @@ export function publicPage(ctx: Context, title: string, body: Html, o: { store?:
 }
 
 /** A painted panel that says what the page is for, with the form below it, or beside it on wide screens. */
-export const split = (title: string, text: string, form: Html, sign?: Html) => html`<div class="split"><section class="paint"><div class="wrap"><h1>${title}</h1><p>${text}</p></div>${sign ?? html`<div class="cloth"></div>`}</section><div class="wrap">${form}</div></div>`;
+export const split = (title: string, text: string, form: Html, sign?: Html) => html`<div class="split"><section class="paint"><div class="wrap"><h1>${title}</h1><p>${text}</p></div>${sign ?? html`<div class="art"></div>`}</section><div class="wrap">${form}</div></div>`;
 
 /** Seller and admin pages: a side bar on wide screens, a tab bar at the thumb on phones. */
 export function appPage(ctx: Context, path: string, title: string, body: Html, lead?: Html | string) {
@@ -168,8 +170,8 @@ export const STATUS: Record<Order["status"], [label: string, tone: string]> = {
 export const badge = (tone: string, label: string) => html`<span class="badge ${tone}">${label}</span>`;
 export const statusBadge = (o: Order) => badge(STATUS[o.status][1], STATUS[o.status][0]);
 
-/** Cloth that is woven as far as an order has come. style.css knows the stages. */
-export const loom = (stage: "none" | "paid" | "sent" | "done", live = false, label?: string) => html`<div class="loom woven" data-stage="${stage}" ${live && html`data-weaving`} aria-hidden="true"><div class="cloth"></div>${label && html`<span class="label">${label}</span>`}</div>`;
+/** A bar that fills as far as an order has come: with a colour, or with the picture of the day. */
+export const scene = (stage: "none" | "paid" | "sent" | "done", live = false, label?: string) => html`<div class="scene filling" data-stage="${stage}" ${live && html`data-moving`} aria-hidden="true"><div class="art"></div>${label && html`<span class="label">${label}</span>`}</div>`;
 
 export type Day = { day: string; total: number };
 /** Fills the gaps, so that days without sales still show. */

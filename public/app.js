@@ -200,7 +200,7 @@ if (shop) {
     next.checked = true;
     shop.elements.network.value = id;
     document.body.dataset.net = link.dataset.net;
-    $("meta[name=theme-color]").content = getComputedStyle(link).getPropertyValue("--net");
+    if (!document.documentElement.dataset.day) $("meta[name=theme-color]").content = getComputedStyle(link).getPropertyValue("--net");
     pullTo(next, "instant"); paint(); checkPhone();
   }
   function checkPhone(final) {
@@ -208,12 +208,14 @@ if (shop) {
     $("[data-bar-to]").textContent = whole ? `to ${spaced(d)}` : "Type a number above";
     setField(phone, whole ? "ok" : final ? "bad" : "", "Enter all 10 digits, for example 024 000 0000.");
     const found = familyOf(d), wrong = whole && found !== group().dataset.family;
+    const news = wrong && mismatch.hidden;
     mismatch.hidden = !wrong;
     if (!wrong) { ported.checked = false; return whole; }
     $("[data-mismatch-text]").textContent = found ? `${spaced(d)} looks like ${{ MTN: "an MTN", TELECEL: "a Telecel", AT: "an AT" }[found]} number.` : "We don't recognise the start of this number.";
     const target = $$("fieldset[data-group]", shop).find((g) => g.dataset.family === found);
     jump.hidden = !target;
     if (target) { jump.textContent = `Switch to ${target.dataset.name}`; jump.onclick = () => { show(target.dataset.group); phone.focus(); }; }
+    if (news) mismatch.scrollIntoView({ block: "nearest", behavior: calm ? "instant" : "smooth" }); // the pay bar would cover it
     return ported.checked;
   }
   const checkEmail = (final) => { const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()); setField(email, ok || (!email.value && !final) ? "" : "bad", email.value ? "Check this email address. It needs an @ and a dot." : "Enter your email so we can send a receipt."); return ok; };

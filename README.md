@@ -3,9 +3,13 @@
 A data bundle shop for Ghana. Buyers pay with Paystack, bundles are delivered through the Myztadata Console API,
 and anyone can register to sell from their own store link at their own prices.
 
-[![Buying a bundle, then a seller's store](demo/demo.gif)](demo/demo.mp4)
+<p align="center"><a href="demo/phone.mp4"><img src="demo/phone.gif" width="320" alt="On a phone: pulling the tape to 20GB, paying, the order arriving, then the shop on six public holidays"></a></p>
 
-The shop in the demo has sample prices and skips Paystack's page. [Watch it as a video](demo/demo.mp4).
+On ordinary days the shop is plain. On Ghana's public holidays it changes to match. Here it is on a computer, on Independence Day:
+
+[![On a computer: buying a bundle on Independence Day, then a seller's store](demo/desktop.gif)](demo/desktop.mp4)
+
+The shop in the films has sample prices and skips Paystack's page. Watch them as videos: [phone](demo/phone.mp4), [computer](demo/desktop.mp4).
 
 ## Run it
 
@@ -23,7 +27,17 @@ bun run start
 To look around without any keys, run `bun demo/stage.ts`. It opens a shop with sample prices, orders and a seller, and prints the
 logins. Nothing in it is real, and it's gone when you stop it.
 
+Add `--day=christmas` to see it dressed for a holiday. The names are in `src/days.ts`.
+
 Set `SUPPORT_WHATSAPP` in `.env` to your own number to show a WhatsApp link on your shop. Seller stores show the seller's number.
+
+## Holidays
+
+The shop follows the calendar by itself: New Year, Constitution Day, Independence Day, Good Friday to Easter Monday, both Eids and
+Shaqq Day, May Day, Republic Day, Founders' Day, Farmers' Day, Christmas and Boxing Day. It changes at midnight in Ghana.
+
+Eid is worked out ahead, but the moon decides, so it can be a day out. The government also moves some holidays to a Friday or Monday.
+When that happens, choose the look for the day under Admin > Settings > Today's look. Your choice ends at midnight.
 
 ## How money moves
 
@@ -55,11 +69,11 @@ If a reply from Myztadata is lost, the order is retried with the same key, so it
 
 Orders go out one at a time, about 14 a minute, to stay inside Myztadata's limit of 20 requests a minute.
 
-## Making the demo again
+## Making the films again
 
-[Showrun](https://github.com/1mos-droid/showrun) plays `demo/demo.yaml` on a hidden screen and makes the GIF and the video.
+[Showrun](https://github.com/1mos-droid/showrun) plays `demo/phone.yaml` and `demo/desktop.yaml` on a hidden screen and makes the GIFs and the videos.
 With a built copy of it on Linux:
 
 ```sh
-demo/shoot.sh ../showrun
+demo/shoot.sh ../showrun          # or only one: demo/shoot.sh ../showrun phone
 ```

@@ -1,10 +1,11 @@
 import { PAYMENT_FEE_BPS, type Offer } from "../catalogue.ts";
 import { SITE_NAME } from "../config.ts";
 import type { Network, Order, User } from "../db.ts";
+import { today } from "../days.ts";
 import { html } from "../html.ts";
 import { cedis, ghs, networkFamily, volume } from "../lib.ts";
 import { MIN_WITHDRAWAL } from "../accounts.ts";
-import { attr, type Context, dateTime, empty, field, icon, loom, net, niceNetwork, nicePhone, notice, publicPage, sizeOf, split, statusBadge, support, time, whatsapp } from "./ui.ts";
+import { attr, type Context, dateTime, empty, field, icon, net, niceNetwork, nicePhone, notice, publicPage, scene, sizeOf, split, statusBadge, support, time, whatsapp } from "./ui.ts";
 
 export type CheckoutValues = { packageId?: number; phone?: string; email?: string; askPorted?: boolean };
 type ShopData = {
@@ -27,6 +28,7 @@ export function shop(ctx: Context, d: ShopData) {
   if (!current) return publicPage(ctx, "Buy data", html`<div class="wrap page">${empty("Bundles are loading",
     "We're waiting for the latest prices from the networks. Refresh this page in a minute.")}</div>`, { store: d.store });
 
+  const day = today();
   const suggest = (list: Offer[]) => {
     const pool = list.some((o) => o.inStock) ? list.filter((o) => o.inStock) : list;
     return pool.reduce((a, b) => (Math.abs(b.mb - 5000) < Math.abs(a.mb - 5000) ? b : a));
@@ -46,14 +48,14 @@ export function shop(ctx: Context, d: ShopData) {
       <div class="read"><p class="size" data-size data-long="${String(sizeOf(chosen.mb)[0]).length}" aria-hidden="true"><span data-roll="size">${sizeOf(chosen.mb)[0]}</span><i data-size-unit>${sizeOf(chosen.mb)[1]}</i></p>
         <div class="price"><div aria-hidden="true"><b data-roll="price">${ghs(chosen.price)}</b><small data-rate>${rate(chosen, current.list)}</small></div>
           <button class="text-button" type="button" command="show-modal" commandfor="prices">All prices</button></div></div></div>
-    ${groups.map((g) => html`<fieldset class="loom" data-group="${g.n.id}" data-name="${niceNetwork(g.n.name)}" data-family="${networkFamily(g.n.name)}" ${g !== current && html`hidden disabled`}>
+    ${groups.map((g) => html`<fieldset class="scene" data-group="${g.n.id}" data-name="${niceNetwork(g.n.name)}" data-family="${networkFamily(g.n.name)}" ${g !== current && html`hidden disabled`}>
       <legend class="sr">Size. Pull the tape or pick one</legend>
-      <div class="pull" data-pull><div class="cloth"></div><div class="tape">${g.list.map((o) => {
+      <div class="pull" data-pull><div class="art"></div><div class="tape">${g.list.map((o) => {
         const [amount, unit] = sizeOf(o.mb);
         return html`<label class="mark ${!o.inStock && "out"}"><input type="radio" name="package" value="${o.id}" required ${o === chosen && html`checked`}
           data-mb="${o.mb}" data-amount="${amount}" data-unit="${unit}" data-price="${ghs(o.price)}" data-rate="${rate(o, g.list)}" ${o.inStock && html`data-stock`}>
           <b>${amount}<span class="${unit === "GB" ? "sr" : ""}">${unit}</span></b><small>${cedis(o.price)}</small>${!o.inStock && html`<span class="sr">Out of stock</span>`}</label>`;
-      })}</div></div><i class="cut"></i></fieldset>`)}
+      })}</div></div><i class="cut"></i>${day && html`<p class="hail">${day.greeting}</p>`}</fieldset>`)}
   </section>
   <section class="send" id="checkout">
     ${d.error && notice("error", d.error)}
@@ -70,22 +72,22 @@ export function shop(ctx: Context, d: ShopData) {
     <button class="pay" data-pay ${!chosen.inStock && html`disabled`}><span data-pay-text>${chosen.inStock ? `Pay ${ghs(chosen.price)}` : "Out of stock"}</span></button></div>
 </form>
 
-<dialog id="review" class="sheet hemmed" closedby="any" aria-labelledby="review-t">
+<dialog id="review" class="sheet dressed" closedby="any" aria-labelledby="review-t">
   <h2 id="review-t">Is this the right number?</h2>
   <p class="review-phone" data-review-phone></p>
   <p>It gets <b data-review-bundle></b> on <b data-review-network></b> for <b data-review-price></b>. You pay on Paystack's page, and we never see your PIN or card number.</p>
   <div class="sheet-actions"><button type="button" class="button" command="close" commandfor="review">Change it</button><button type="button" class="pay" data-confirm>Yes, pay now</button></div>
 </dialog>
-<dialog id="prices" class="sheet hemmed" closedby="any" aria-label="All prices">${groups.map((g) => html`<div data-prices-of="${g.n.id}" ${g !== current && html`hidden`}>
+<dialog id="prices" class="sheet dressed" closedby="any" aria-label="All prices">${groups.map((g) => html`<div data-prices-of="${g.n.id}" ${g !== current && html`hidden`}>
   <div class="sheet-head"><h2>${niceNetwork(g.n.name)} prices</h2><button class="icon-button" type="button" command="close" commandfor="prices" aria-label="Close">${icon("x")}</button></div>
   ${g.n.description && html`<p>Validity: ${g.n.description}</p>`}
   <ul class="price-list">${g.list.map((o) => html`<li>${o.inStock ? html`<a href="${base}?network=${g.n.id}&bundle=${o.id}" data-pick="${o.id}"><b>${volume(o.mb)}</b><small>${rate(o, g.list)}</small><strong>${ghs(o.price)}</strong></a>`
     : html`<span><b>${volume(o.mb)}</b><small>Out of stock</small><s>${ghs(o.price)}</s></span>`}</li>`)}</ul></div>`)}</dialog>
 
 <section class="band stages"><div class="wrap"><h2>After you pay</h2></div><ol>
-  <li>${loom("paid")}<div class="wrap"><h3>Paid</h3><p>Your order page opens with a code. Keep it, it's how you find the order again.</p></div></li>
-  <li>${loom("sent")}<div class="wrap"><h3>Sent</h3><p>We place the bundle straight away. How fast it lands depends on the network that day.</p></div></li>
-  <li>${loom("done")}<div class="wrap"><h3>Delivered</h3><p>The network confirms it and the page tells you. If it can't deliver, we send it again or refund you.</p></div></li></ol></section>
+  <li>${scene("paid")}<div class="wrap"><h3>Paid</h3><p>Your order page opens with a code. Keep it, it's how you find the order again.</p></div></li>
+  <li>${scene("sent")}<div class="wrap"><h3>Sent</h3><p>We place the bundle straight away. How fast it lands depends on the network that day.</p></div></li>
+  <li>${scene("done")}<div class="wrap"><h3>Delivered</h3><p>The network confirms it and the page tells you. If it can't deliver, we send it again or refund you.</p></div></li></ol></section>
 ${!d.store && d.offers.length > 0 && calculator(d.offers)}
 <section class="wrap band faq"><h2>Questions</h2><div>
   ${faq("I typed the wrong number. Can you reverse it?", "No. Once the network has sent a bundle, nobody can take it back. That's why we show you the number once more before you pay.")}
@@ -154,7 +156,7 @@ export function orderPage(ctx: Context, o: Order, store: User | null, validity: 
   <section class="paint order"><div class="wrap">
     <h1>${title}</h1><p role="status">${text}</p>
     <div class="read"><p class="size" data-long="${String(amount).length}">${amount}<i>${unit}</i></p><div class="price"><b>${nicePhone(o.phone)}</b><small>${niceNetwork(o.network)}${validity && `, ${validity}`}</small></div></div></div>
-    ${loom(stage, live, o.status === "delivered" ? "Delivered" : o.status === "refunded" ? "Refunded" : undefined)}</section>
+    ${scene(stage, live, o.status === "delivered" ? "Delivered" : o.status === "refunded" ? "Refunded" : undefined)}</section>
   <section class="wrap order-sheet">
     <div>${tracker(steps(o))}
       ${o.status === "awaiting_payment" && o.payment_url && html`<a class="pay" href="${o.payment_url}">Pay ${ghs(o.price)}</a>`}</div>
