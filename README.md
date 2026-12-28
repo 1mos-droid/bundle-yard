@@ -3,6 +3,10 @@
 A data bundle shop for Ghana. Buyers pay with Paystack, bundles are delivered through the Myztadata Console API,
 and anyone can register to sell from their own store link at their own prices.
 
+[![Buying a bundle, then a seller's store](demo/demo.gif)](demo/demo.mp4)
+
+The shop in the demo has sample prices and skips Paystack's page. [Watch it as a video](demo/demo.mp4).
+
 ## Run it
 
 Needs [Bun](https://bun.sh).
@@ -15,6 +19,11 @@ bun run start
 ```
 
 `bun run test` and `bun run check` run the tests and the type check. The tests use stand-ins for both services and never spend money.
+
+To look around without any keys, run `bun demo/stage.ts`. It opens a shop with sample prices, orders and a seller, and prints the
+logins. Nothing in it is real, and it's gone when you stop it.
+
+Set `SUPPORT_WHATSAPP` in `.env` to your own number to show a WhatsApp link on your shop. Seller stores show the seller's number.
 
 ## How money moves
 
@@ -45,3 +54,12 @@ If a reply from Myztadata is lost, the order is retried with the same key, so it
 5. Back up the SQLite file (`DATABASE_PATH`) regularly. It holds every order and seller balance.
 
 Orders go out one at a time, about 14 a minute, to stay inside Myztadata's limit of 20 requests a minute.
+
+## Making the demo again
+
+[Showrun](https://github.com/1mos-droid/showrun) plays `demo/demo.yaml` on a hidden screen and makes the GIF and the video.
+With a built copy of it on Linux:
+
+```sh
+demo/shoot.sh ../showrun
+```

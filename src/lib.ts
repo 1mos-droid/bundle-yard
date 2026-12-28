@@ -13,7 +13,7 @@ export function toPesewas(value: unknown): number {
   return Math.round(Number(text) * 100);
 }
 export const cedis = (pesewas: number) => (pesewas / 100).toFixed(2);
-export const ghs = (pesewas: number) => `${pesewas < 0 ? "-" : ""}GHS ${cedis(Math.abs(pesewas))}`;
+export const ghs = (pesewas: number) => `${pesewas < 0 ? "-" : ""}GH₵${cedis(Math.abs(pesewas))}`;
 export const volume = (mb: number) => (mb >= 1000 ? `${mb / 1000}GB` : `${mb}MB`);
 
 /** Accepts 024 000 0000, 233240000000 or +233240000000 and returns 0240000000. */

@@ -1,0 +1,8 @@
+{
+  "version": 2,
+  "videoFileName": "recording.webm",
+  "webcamFileName": null,
+  "timeOffsetMs": 0,
+  "captureSourceKind": "window",
+  "hideOverlayCursorByDefault": true
+}
