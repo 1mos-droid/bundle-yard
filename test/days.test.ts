@@ -34,11 +34,18 @@ test("An admin's choice wins, but only until midnight", () => {
   expect(chosenToday()).toBeNull();
 });
 
-test("Every look has its picture and the same colour in the style sheet", async () => {
+test("Every look has its picture, small and large, and the same colour in the style sheet", async () => {
   const css = await Bun.file("public/style.css").text();
   for (const [id, [, , paint]] of Object.entries(LOOKS)) {
-    expect(css).toContain(`[data-day="${id}"] { --day: ${paint}; --art: url("days/${id}.svg");`);
-    expect(await Bun.file(`public/days/${id}.svg`).exists()).toBe(true);
+    expect(css).toContain(`[data-day="${id}"] { --day: ${paint}; }`);
+    for (const file of [id, `${id}-small`]) expect(await Bun.file(`public/yard/${file}.webp`).exists()).toBe(true);
   }
   expect(upcoming(3, Date.parse("2026-12-28")).map((d) => d.id)).toEqual(["newyear", "constitution", "independence"]);
+});
+
+test("Each network has its yard, its taxi and a pile for every size of order", async () => {
+  const names = ["mtn", "telecel", "bigtime", "at"].flatMap((net) =>
+    [net, `${net}-small`, `taxi-${net}`, ...[1, 2, 3, 4, 5].map((n) => `pile-${net}-${n}`)]);
+  for (const name of [...names, "road", "store", "code", "ride", "home", "goat"])
+    expect([name, await Bun.file(`public/yard/${name}.webp`).exists()]).toEqual([name, true]);
 });

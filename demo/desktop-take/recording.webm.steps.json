@@ -19,269 +19,325 @@
 		{
 			"id": "script-2",
 			"action": "wait",
-			"startMs": 961,
-			"endMs": 1972
+			"startMs": 723,
+			"endMs": 1734
 		},
 		{
 			"id": "script-3",
 			"action": "move",
 			"label": "Email for the receipt",
 			"at": {
-				"cx": 0.4416015625,
-				"cy": 0.7725
+				"cx": 0.7146484375,
+				"cy": 0.681875
 			},
 			"box": {
-				"x": 0.38828125,
-				"y": 0.76375,
-				"width": 0.106640625,
-				"height": 0.0175
+				"x": 0.665625,
+				"y": 0.67375,
+				"width": 0.098046875,
+				"height": 0.01625
 			},
-			"startMs": 3245,
-			"endMs": 3686
+			"startMs": 3943,
+			"endMs": 4433
 		},
 		{
-			"id": "script-4",
-			"action": "drag",
-			"note": "It is Independence Day. Pull the tape to pick a size.",
+			"id": "script-4+",
+			"action": "click",
+			"note": "It is Independence Day. Pick a size, and that much is stacked outside.",
+			"label": "42",
+			"count": 1,
+			"button": "left",
 			"at": {
-				"cx": 0.72,
-				"cy": 0.52
+				"cx": 0.8089999999999999,
+				"cy": 0.365
 			},
-			"to": {
-				"cx": 0.4699999999999999,
-				"cy": 0.52
+			"box": {
+				"x": 0.791796875,
+				"y": 0.37625,
+				"width": 0.012109375,
+				"height": 0.0125
 			},
-			"startMs": 3886,
-			"endMs": 5207,
-			"pressMs": 4420
+			"near": {
+				"text": "35.20",
+				"box": {
+					"x": 0.7296875,
+					"y": 0.37625,
+					"width": 0.028515625,
+					"height": 0.0125
+				}
+			},
+			"startMs": 4670,
+			"endMs": 5234,
+			"pressMs": 5157
 		},
 		{
 			"id": "script-5",
 			"action": "wait",
-			"startMs": 5981,
-			"endMs": 6992
+			"startMs": 5929,
+			"endMs": 6944
 		},
 		{
 			"id": "script-6",
 			"action": "click",
-			"note": "Networks keep their colours, so nobody gets lost.",
-			"label": "&y",
+			"label": "50cs",
 			"count": 1,
 			"button": "left",
 			"at": {
-				"cx": 0.699,
-				"cy": 0.13
+				"cx": 0.8720000000000001,
+				"cy": 0.45399999999999996
 			},
 			"box": {
-				"x": 0.6953125,
-				"y": 0.12875,
-				"width": 0.0140625,
-				"height": 0.0225
+				"x": 0.853125,
+				"y": 0.435625,
+				"width": 0.03203125,
+				"height": 0.02
 			},
 			"near": {
-				"text": "Buy data",
+				"text": "40cs",
 				"box": {
-					"x": 0.64140625,
-					"y": 0.03125,
-					"width": 0.04921875,
-					"height": 0.01875
+					"x": 0.78984375,
+					"y": 0.435625,
+					"width": 0.0328125,
+					"height": 0.02
 				}
 			},
-			"startMs": 7202,
-			"endMs": 7807,
-			"pressMs": 7733
+			"startMs": 9155,
+			"endMs": 9595,
+			"pressMs": 9520
 		},
 		{
 			"id": "script-7",
 			"action": "wait",
-			"startMs": 8497,
-			"endMs": 9510
+			"startMs": 10385,
+			"endMs": 11599
 		},
 		{
 			"id": "script-8",
 			"action": "click",
+			"note": "The counter keeps each network's colour, so nobody gets lost.",
+			"label": "Telecel",
 			"count": 1,
 			"button": "left",
 			"at": {
-				"cx": 0.592,
-				"cy": 0.13
+				"cx": 0.766,
+				"cy": 0.129
+			},
+			"box": {
+				"x": 0.74609375,
+				"y": 0.12625,
+				"width": 0.034375,
+				"height": 0.013125
 			},
 			"near": {
-				"text": "Buy data",
+				"text": "EI te",
 				"box": {
-					"x": 0.64140625,
-					"y": 0.031875,
-					"width": 0.04921875,
-					"height": 0.018125
+					"x": 0.26953125,
+					"y": 0.110625,
+					"width": 0.07265625,
+					"height": 0.051875
 				}
 			},
-			"startMs": 9834,
-			"endMs": 10304,
-			"pressMs": 10224
+			"startMs": 13806,
+			"endMs": 14427,
+			"pressMs": 14320
+		},
+		{
+			"id": "script-9+",
+			"action": "wait",
+			"startMs": 15089,
+			"endMs": 16303
+		},
+		{
+			"id": "script-10+",
+			"action": "click",
+			"label": "MTN",
+			"count": 1,
+			"button": "left",
+			"at": {
+				"cx": 0.681,
+				"cy": 0.129
+			},
+			"box": {
+				"x": 0.666015625,
+				"y": 0.12625,
+				"width": 0.023046875,
+				"height": 0.0125
+			},
+			"near": {
+				"text": "Telghel",
+				"box": {
+					"x": 0.74609375,
+					"y": 0.12375,
+					"width": 0.034375,
+					"height": 0.02875
+				}
+			},
+			"startMs": 16656,
+			"endMs": 17093,
+			"pressMs": 17018
 		},
 		{
 			"id": "script-9",
 			"action": "click",
 			"note": "Type the number to load.",
-			"label": "024 000 0000",
+			"label": "024 000 000(Q",
 			"count": 1,
 			"button": "left",
 			"at": {
-				"cx": 0.189,
-				"cy": 0.815
+				"cx": 0.7929999999999999,
+				"cy": 0.596
 			},
 			"box": {
-				"x": 0.0515625,
-				"y": 0.8025,
-				"width": 0.14140625,
-				"height": 0.02375
+				"x": 0.66796875,
+				"y": 0.581875,
+				"width": 0.12890625,
+				"height": 0.028125
 			},
 			"near": {
-				"text": "you@example.com",
+				"text": "Send itto",
 				"box": {
-					"x": 0.387890625,
-					"y": 0.8075,
-					"width": 0.112109375,
-					"height": 0.01875
+					"x": 0.665625,
+					"y": 0.55375,
+					"width": 0.0453125,
+					"height": 0.0125
 				}
 			},
-			"startMs": 11483,
-			"endMs": 12188,
-			"pressMs": 12118
+			"startMs": 18311,
+			"endMs": 18930,
+			"pressMs": 18852
 		},
 		{
 			"id": "script-10",
 			"action": "type",
 			"text": "0240001234",
-			"startMs": 12810,
-			"endMs": 13446,
+			"startMs": 19555,
+			"endMs": 20195,
 			"typedAt": {
-				"x": 0.046875,
-				"y": 0.795,
-				"width": 0.159375,
-				"height": 0.0375
-			}
-		},
-		{
-			"id": "script-11",
-			"action": "click",
-			"label": "you@example.con]",
-			"count": 1,
-			"button": "left",
-			"at": {
-				"cx": 0.5,
-				"cy": 0.815
-			},
-			"box": {
-				"x": 0.38828125,
-				"y": 0.80375,
-				"width": 0.114453125,
-				"height": 0.025
-			},
-			"near": {
-				"text": "024 000 1234",
-				"box": {
-					"x": 0.05078125,
-					"y": 0.80125,
-					"width": 0.1515625,
-					"height": 0.025625
-				}
-			},
-			"startMs": 14105,
-			"endMs": 14696,
-			"pressMs": 14626
-		},
-		{
-			"id": "script-12",
-			"action": "type",
-			"text": "buyer@example.com",
-			"startMs": 15318,
-			"endMs": 16376,
-			"typedAt": {
-				"x": 0.384375,
-				"y": 0.8025,
+				"x": 0.665625,
+				"y": 0.5775,
 				"width": 0.13125,
 				"height": 0.03
 			}
 		},
 		{
-			"id": "script-13",
+			"id": "script-11",
 			"action": "click",
-			"label": "Pay GHZ42.90",
+			"label": "I",
 			"count": 1,
 			"button": "left",
 			"at": {
-				"cx": 0.8379999999999999,
-				"cy": 0.805
+				"cx": 0.807,
+				"cy": 0.71
 			},
 			"box": {
-				"x": 0.76875,
-				"y": 0.794375,
-				"width": 0.13828125,
-				"height": 0.024375
+				"x": 0.80390625,
+				"y": 0.69875,
+				"width": 0.005859375,
+				"height": 0.0225
 			},
 			"near": {
-				"text": "buyer@example.cdm",
+				"text": "you@example.com",
 				"box": {
-					"x": 0.38828125,
-					"y": 0.80375,
-					"width": 0.1234375,
-					"height": 0.0225
+					"x": 0.6671875,
+					"y": 0.70625,
+					"width": 0.11640625,
+					"height": 0.019375
 				}
 			},
-			"startMs": 17065,
-			"endMs": 17677,
-			"pressMs": 17607
+			"startMs": 21030,
+			"endMs": 21470,
+			"pressMs": 21395
+		},
+		{
+			"id": "script-12",
+			"action": "type",
+			"text": "buyer@example.com",
+			"startMs": 22077,
+			"endMs": 23138,
+			"typedAt": {
+				"x": 0.665625,
+				"y": 0.705,
+				"width": 0.1359375,
+				"height": 0.0225
+			}
+		},
+		{
+			"id": "script-13",
+			"action": "click",
+			"label": "Pay GH(202.40",
+			"count": 1,
+			"button": "left",
+			"at": {
+				"cx": 0.858,
+				"cy": 0.801
+			},
+			"box": {
+				"x": 0.79453125,
+				"y": 0.78875,
+				"width": 0.120703125,
+				"height": 0.025
+			},
+			"near": {
+				"text": "to 024 000 1234",
+				"box": {
+					"x": 0.652734375,
+					"y": 0.80375,
+					"width": 0.086328125,
+					"height": 0.0125
+				}
+			},
+			"startMs": 23831,
+			"endMs": 24279,
+			"pressMs": 24205
 		},
 		{
 			"id": "script-14",
 			"action": "wait",
-			"startMs": 18378,
-			"endMs": 19889
+			"startMs": 25040,
+			"endMs": 26552
 		},
 		{
 			"id": "script-15",
 			"action": "click",
 			"note": "Check the number once more, then pay.",
-			"label": "Yes, PRY now",
+			"label": "Yes,",
 			"count": 1,
 			"button": "left",
 			"at": {
-				"cx": 0.569,
-				"cy": 0.652
+				"cx": 0.572,
+				"cy": 0.63
 			},
 			"box": {
-				"x": 0.519140625,
-				"y": 0.6425,
-				"width": 0.09921875,
-				"height": 0.035
+				"x": 0.528125,
+				"y": 0.62125,
+				"width": 0.02265625,
+				"height": 0.0175
 			},
 			"near": {
-				"text": "Changeiit",
+				"text": "it well.",
 				"box": {
-					"x": 0.3875,
-					"y": 0.64375,
-					"width": 0.05390625,
-					"height": 0.01875
+					"x": 0.701953125,
+					"y": 0.63125,
+					"width": 0.023828125,
+					"height": 0.01125
 				}
 			},
-			"startMs": 20105,
-			"endMs": 20719,
-			"pressMs": 20639
+			"startMs": 26758,
+			"endMs": 27370,
+			"pressMs": 27286
 		},
 		{
 			"id": "script-16",
 			"action": "wait",
-			"note": "The picture fills in as the order moves.",
-			"startMs": 21418,
-			"endMs": 32430
+			"note": "A taxi takes the bundles to the phone.",
+			"startMs": 28132,
+			"endMs": 39145
 		},
 		{
 			"id": "script-17",
 			"action": "chapter",
 			"note": "Sell data",
-			"startMs": 32430,
-			"endMs": 32430
+			"startMs": 39145,
+			"endMs": 39145
 		},
 		{
 			"id": "script-18",
@@ -291,27 +347,27 @@
 			"count": 1,
 			"button": "left",
 			"at": {
-				"cx": 0.819,
-				"cy": 0.04
+				"cx": 0.8390000000000001,
+				"cy": 0.04100000000000001
 			},
 			"box": {
-				"x": 0.7953125,
-				"y": 0.03125,
-				"width": 0.0203125,
+				"x": 0.810546875,
+				"y": 0.03625,
+				"width": 0.020703125,
 				"height": 0.015625
 			},
 			"near": {
 				"text": "Track order",
 				"box": {
-					"x": 0.7109375,
-					"y": 0.03125,
-					"width": 0.063671875,
+					"x": 0.7203125,
+					"y": 0.03625,
+					"width": 0.06953125,
 					"height": 0.015625
 				}
 			},
-			"startMs": 33125,
-			"endMs": 33797,
-			"pressMs": 33717
+			"startMs": 39824,
+			"endMs": 40491,
+			"pressMs": 40429
 		},
 		{
 			"id": "script-19",
@@ -320,46 +376,46 @@
 			"count": 1,
 			"button": "left",
 			"at": {
-				"cx": 0.7,
-				"cy": 0.229
+				"cx": 0.78,
+				"cy": 0.225
 			},
 			"box": {
-				"x": 0.696875,
-				"y": 0.2175,
+				"x": 0.7765625,
+				"y": 0.21375,
 				"width": 0.005859375,
 				"height": 0.0225
 			},
 			"near": {
-				"text": "Trem —",
+				"text": "It's free. You set the prices",
 				"box": {
-					"x": 0.12265625,
-					"y": 0.22625,
-					"width": 0.0453125,
-					"height": 0.0375
+					"x": 0.02578125,
+					"y": 0.221875,
+					"width": 0.15703125,
+					"height": 0.02
 				}
 			},
-			"startMs": 34751,
-			"endMs": 35266,
-			"pressMs": 35194
+			"startMs": 41503,
+			"endMs": 41988,
+			"pressMs": 41916
 		},
 		{
 			"id": "script-20",
 			"action": "type",
 			"text": "Kofi's Data",
-			"startMs": 35887,
-			"endMs": 36588,
+			"startMs": 42599,
+			"endMs": 43299,
 			"typedAt": {
-				"x": 0.5484375,
-				"y": 0.2175,
-				"width": 0.065625,
+				"x": 0.5953125,
+				"y": 0.21,
+				"width": 0.0703125,
 				"height": 0.0225
 			}
 		},
 		{
 			"id": "script-21",
 			"action": "wait",
-			"startMs": 37365,
-			"endMs": 38876
+			"startMs": 44153,
+			"endMs": 45665
 		},
 		{
 			"id": "script-22",
@@ -368,87 +424,80 @@
 			"count": 1,
 			"button": "left",
 			"at": {
-				"cx": 0.881,
-				"cy": 0.04
+				"cx": 0.9030000000000001,
+				"cy": 0.04100000000000001
 			},
 			"box": {
-				"x": 0.864453125,
-				"y": 0.0325,
-				"width": 0.033203125,
-				"height": 0.0175
+				"x": 0.882421875,
+				"y": 0.035625,
+				"width": 0.03515625,
+				"height": 0.02
 			},
 			"near": {
 				"text": "Sell data",
 				"box": {
-					"x": 0.7953125,
-					"y": 0.03125,
-					"width": 0.0484375,
+					"x": 0.810546875,
+					"y": 0.03625,
+					"width": 0.050390625,
 					"height": 0.015625
 				}
 			},
-			"startMs": 39119,
-			"endMs": 39680,
-			"pressMs": 39598
+			"startMs": 45847,
+			"endMs": 46367,
+			"pressMs": 46291
 		},
 		{
 			"id": "script-23",
 			"action": "click",
-			"label": "I",
 			"count": 1,
 			"button": "left",
 			"at": {
-				"cx": 0.7,
-				"cy": 0.229
-			},
-			"box": {
-				"x": 0.696875,
-				"y": 0.2175,
-				"width": 0.005859375,
-				"height": 0.0225
+				"cx": 0.78,
+				"cy": 0.225
 			},
 			"near": {
-				"text": "Email",
+				"text": "See your sales, change your",
 				"box": {
-					"x": 0.55078125,
-					"y": 0.17375,
-					"width": 0.029296875,
-					"height": 0.014375
+					"x": 0.02578125,
+					"y": 0.2225,
+					"width": 0.16640625,
+					"height": 0.02
 				}
 			},
-			"startMs": 40641,
-			"endMs": 41199,
-			"pressMs": 41123
+			"startMs": 47391,
+			"endMs": 47907,
+			"pressMs": 47835
 		},
 		{
 			"id": "script-24",
 			"action": "type",
 			"text": "ama@example.com",
-			"startMs": 41825,
-			"endMs": 42775,
+			"startMs": 48528,
+			"endMs": 49472,
 			"typedAt": {
-				"x": 0.5484375,
-				"y": 0.2175,
+				"x": 0.5953125,
+				"y": 0.21,
 				"width": 0.121875,
-				"height": 0.0225
+				"height": 0.03
 			}
 		},
 		{
 			"id": "script-25",
 			"action": "keys",
 			"keys": "Tab",
-			"startMs": 43463,
-			"endMs": 43497
+			"startMs": 50149,
+			"endMs": 50195
 		},
 		{
 			"id": "script-26",
 			"action": "type",
 			"text": "demo-password",
-			"startMs": 44189,
-			"endMs": 45017,
+			"startMs": 50874,
+			"endMs": 51692,
 			"typedAt": {
-				"x": 0.5484375,
-				"y": 0.33,
-				"width": 0.0703125,
+				"x": 0.5953125,
+				"y": 0.3225,
+				"width": 0.0984375,
 				"height": 0.0225
 			}
 		},
@@ -456,134 +505,229 @@
 			"id": "script-27",
 			"action": "keys",
 			"keys": "Enter",
-			"startMs": 45705,
-			"endMs": 45752
+			"startMs": 52371,
+			"endMs": 52413
 		},
 		{
 			"id": "script-28",
 			"action": "wait",
 			"note": "Sellers see every sale and what they earned.",
-			"startMs": 46541,
-			"endMs": 49553
+			"startMs": 53263,
+			"endMs": 56277
 		}
 	],
 	"labelsRead": true,
 	"still": [
 		{
 			"startMs": 0,
-			"endMs": 3276
+			"endMs": 3970
 		},
 		{
-			"startMs": 3606,
-			"endMs": 3902
+			"startMs": 4333,
+			"endMs": 4703
 		},
 		{
-			"startMs": 5350,
-			"endMs": 7234
+			"startMs": 5600,
+			"endMs": 9185
 		},
 		{
-			"startMs": 8100,
-			"endMs": 9850
+			"startMs": 9950,
+			"endMs": 13837
 		},
 		{
-			"startMs": 10600,
-			"endMs": 11500
+			"startMs": 14850,
+			"endMs": 16664
 		},
 		{
-			"startMs": 12150,
-			"endMs": 12800
+			"startMs": 17550,
+			"endMs": 18345
 		},
 		{
-			"startMs": 13400,
-			"endMs": 14115
+			"startMs": 18850,
+			"endMs": 19550
 		},
 		{
-			"startMs": 14650,
-			"endMs": 15300
+			"startMs": 20150,
+			"endMs": 21050
 		},
 		{
-			"startMs": 15950,
-			"endMs": 16250
+			"startMs": 21400,
+			"endMs": 22050
 		},
 		{
-			"startMs": 16300,
-			"endMs": 17095
+			"startMs": 23100,
+			"endMs": 23864
 		},
 		{
-			"startMs": 17850,
-			"endMs": 20134
-		},
-		{
-			"startMs": 21300,
-			"endMs": 21550
-		},
-		{
-			"startMs": 21600,
-			"endMs": 22350
-		},
-		{
-			"startMs": 22600,
-			"endMs": 23500
-		},
-		{
-			"startMs": 23800,
-			"endMs": 24550
-		},
-		{
-			"startMs": 24850,
-			"endMs": 25700
-		},
-		{
-			"startMs": 26650,
-			"endMs": 33150
+			"startMs": 24500,
+			"endMs": 26789
 		},
 		{
 			"startMs": 34050,
-			"endMs": 34750
+			"endMs": 39867
 		},
 		{
-			"startMs": 35200,
-			"endMs": 35900
+			"startMs": 40700,
+			"endMs": 41500
 		},
 		{
-			"startMs": 36550,
-			"endMs": 39151
-		},
-		{
-			"startMs": 39800,
-			"endMs": 40650
-		},
-		{
-			"startMs": 41150,
-			"endMs": 41900
-		},
-		{
-			"startMs": 42350,
+			"startMs": 41900,
 			"endMs": 42600
 		},
 		{
-			"startMs": 42650,
-			"endMs": 43450
+			"startMs": 43250,
+			"endMs": 45876
 		},
 		{
-			"startMs": 43500,
-			"endMs": 44550
+			"startMs": 46500,
+			"endMs": 47400
 		},
 		{
-			"startMs": 44600,
-			"endMs": 44900
+			"startMs": 47850,
+			"endMs": 48600
 		},
 		{
-			"startMs": 44950,
-			"endMs": 45700
+			"startMs": 48950,
+			"endMs": 49200
 		},
 		{
-			"startMs": 45750,
-			"endMs": 46050
+			"startMs": 49400,
+			"endMs": 50100
 		},
 		{
-			"startMs": 46200,
-			"endMs": 51050
+			"startMs": 50150,
+			"endMs": 51100
+		},
+		{
+			"startMs": 51150,
+			"endMs": 51400
+		},
+		{
+			"startMs": 51450,
+			"endMs": 52350
+		},
+		{
+			"startMs": 52750,
+			"endMs": 56550
 		}
-	]
+	],
+	"reshot": {
+		"from": "desktop",
+		"notes": [
+			{
+				"about": "steps",
+				"text": "18 of 19 steps are there again.",
+				"key": "stepsSome",
+				"vars": {
+					"done": 18,
+					"total": 19
+				}
+			},
+			{
+				"about": "steps",
+				"text": "This step is gone: Drag.",
+				"key": "stepGone",
+				"steps": {
+					"step": {
+						"id": "script-4",
+						"action": "drag",
+						"note": "It is Independence Day. Pull the tape to pick a size."
+					}
+				}
+			},
+			{
+				"about": "steps",
+				"text": "New step: Click “42”. It has no zoom and no note yet.",
+				"key": "stepNew",
+				"steps": {
+					"step": {
+						"id": "script-4+",
+						"action": "click",
+						"label": "42",
+						"button": "left",
+						"count": 1,
+						"note": "It is Independence Day. Pick a size, and that much is stacked outside."
+					}
+				},
+				"atMs": 5157
+			},
+			{
+				"about": "steps",
+				"text": "New step: Click “MTN”. It has no zoom and no note yet.",
+				"key": "stepNew",
+				"steps": {
+					"step": {
+						"id": "script-10+",
+						"action": "click",
+						"label": "MTN",
+						"button": "left",
+						"count": 1
+					}
+				},
+				"atMs": 17018
+			},
+			{
+				"about": "steps",
+				"text": "“&y” is called “50cs” now.",
+				"key": "renamed",
+				"vars": {
+					"was": "&y",
+					"is": "50cs"
+				},
+				"atMs": 9520
+			},
+			{
+				"about": "steps",
+				"text": "“024 000 0000” is called “024 000 000(Q” now.",
+				"key": "renamed",
+				"vars": {
+					"was": "024 000 0000",
+					"is": "024 000 000(Q"
+				},
+				"atMs": 18852
+			},
+			{
+				"about": "steps",
+				"text": "“you@example.con]” is called “I” now.",
+				"key": "renamed",
+				"vars": {
+					"was": "you@example.con]",
+					"is": "I"
+				},
+				"atMs": 21395
+			},
+			{
+				"about": "steps",
+				"text": "“Pay GHZ42.90” is called “Pay GH(202.40” now.",
+				"key": "renamed",
+				"vars": {
+					"was": "Pay GHZ42.90",
+					"is": "Pay GH(202.40"
+				},
+				"atMs": 24205
+			},
+			{
+				"about": "steps",
+				"text": "“Yes, PRY now” is called “Yes,” now.",
+				"key": "renamed",
+				"vars": {
+					"was": "Yes, PRY now",
+					"is": "Yes,"
+				},
+				"atMs": 27286
+			},
+			{
+				"about": "cut",
+				"text": "0.6 seconds of extra waiting are left out.",
+				"key": "waiting",
+				"vars": {
+					"seconds": 0.6
+				}
+			}
+		],
+		"lengthMs": {
+			"before": 35411,
+			"after": 37268
+		}
+	}
 }

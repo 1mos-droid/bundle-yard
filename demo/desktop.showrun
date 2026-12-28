@@ -129,89 +129,98 @@
       {
         "id": "clip-1",
         "startMs": 0,
-        "endMs": 3121,
-        "sourceStartMs": 2986,
+        "endMs": 2564,
+        "sourceStartMs": 3770,
         "speed": 1,
         "muted": false,
         "showSourceAudio": false
       },
       {
         "id": "clip-2",
-        "startMs": 3121,
-        "endMs": 5026,
-        "sourceStartMs": 7202,
+        "startMs": 2564,
+        "endMs": 4504,
+        "sourceStartMs": 9055,
         "speed": 1,
         "muted": false,
         "showSourceAudio": false
       },
       {
         "id": "clip-3",
-        "startMs": 5026,
-        "endMs": 5996,
-        "sourceStartMs": 9834,
+        "startMs": 4504,
+        "endMs": 6425,
+        "sourceStartMs": 13806,
         "speed": 1,
         "muted": false,
         "showSourceAudio": false
       },
       {
         "id": "clip-4",
-        "startMs": 5996,
-        "endMs": 11189,
-        "sourceStartMs": 11383,
+        "startMs": 6425,
+        "endMs": 7362,
+        "sourceStartMs": 16656,
         "speed": 1,
         "muted": false,
         "showSourceAudio": false
       },
       {
         "id": "clip-5",
-        "startMs": 11189,
-        "endMs": 13101,
-        "sourceStartMs": 17065,
+        "startMs": 7362,
+        "endMs": 12489,
+        "sourceStartMs": 18211,
         "speed": 1,
         "muted": false,
         "showSourceAudio": false
       },
       {
         "id": "clip-6",
-        "startMs": 13101,
-        "endMs": 16015,
-        "sourceStartMs": 20105,
+        "startMs": 12489,
+        "endMs": 14237,
+        "sourceStartMs": 23831,
         "speed": 1,
         "muted": false,
         "showSourceAudio": false
       },
       {
         "id": "clip-7",
-        "startMs": 16015,
-        "endMs": 19115,
-        "sourceStartMs": 25518,
+        "startMs": 14237,
+        "endMs": 16849,
+        "sourceStartMs": 26758,
         "speed": 1,
         "muted": false,
         "showSourceAudio": false
       },
       {
         "id": "clip-8",
-        "startMs": 19115,
-        "endMs": 24666,
-        "sourceStartMs": 33125,
+        "startMs": 16849,
+        "endMs": 21149,
+        "sourceStartMs": 31932,
         "speed": 1,
         "muted": false,
         "showSourceAudio": false
       },
       {
         "id": "clip-9",
-        "startMs": 24666,
-        "endMs": 31699,
-        "sourceStartMs": 39119,
+        "startMs": 21149,
+        "endMs": 26790,
+        "sourceStartMs": 39824,
         "speed": 1,
         "muted": false,
         "showSourceAudio": false
       },
       {
         "id": "clip-10",
-        "startMs": 31699,
-        "endMs": 35411,
-        "sourceStartMs": 46141,
+        "startMs": 26790,
+        "endMs": 33756,
+        "sourceStartMs": 45847,
+        "speed": 1,
+        "muted": false,
+        "showSourceAudio": false
+      },
+      {
+        "id": "clip-11",
+        "startMs": 33756,
+        "endMs": 37470,
+        "sourceStartMs": 52863,
         "speed": 1,
         "muted": false,
         "showSourceAudio": false
@@ -223,44 +232,44 @@
     "autoCaptions": [
       {
         "id": "note-1",
-        "startMs": 2986,
-        "endMs": 6107,
-        "text": "Independence Day. Pull the tape to pick a size."
+        "startMs": 3770,
+        "endMs": 10995,
+        "text": "Independence Day. More data, more bundles."
       },
       {
         "id": "note-2",
-        "startMs": 7402,
-        "endMs": 10804,
-        "text": "Networks keep their colours."
+        "startMs": 14006,
+        "endMs": 17593,
+        "text": "The counter keeps each network's colour."
       },
       {
         "id": "note-3",
-        "startMs": 11483,
-        "endMs": 16576,
+        "startMs": 18311,
+        "endMs": 23338,
         "text": "Type the number to load."
       },
       {
         "id": "note-4",
-        "startMs": 17907,
-        "endMs": 20639,
+        "startMs": 24505,
+        "endMs": 27286,
         "text": "Check the number once more, then pay."
       },
       {
         "id": "note-5",
-        "startMs": 21419,
-        "endMs": 28618,
-        "text": "The picture fills in as the order moves."
+        "startMs": 28070,
+        "endMs": 36232,
+        "text": "A taxi takes the bundles to the phone."
       },
       {
         "id": "note-6",
-        "startMs": 33997,
-        "endMs": 38676,
-        "text": "Anyone can open a store."
+        "startMs": 40691,
+        "endMs": 45465,
+        "text": "Anyone can open a store, with their name on the sign."
       },
       {
         "id": "note-7",
-        "startMs": 46241,
-        "endMs": 49853,
+        "startMs": 52963,
+        "endMs": 56577,
         "text": "Sellers see every sale and what they earned."
       }
     ],

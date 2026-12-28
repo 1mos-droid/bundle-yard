@@ -3,9 +3,9 @@
 A data bundle shop for Ghana. Buyers pay with Paystack, bundles are delivered through the Myztadata Console API,
 and anyone can register to sell from their own store link at their own prices.
 
-<p align="center"><a href="demo/phone.mp4"><img src="demo/phone.gif" width="320" alt="On a phone: pulling the tape to 20GB, paying, the order arriving, then the shop on six public holidays"></a></p>
+<p align="center"><a href="demo/phone.mp4"><img src="demo/phone.gif" width="320" alt="On a phone: bundles pile up in front of the kiosk as the size grows, a taxi takes the order to the phone, then the yard on six public holidays"></a></p>
 
-On ordinary days the shop is plain. On Ghana's public holidays it changes to match. Here it is on a computer, on Independence Day:
+On ordinary days the kiosk wears the network's colours. On Ghana's public holidays the yard is dressed for the day. Here it is on a computer, on Independence Day:
 
 [![On a computer: buying a bundle on Independence Day, then a seller's store](demo/desktop.gif)](demo/desktop.mp4)
 
@@ -38,6 +38,9 @@ Shaqq Day, May Day, Republic Day, Founders' Day, Farmers' Day, Christmas and Box
 
 Eid is worked out ahead, but the moon decides, so it can be a day out. The government also moves some holidays to a Friday or Monday.
 When that happens, choose the look for the day under Admin > Settings > Today's look. Your choice ends at midnight.
+
+The pictures are in `public/yard`, and nothing needs to be drawn to run the shop. To change one, edit the scenes in `art` and draw it
+again with Blender. `art/draw.sh` says how.
 
 ## How money moves
 

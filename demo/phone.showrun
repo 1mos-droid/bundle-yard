@@ -134,98 +134,107 @@
       {
         "id": "clip-1",
         "startMs": 0,
-        "endMs": 2883,
-        "sourceStartMs": 3613,
+        "endMs": 3093,
+        "sourceStartMs": 6136,
         "speed": 1,
         "muted": false,
         "showSourceAudio": false
       },
       {
         "id": "clip-2",
-        "startMs": 2883,
-        "endMs": 5190,
-        "sourceStartMs": 7717,
+        "startMs": 3093,
+        "endMs": 5942,
+        "sourceStartMs": 12229,
         "speed": 1,
         "muted": false,
         "showSourceAudio": false
       },
       {
         "id": "clip-3",
-        "startMs": 5190,
-        "endMs": 7122,
-        "sourceStartMs": 11319,
+        "startMs": 5942,
+        "endMs": 8124,
+        "sourceStartMs": 16255,
         "speed": 1,
         "muted": false,
         "showSourceAudio": false
       },
       {
         "id": "clip-4",
-        "startMs": 7122,
-        "endMs": 8146,
-        "sourceStartMs": 14126,
+        "startMs": 8124,
+        "endMs": 9155,
+        "sourceStartMs": 21180,
         "speed": 1,
         "muted": false,
         "showSourceAudio": false
       },
       {
         "id": "clip-5",
-        "startMs": 8146,
-        "endMs": 10781,
-        "sourceStartMs": 18894,
+        "startMs": 9155,
+        "endMs": 11798,
+        "sourceStartMs": 25929,
         "speed": 1,
         "muted": false,
         "showSourceAudio": false
       },
       {
         "id": "clip-6",
-        "startMs": 10781,
-        "endMs": 12270,
-        "sourceStartMs": 26025,
+        "startMs": 11798,
+        "endMs": 13297,
+        "sourceStartMs": 32943,
         "speed": 1,
         "muted": false,
         "showSourceAudio": false
       },
       {
         "id": "clip-7",
-        "startMs": 12270,
-        "endMs": 14624,
-        "sourceStartMs": 28647,
+        "startMs": 13297,
+        "endMs": 14134,
+        "sourceStartMs": 39372,
         "speed": 1,
         "muted": false,
         "showSourceAudio": false
       },
       {
         "id": "clip-8",
-        "startMs": 14624,
-        "endMs": 16501,
-        "sourceStartMs": 31496,
+        "startMs": 14134,
+        "endMs": 15508,
+        "sourceStartMs": 43930,
         "speed": 1,
         "muted": false,
         "showSourceAudio": false
       },
       {
         "id": "clip-9",
-        "startMs": 16501,
-        "endMs": 18691,
-        "sourceStartMs": 34599,
+        "startMs": 15508,
+        "endMs": 17394,
+        "sourceStartMs": 49155,
         "speed": 1,
         "muted": false,
         "showSourceAudio": false
       },
       {
         "id": "clip-10",
-        "startMs": 18691,
-        "endMs": 21291,
-        "sourceStartMs": 39685,
+        "startMs": 17394,
+        "endMs": 19430,
+        "sourceStartMs": 54078,
         "speed": 1,
         "muted": false,
         "showSourceAudio": false
       },
       {
         "id": "clip-11",
-        "startMs": 21291,
-        "endMs": 33891,
-        "sourceStartMs": 44535,
+        "startMs": 19430,
+        "endMs": 23830,
+        "sourceStartMs": 59546,
+        "speed": 1,
+        "muted": false,
+        "showSourceAudio": false
+      },
+      {
+        "id": "clip-12",
+        "startMs": 23830,
+        "endMs": 36430,
+        "sourceStartMs": 65746,
         "speed": 1,
         "muted": false,
         "showSourceAudio": false
@@ -237,44 +246,44 @@
     "autoCaptions": [
       {
         "id": "note-1",
-        "startMs": 3613,
-        "endMs": 10024,
-        "text": "Pull the tape to pick a size."
+        "startMs": 6136,
+        "endMs": 15078,
+        "text": "More data, more bundles."
       },
       {
         "id": "note-2",
-        "startMs": 11619,
-        "endMs": 13251,
-        "text": "Each network has its colour."
+        "startMs": 16555,
+        "endMs": 18437,
+        "text": "Each network has its kiosk."
       },
       {
         "id": "note-3",
-        "startMs": 14126,
-        "endMs": 19829,
+        "startMs": 21180,
+        "endMs": 26872,
         "text": "Type the number to load."
       },
       {
         "id": "note-4",
-        "startMs": 20129,
-        "endMs": 27314,
+        "startMs": 27172,
+        "endMs": 34242,
         "text": "Wrong network? It says so."
       },
       {
         "id": "note-5",
-        "startMs": 32300,
-        "endMs": 35011,
+        "startMs": 49958,
+        "endMs": 54532,
         "text": "One last look before you pay."
       },
       {
         "id": "note-6",
-        "startMs": 35789,
-        "endMs": 42285,
-        "text": "The bar fills as it moves."
+        "startMs": 55314,
+        "endMs": 63946,
+        "text": "A taxi brings it to the phone."
       },
       {
         "id": "note-7",
-        "startMs": 44635,
-        "endMs": 57135,
+        "startMs": 65846,
+        "endMs": 78346,
         "text": "On holidays, it dresses up."
       }
     ],

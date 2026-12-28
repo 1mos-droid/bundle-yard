@@ -77,14 +77,18 @@ function moveTo(id: number, status: Order["status"], fields: { providerStatus?: 
 const FAILED = ["FAILED", "CANCELLED", "REJECTED", "REFUNDED"];
 const DELIVERED = ["DELIVERED", "COMPLETED"];
 
-function applyProviderStatus(id: number, providerStatus: string) {
-  const order = byId(id)!;
+function applyProviderStatus(id: number, reported: string) {
+  const order = byId(id)!, providerStatus = reported.trim().toUpperCase();
   // Once a refund has begun, the money decision is made and the supplier's updates no longer change it.
   if (order.status === "refunding" || order.status === "refunded") return;
   if (DELIVERED.includes(providerStatus)) moveTo(id, "delivered", { providerStatus, note: null });
   else if (FAILED.includes(providerStatus)) moveTo(id, "failed", { providerStatus, note: `Myztadata reported ${providerStatus}.` });
-  // Updates can arrive late or out of order, so an in-progress status never undoes a final one.
-  else if (order.status === "paid" || order.status === "processing") moveTo(id, "processing", { providerStatus });
+  // Updates can arrive late or out of order, so nothing below undoes a final status.
+  else if (order.status !== "paid" && order.status !== "processing") return;
+  // Myztadata has a way to claim these back, but doesn't say what the word means or whether the bundle arrived.
+  else if (providerStatus === "UNVERIFIED")
+    moveTo(id, "failed", { providerStatus, note: "Myztadata marked this order UNVERIFIED. Check it there before you retry or refund." });
+  else moveTo(id, "processing", { providerStatus });
 }
 
 export function handleProviderEvent(event: any) {
@@ -134,7 +138,8 @@ async function pollNext() {
   const order = due("processing", "AND provider_code IS NOT NULL");
   if (!order) return;
   backOff(order, MINUTE / 2, 15 * MINUTE);
-  const status = await myzta.fetchOrderStatus(order.provider_code!);
+  // A lookup that keeps failing must still reach the 24-hour limit below.
+  const status = await myzta.fetchOrderStatus(order.provider_code!).catch((error) => { console.error(error); return null; });
   if (status) applyProviderStatus(order.id, status);
   // Bring in an admin when the supplier never settles it. A later delivery update still completes the order.
   if (byId(order.id)!.status === "processing" && now() - (order.paid_at ?? 0) > DAY)
