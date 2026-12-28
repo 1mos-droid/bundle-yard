@@ -132,33 +132,80 @@ if (shop) {
 
   function paint() {
     const t = chosen(), g = group();
+    $("[data-size]").dataset.long = t.dataset.amount.length;
     roll($("[data-roll=size]"), t.dataset.amount);
     roll($("[data-roll=price]"), t.dataset.price);
-    $("[data-sim-unit]").textContent = t.dataset.unit;
-    $("[data-sim-net]").textContent = $("[data-net-name]").textContent = g.dataset.name;
-    $("[data-bar-size]").textContent = size(t);
-    $("[data-bar-price]").textContent = t.dataset.price;
+    $("[data-size-unit]").textContent = t.dataset.unit;
+    $("[data-rate]").textContent = t.dataset.rate;
+    $("[data-net-name]").textContent = g.dataset.name;
+    $("[data-bar-size]").textContent = `${size(t)} ${g.dataset.name}`;
     const open = "stock" in t.dataset;
     $("[data-pay]").disabled = !open;
-    $("[data-pay-text]").textContent = open ? `Pay ${t.dataset.price}` : "Out of stock right now";
+    $("[data-pay-text]").textContent = open ? `Pay ${t.dataset.price}` : "Out of stock";
   }
+
+  /* The tape. Pulling it picks the size under the cut, and picking a size any other way pulls the tape there. */
+  let aim = null; // the mark the tape is on its way to, so that the ones it passes aren't picked
+  const pullOf = (mark) => mark.closest("[data-pull]");
+  const place = (mark) => mark.offsetLeft + mark.offsetWidth / 2 - pullOf(mark).clientWidth / 2;
+  function pullTo(input, behavior = calm ? "instant" : "smooth") {
+    const mark = input.closest(".mark"), pull = pullOf(mark);
+    aim = Math.abs(pull.scrollLeft - place(mark)) > 1 ? mark : null;
+    pull.scrollTo({ left: place(mark), behavior });
+  }
+  $$("[data-pull]", shop).forEach((pull) => {
+    const marks = $$(".mark", pull);
+    const nearest = () => marks.reduce((a, b) => (Math.abs(place(b) - pull.scrollLeft) < Math.abs(place(a) - pull.scrollLeft) ? b : a));
+    pull.addEventListener("scroll", () => {
+      if (pull.closest("[hidden]")) return;
+      if (aim) { if (Math.abs(place(aim) - pull.scrollLeft) < 2) aim = null; return; }
+      const input = $("input", nearest());
+      if (input.checked) return;
+      input.checked = true;
+      navigator.vibrate?.(6); // a small click for each size, on phones that can
+      paint();
+    }, { passive: true });
+    pull.addEventListener("scrollend", () => { aim = null; });
+    for (const type of ["touchstart", "wheel"]) pull.addEventListener(type, () => { aim = null; }, { passive: true });
+    // A mouse can't swipe, so let it drag.
+    let from = null, moved = false;
+    pull.addEventListener("pointerdown", (e) => { moved = false; if (e.pointerType === "mouse" && !e.button) from = { x: e.clientX, left: pull.scrollLeft }; });
+    addEventListener("pointermove", (e) => {
+      if (!from || (!moved && Math.abs(e.clientX - from.x) < 5)) return;
+      moved = true; aim = null;
+      pull.classList.add("held");
+      pull.scrollLeft = from.left + from.x - e.clientX;
+    });
+    addEventListener("pointerup", () => {
+      if (from && moved) { const input = $("input", nearest()); pullTo(input); setTimeout(() => pull.classList.remove("held"), calm ? 0 : 350); }
+      from = null;
+    });
+    pull.addEventListener("click", (e) => { if (moved && e.detail) e.preventDefault(); }, true);
+    pull.addEventListener("dragstart", (e) => e.preventDefault());
+  });
+  let width = innerWidth;
+  addEventListener("resize", () => { if (innerWidth !== width) { width = innerWidth; pullTo(chosen(), "instant"); } });
+
   function show(id) {
     const link = $(`[data-network="${id}"]`);
     if (!link || link.hasAttribute("aria-current")) return;
     const mb = +chosen().dataset.mb;
     $$("[data-network]").forEach((a) => a === link ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
     $$("[data-group]", shop).forEach((g) => { g.hidden = g.disabled = g.dataset.group !== id; });
+    $$("[data-shut]", shop).forEach((n) => { n.hidden = n.dataset.shut !== id; });
+    $$("[data-prices-of]").forEach((l) => { l.hidden = l.dataset.pricesOf !== id; });
     // Radios share one group across networks, so carry the choice over to the closest size here.
     const tiles = $$("input[name=package]", group()), pool = tiles.some((t) => "stock" in t.dataset) ? tiles.filter((t) => "stock" in t.dataset) : tiles;
-    pool.reduce((a, b) => (Math.abs(b.dataset.mb - mb) < Math.abs(a.dataset.mb - mb) ? b : a)).checked = true;
+    const next = pool.reduce((a, b) => (Math.abs(b.dataset.mb - mb) < Math.abs(a.dataset.mb - mb) ? b : a));
+    next.checked = true;
     shop.elements.network.value = id;
-    document.body.dataset.net = $("[data-sim]").dataset.net = link.dataset.netOf;
-    link.scrollIntoView({ block: "nearest", inline: "center", behavior: "instant" });
-    paint(); checkPhone();
+    document.body.dataset.net = link.dataset.net;
+    $("meta[name=theme-color]").content = getComputedStyle(link).getPropertyValue("--net");
+    pullTo(next, "instant"); paint(); checkPhone();
   }
   function checkPhone(final) {
     const d = digitsOf(phone.value), whole = /^0[25]\d{8}$/.test(d);
-    $("[data-sim-phone]").textContent = d ? spaced(d.padEnd(10, "•").slice(0, 10)) : "0•• ••• ••••";
+    $("[data-bar-to]").textContent = whole ? `to ${spaced(d)}` : "Type a number above";
     setField(phone, whole ? "ok" : final ? "bad" : "", "Enter all 10 digits, for example 024 000 0000.");
     const found = familyOf(d), wrong = whole && found !== group().dataset.family;
     mismatch.hidden = !wrong;
@@ -172,13 +219,13 @@ if (shop) {
   const checkEmail = (final) => { const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()); setField(email, ok || (!email.value && !final) ? "" : "bad", email.value ? "Check this email address. It needs an @ and a dot." : "Enter your email so we can send a receipt."); return ok; };
   shop.noValidate = true; // the messages beside each field say more than the browser's own
 
-  shop.addEventListener("change", (e) => { if (e.target.name === "package") paint(); });
-  // A price in the full list picks that bundle at the counter.
+  shop.addEventListener("change", (e) => { if (e.target.name === "package") { paint(); pullTo(e.target); } });
+  // A price in the full list pulls the tape to that bundle.
   $$("[data-pick]").forEach((a) => a.addEventListener("click", (e) => {
     if (e.metaKey || e.ctrlKey || e.button) return;
-    e.preventDefault(); show(a.dataset.of);
-    $(`input[name=package][value="${a.dataset.pick}"]`).checked = true;
-    paint(); shop.scrollIntoView(); phone.focus({ preventScroll: true });
+    e.preventDefault(); $("#prices").close();
+    const input = $(`input[value="${a.dataset.pick}"]`, group());
+    input.checked = true; paint(); pullTo(input);
   }));
   $$("[data-network]").forEach((a) => a.addEventListener("click", (e) => {
     if (e.metaKey || e.ctrlKey || e.button) return;
@@ -228,14 +275,9 @@ if (shop) {
   addEventListener("pageshow", () => { review.returnValue = ""; });
   review.addEventListener("close", () => { if (review.returnValue !== "yes") $("[data-pay]").focus(); });
 
-  /* On phones, a bar keeps the choice in view until the real button is on screen. */
-  const bar = $(".buy-bar"), seen = new Map();
-  const watch = new IntersectionObserver((entries) => {
-    entries.forEach((x) => seen.set(x.target, x.isIntersecting));
-    bar.classList.toggle("show", ![...seen.values()].some(Boolean) && scrollY < shop.offsetHeight - 200);
-  });
-  [$("[data-pay]"), $("#phone"), $(".nets")].forEach((el) => watch.observe(el));
-  paint(); checkPhone();
+  // Coming back to this page, the browser restores the fields but not the tape.
+  addEventListener("pageshow", () => { pullTo(chosen(), "instant"); paint(); checkPhone(); });
+  pullTo(chosen(), "instant"); paint(); checkPhone();
 }
 
 const calc = $("[data-calc]");
@@ -244,7 +286,7 @@ if (calc) {
   const paint = () => {
     const p = +price.value;
     const { base } = bundle.selectedOptions[0].dataset, charge = Math.ceil((p * fee) / 10000), each = p - base - charge;
-    for (const [key, value] of [["price", p], ["cost", -base], ["fee", -charge], ["each", each]]) $(`[data-calc-${key}]`, calc).textContent = ghs(value).replace("GH₵-", "-GH₵");
+    for (const [key, value] of [["price", p], ["cost", base], ["fee", charge], ["each", each]]) $(`[data-calc-${key}]`, calc).textContent = ghs(value).replace("GH₵-", "-GH₵");
     $("[data-calc-count]", calc).textContent = count.value;
     roll($("[data-roll=calc]", calc), ghs(Math.max(each, 0) * count.value * 30));
   };

@@ -1,10 +1,8 @@
 import { BASE_URL, SITE_NAME } from "../config.ts";
-import { type Html, html } from "../html.ts";
-import { attr, type Context, field, notice, password, publicPage, support } from "./ui.ts";
+import { html } from "../html.ts";
+import { attr, type Context, field, notice, password, publicPage, split, support } from "./ui.ts";
 
-const split = (title: string, text: string, form: Html, aside?: Html) => html`<section class="paint"><div class="wrap sign-in">
-  <div class="intro"><h1>${title}</h1><p>${text}</p>${aside}</div><div class="sheet-box">${form}</div></div></section>`;
-const busy = (text: string) => html`<button class="button pay" data-busy>${text}</button>`;
+const busy = (text: string) => html`<button class="pay" data-busy>${text}</button>`;
 
 export const loginPage = (ctx: Context) => publicPage(ctx, "Log in", split("Log in to your store", "See your sales, change your prices and withdraw your profit.",
   html`<form method="post" action="/login">
@@ -20,4 +18,4 @@ export const registerPage = (ctx: Context, v: Record<string, string> = {}, error
     ${field("Email", "email", html`type="email" autocomplete="username" required maxlength="200" ${attr(v.email)}`)}
     ${password("Password", "password", "new-password", "At least 8 characters.")}
     ${busy("Open my store")}</form><p class="fine">Already have one? <a href="/login">Log in</a>.</p>`,
-  html`<div class="signboard" aria-hidden="true"><b data-store>Your store</b><span>Data bundles sold here</span><p><i data-net="mtn">MTN</i><i data-net="telecel">Telecel</i><i data-net="at">AT</i></p><small>${BASE_URL.replace(/^https?:\/\//, "")}/s/<span data-slug>your-store</span></small></div>`));
+  html`<div class="stall" aria-hidden="true"><div class="awning"></div><p><b data-store>Your store</b><small>${BASE_URL.replace(/^https?:\/\//, "")}/s/<span data-slug>your-store</span></small></p></div>`));

@@ -13,7 +13,10 @@ export const asset = (name: string) =>
 export const icon = (name: string) =>
   html`<svg class="icon" aria-hidden="true"><use href="${asset("icons.svg")}#${name}"></use></svg>`;
 
-export const net = (network: string) => networkFamily(network).toLowerCase() || "other";
+/** Picks the colours and the cloth. AT sells under two names, and each has its own cloth. */
+export const net = (network: string) => (/big ?time/i.test(network) ? "bigtime" : networkFamily(network).toLowerCase() || "other");
+/** The same colours as --net in style.css. Phones paint the browser's own bar with it. */
+const PAINT: Record<string, string> = { mtn: "#ffcb05", telecel: "#d3001f", at: "#1d3fb0", bigtime: "#14286f", other: "#0a5c3c" };
 export const niceNetwork = (name: string) => name.replace(/^TELECEL/, "Telecel").replace(" - ", " ");
 export const nicePhone = (phone: string) => phone.replace(/^(\d{3})(\d{3})(\d{4})$/, "$1 $2 $3");
 const GMT = { timeZone: "Africa/Accra" } as const;
@@ -29,7 +32,7 @@ export const storeUrl = (user: User) => `${BASE_URL}/s/${user.slug}`;
 export const support = (label: Html | string, text = `Hello ${SITE_NAME}, `) =>
   SUPPORT_WHATSAPP && html`<a href="${whatsapp(SUPPORT_WHATSAPP, text)}">${label}</a>`;
 
-const mark = html`<svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><path d="M2 17h6v9H2zM11 10h6v16h-6zM20 2h6v24h-6z"/></svg>`;
+const mark = html`<svg class="mark-logo" viewBox="0 0 28 28" aria-hidden="true"><path d="M2 17h6v9H2zM11 10h6v16h-6zM20 2h6v24h-6z"/></svg>`;
 export const wordmark = html`${mark}<span>${SITE_NAME}</span>`;
 export const initials = (name: string) => name.split(" ").map((w) => w.match(/[\p{L}\p{N}]/u)?.[0] ?? "").join("").slice(0, 2).toUpperCase();
 
@@ -40,11 +43,11 @@ const SELLER: Link[] = [["/seller", "Home", "house"], ["/seller/prices", "Prices
 const ADMIN: Link[] = [["/admin", "Orders", "receipt"], ["/admin/withdrawals", "Withdrawals", "banknote"], ["/admin/sellers", "Sellers", "users"], ["/admin/settings", "Settings", "settings"]];
 const links = (user: User | null): Link[] => [
   ...(user ? (user.role === "admin" ? ADMIN : SELLER) : []),
-  ["/", "Buy data", "smartphone"], ...(user ? [] : [["/#prices", "Prices", "receipt"]] as Link[]), ["/track", "Track an order", "search"],
+  ["/", "Buy data", "smartphone"], ["/track", "Track an order", "search"],
   ...(user ? [] : [["/register", "Sell data", "store"], ["/login", "Log in", "log-in"]] as Link[]),
 ];
 const storeLinks = (store: User): Link[] => [
-  [`/s/${store.slug}`, "Buy data", "smartphone"], [`/s/${store.slug}#prices`, "Prices", "receipt"], ["/track", "Track an order", "search"]];
+  [`/s/${store.slug}`, "Buy data", "smartphone"], ["/track", "Track an order", "search"]];
 
 const palette = (user: User | null) => html`
 <dialog id="palette" class="palette" closedby="any" aria-label="Go to">
@@ -58,6 +61,7 @@ const menu = (user: User | null, store?: User | null) => html`
 <dialog id="menu" class="sheet" closedby="any" aria-label="Menu">
   <div class="sheet-head"><h2>Menu</h2><button class="icon-button" command="close" commandfor="menu" aria-label="Close menu">${icon("x")}</button></div>
   <ul class="menu">${(store && !user ? storeLinks(store) : links(user)).map(([href, text, name]) => html`<li><a href="${href}">${icon(name)}${text}</a></li>`)}</ul>
+  <button class="menu-theme" type="button" data-theme-toggle>${icon("moon")}${icon("sun")}Light or dark</button>
   ${user && html`<form method="post" action="/logout"><button class="button wide">${icon("log-out")}Log out</button></form>`}
 </dialog>`;
 
@@ -68,15 +72,16 @@ const toasts = (flash: Flash) => html`<div class="toasts" id="toasts">${flash &&
   <div class="toast ${flash.kind}" role="${flash.kind === "error" ? "alert" : "status"}">${icon(flash.kind === "ok" ? "check" : "triangle-alert")}<p>${flash.text}</p>
   <button class="icon-button" type="button" data-dismiss aria-label="Dismiss">${icon("x")}</button></div>`}</div>`;
 
-function shell(ctx: Context, title: string, attrs: Html, body: Html, head?: Html, store?: User | null) {
+function shell(ctx: Context, title: string, attrs: Html, body: Html, head?: Html, store?: User | null, paint?: string) {
   const theme = ctx.theme === "dark" || ctx.theme === "light" ? ctx.theme : null;
   return html`<!doctype html>
 <html lang="en" ${theme && html`data-theme="${theme}"`}>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>${title}</title>
 <meta name="description" content="Buy MTN, Telecel and AT data bundles in Ghana with mobile money or card. No account needed.">
+${paint && html`<meta name="theme-color" content="${PAINT[paint]}">`}
 <link rel="icon" href="/public/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/public/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${asset("style.css")}">
@@ -91,27 +96,29 @@ ${toasts(ctx.flash)}${menu(ctx.user, store)}
 }
 
 /** Shop, order and sign-in pages. With `network`, the page is painted in that network's colour. */
-export function publicPage(ctx: Context, title: string, body: Html, o: { store?: User | null; network?: string; head?: Html; strip?: Html } = {}) {
+export function publicPage(ctx: Context, title: string, body: Html, o: { store?: User | null; network?: string; head?: Html } = {}) {
   const { user } = ctx;
-  const { store } = o;
-  return shell(ctx, `${title} | ${store?.store_name ?? SITE_NAME}`, html`class="public" data-net="${o.network ? net(o.network) : "other"}"`, html`
-${o.strip && html`<div class="strip"><div class="wrap">${o.strip}</div></div>`}
+  const { store } = o, paint = o.network ? net(o.network) : "other", front = store ? `/s/${store.slug}` : "/";
+  return shell(ctx, `${title} | ${store?.store_name ?? SITE_NAME}`, html`class="public" data-net="${paint}"`, html`
 <header class="top"><div class="wrap">
-  <a class="brand" href="${store ? `/s/${store.slug}` : "/"}">${store ? html`<span>${store.store_name}</span>` : wordmark}</a>
-  <nav class="top-links" aria-label="Main"><a href="${store ? `/s/${store.slug}` : "/"}">Buy data</a><a href="${store ? `/s/${store.slug}` : "/"}#prices">Prices</a><a href="/track">Track order</a>
+  <a class="brand" href="${front}">${store ? html`<span>${store.store_name}</span>` : wordmark}</a>
+  <nav class="top-links" aria-label="Main"><a href="${front}">Buy data</a><a href="/track">Track order</a>
     ${user ? html`<a href="/${user.role}">${user.role === "admin" ? "Admin" : "My store"}</a>` : !store && html`<a href="/register">Sell data</a><a href="/login">Log in</a>`}</nav>
-  <div class="top-tools">${themeButton}<button class="icon-button only-small" type="button" command="show-modal" commandfor="menu" aria-label="Menu">${icon("menu")}</button></div>
+  <div class="top-tools">${themeButton}<a class="only-small" href="/track">Track</a><button class="only-small" type="button" command="show-modal" commandfor="menu">Menu</button></div>
 </div></header>
 <main id="main">${body}</main>
-<footer class="foot"><div class="wrap">
+<footer class="foot"><div class="bolts" aria-hidden="true"><i data-net="mtn"></i><i data-net="telecel"></i><i data-net="at"></i><i data-net="bigtime"></i></div><div class="wrap">
   <div><a class="brand" href="/">${wordmark}</a>
     <p>${store ? html`${store.store_name} sells through ${SITE_NAME}. ` : null}${SITE_NAME} is an independent reseller. Network names belong to their owners.</p></div>
-  <nav aria-label="Buyers"><b>Buyers</b><a href="/">Buy data</a><a href="/#prices">All prices</a><a href="/track">Track an order</a></nav>
+  <nav aria-label="Buyers"><b>Buyers</b><a href="${front}">Buy data</a><a href="/track">Track an order</a></nav>
   <nav aria-label="Sellers"><b>Sellers</b><a href="/register">Open a store</a><a href="/login">Log in</a></nav>
   ${store ? html`<nav aria-label="Contact"><b>Contact ${store.store_name}</b><a href="${whatsapp(store.phone, `Hello ${store.store_name}, `)}">WhatsApp</a><a href="tel:${store.phone}">${nicePhone(store.phone)}</a></nav>`
     : SUPPORT_WHATSAPP && html`<nav aria-label="Contact"><b>Contact</b>${support("WhatsApp")}<a href="tel:${SUPPORT_WHATSAPP}">${nicePhone(SUPPORT_WHATSAPP)}</a></nav>`}
-</div></footer>`, o.head, store);
+</div></footer>`, o.head, store, paint);
 }
+
+/** A painted panel that says what the page is for, with the form below it, or beside it on wide screens. */
+export const split = (title: string, text: string, form: Html, sign?: Html) => html`<div class="split"><section class="paint"><div class="wrap"><h1>${title}</h1><p>${text}</p></div>${sign ?? html`<div class="cloth"></div>`}</section><div class="wrap">${form}</div></div>`;
 
 /** Seller and admin pages: a side bar on wide screens, a tab bar at the thumb on phones. */
 export function appPage(ctx: Context, path: string, title: string, body: Html, lead?: Html | string) {
@@ -161,16 +168,8 @@ export const STATUS: Record<Order["status"], [label: string, tone: string]> = {
 export const badge = (tone: string, label: string) => html`<span class="badge ${tone}">${label}</span>`;
 export const statusBadge = (o: Order) => badge(STATUS[o.status][1], STATUS[o.status][0]);
 
-/** The SIM card that shows what is being bought, for whom. app.js keeps it in step with the form. */
-export function sim(o: { network: string; mb: number; price: number; phone?: string; stamp?: string }) {
-  const [amount, unit] = sizeOf(o.mb);
-  return html`<div class="sim" data-net="${net(o.network)}" data-sim>
-  <svg class="sim-chip" viewBox="0 0 64 50" aria-hidden="true"><rect x="1" y="1" width="62" height="48" rx="7"/><path d="M1 17h19M1 33h19M44 17h19M44 33h19M32 1v11M32 38v11"/><rect x="20" y="12" width="24" height="26" rx="4"/></svg>
-  <span class="sim-net" data-sim-net>${niceNetwork(o.network)}</span>
-  <span class="sim-size"><span data-roll="size">${amount}</span><i data-sim-unit>${unit}</i></span>
-  <span class="sim-foot"><b data-sim-phone>${o.phone ? nicePhone(o.phone) : "0•• ••• ••••"}</b><b data-roll="price">${ghs(o.price)}</b></span>
-  ${o.stamp && html`<span class="stamp">${o.stamp}</span>`}</div>`;
-}
+/** Cloth that is woven as far as an order has come. style.css knows the stages. */
+export const loom = (stage: "none" | "paid" | "sent" | "done", live = false, label?: string) => html`<div class="loom woven" data-stage="${stage}" ${live && html`data-weaving`} aria-hidden="true"><div class="cloth"></div>${label && html`<span class="label">${label}</span>`}</div>`;
 
 export type Day = { day: string; total: number };
 /** Fills the gaps, so that days without sales still show. */

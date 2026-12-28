@@ -4,7 +4,7 @@ import type { Network, Order, User } from "../db.ts";
 import { html } from "../html.ts";
 import { cedis, ghs, networkFamily, volume } from "../lib.ts";
 import { MIN_WITHDRAWAL } from "../accounts.ts";
-import { attr, type Context, dateTime, empty, field, icon, net, niceNetwork, nicePhone, notice, publicPage, sim, sizeOf, statusBadge, support, time, whatsapp } from "./ui.ts";
+import { attr, type Context, dateTime, empty, field, icon, loom, net, niceNetwork, nicePhone, notice, publicPage, sizeOf, split, statusBadge, support, time, whatsapp } from "./ui.ts";
 
 export type CheckoutValues = { packageId?: number; phone?: string; email?: string; askPorted?: boolean };
 type ShopData = {
@@ -33,89 +33,71 @@ export function shop(ctx: Context, d: ShopData) {
   };
   const chosenIn = (list: Offer[]) => list.find((o) => o.id === v.packageId) ?? suggest(list);
   const chosen = chosenIn(current.list);
-  const strip = html`<ul>${groups.map((g) => html`<li class="${g.open ? "" : "off"}" data-net="${net(g.n.name)}"><i></i>${niceNetwork(g.n.name)}<span> ${g.open ? "on sale" : "being restocked"}</span></li>`)}
-    ${paused.map((n) => html`<li class="off" data-net="${net(n.name)}"><i></i>${niceNetwork(n.name)}<span> paused</span></li>`)}</ul>
-    ${d.syncedAt && html`<p>Prices checked at ${time(d.syncedAt)}</p>`}`;
+  const at = d.syncedAt && `, last at ${time(d.syncedAt)}`;
+  const rate = (o: Offer, list: Offer[]) => `${cedis(perGb(o))} a GB${list.length > 2 && perGb(o) === Math.min(...list.map(perGb)) ? ", the lowest" : ""}`;
 
   return publicPage(ctx, "Buy data", html`
-<form id="shop" class="paint" method="post" action="${d.store ? `${base}/buy` : "/buy"}#checkout">
+<form id="shop" method="post" action="${d.store ? `${base}/buy` : "/buy"}#checkout">
   <input type="hidden" name="network" value="${current.n.id}">
-  <div class="wrap counter">
-    <div class="intro"><h1>Buy <span data-net-name>${niceNetwork(current.n.name)}</span> data</h1>
-      <p>Send it to your own phone or anyone else's. Pay with mobile money or card, no account needed.</p></div>
-    <div class="shelf">
-      <nav class="nets" aria-label="Network">${groups.map((g) => html`
-        <a href="${base}?network=${g.n.id}" data-network="${g.n.id}" data-net-of="${net(g.n.name)}" ${g === current && html`aria-current="true"`}><b>${niceNetwork(g.n.name)}</b><small>${g.open ? `from ${ghs(Math.min(...g.list.filter((o) => o.inStock).map((o) => o.price)))}` : "out of stock"}</small></a>`)}
-      </nav>
-      <div class="sheet-box">${groups.map((g) => {
-        const best = g.list.length > 2 ? Math.min(...g.list.map(perGb)) : 0;
-        return html`<fieldset data-group="${g.n.id}" data-name="${niceNetwork(g.n.name)}" data-family="${networkFamily(g.n.name)}" ${g !== current && html`hidden disabled`}>
-        <legend>Pick a size</legend>${g.n.description && html`<p class="lasts">Validity: ${g.n.description}</p>`}
-        ${!g.open && notice("warn", html`<b>${niceNetwork(g.n.name)} is being restocked.</b> You can look at prices now. We check for stock every 5 minutes${d.syncedAt && `, last at ${time(d.syncedAt)}`}.`, "refresh-cw")}
-        <div class="board">${g.list.map((o) => {
-          const [amount, unit] = sizeOf(o.mb);
-          return html`<label class="bundle ${!o.inStock && "out"}"><input type="radio" name="package" value="${o.id}" required ${o === chosen && html`checked`}
-            data-mb="${o.mb}" data-amount="${amount}" data-unit="${unit}" data-price="${ghs(o.price)}" ${o.inStock && html`data-stock`}>
-            <span><b>${amount}<i>${unit}</i></b><strong>${ghs(o.price)}</strong><small>${!o.inStock ? "Out of stock" : html`${cedis(perGb(o))} a GB${perGb(o) === best && html`<em>, lowest</em>`}`}</small></span></label>`;
-        })}</div></fieldset>`;
-      })}</div>
-    </div>
-
-    <div class="slip" id="checkout">
-      <div aria-hidden="true">${sim({ network: current.n.name, mb: chosen.mb, price: chosen.price })}</div>
-      ${d.error && notice("error", d.error)}
-      ${field("Number to load", "phone", html`type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20" placeholder="024 000 0000" required ${attr(v.phone)}`,
-        { hint: "Check it well. Data can't be moved once it's sent.", after: html`<button class="button small" type="button" data-contacts hidden>Contacts</button><span class="tick" aria-hidden="true">${icon("check")}</span>` })}
-      <div class="recent" data-recent hidden><small>Recent</small></div>
-      <div class="mismatch" data-mismatch ${!v.askPorted && html`hidden`}><p data-mismatch-text>This number looks like it's on another network.</p>
-        <button class="button small" type="button" data-switch hidden></button>
-        <label class="switch"><input type="checkbox" name="ported" value="1"><span></span>It was moved to this network and kept its old digits</label></div>
-      ${field("Email for the receipt", "email", html`type="email" autocomplete="email" maxlength="200" placeholder="you@example.com" required ${attr(v.email)}`)}
-      <button class="button pay" data-pay ${!chosen.inStock && html`disabled`}><span data-pay-text>${chosen.inStock ? `Pay ${ghs(chosen.price)}` : "Out of stock right now"}</span></button>
-      <p class="fine">You pay on Paystack's page. We never see your PIN or card number.</p>
-    </div>
-  </div>
-  <div class="buy-bar" aria-hidden="true"><span><b data-bar-size>${volume(chosen.mb)}</b><small data-bar-price>${ghs(chosen.price)}</small></span><a class="button pay" href="#checkout" tabindex="-1">Continue</a></div>
+  <section class="paint counter">
+    <div class="wrap"><h1>Buy <span data-net-name>${niceNetwork(current.n.name)}</span> data</h1>
+      <nav class="nets" aria-label="Network">${groups.map((g) => html`<a href="${base}?network=${g.n.id}" data-network="${g.n.id}" data-net="${net(g.n.name)}" ${g === current && html`aria-current="true"`}><i></i><b>${niceNetwork(g.n.name)}</b>${!g.open && html`<small>Restocking</small>`}</a>`)}
+        ${paused.map((n) => html`<span data-net="${net(n.name)}"><i></i><b>${niceNetwork(n.name)}</b><small>Paused</small></span>`)}</nav>
+      <div class="read"><p class="size" data-size data-long="${String(sizeOf(chosen.mb)[0]).length}" aria-hidden="true"><span data-roll="size">${sizeOf(chosen.mb)[0]}</span><i data-size-unit>${sizeOf(chosen.mb)[1]}</i></p>
+        <div class="price"><div aria-hidden="true"><b data-roll="price">${ghs(chosen.price)}</b><small data-rate>${rate(chosen, current.list)}</small></div>
+          <button class="text-button" type="button" command="show-modal" commandfor="prices">All prices</button></div></div></div>
+    ${groups.map((g) => html`<fieldset class="loom" data-group="${g.n.id}" data-name="${niceNetwork(g.n.name)}" data-family="${networkFamily(g.n.name)}" ${g !== current && html`hidden disabled`}>
+      <legend class="sr">Size. Pull the tape or pick one</legend>
+      <div class="pull" data-pull><div class="cloth"></div><div class="tape">${g.list.map((o) => {
+        const [amount, unit] = sizeOf(o.mb);
+        return html`<label class="mark ${!o.inStock && "out"}"><input type="radio" name="package" value="${o.id}" required ${o === chosen && html`checked`}
+          data-mb="${o.mb}" data-amount="${amount}" data-unit="${unit}" data-price="${ghs(o.price)}" data-rate="${rate(o, g.list)}" ${o.inStock && html`data-stock`}>
+          <b>${amount}<span class="${unit === "GB" ? "sr" : ""}">${unit}</span></b><small>${cedis(o.price)}</small>${!o.inStock && html`<span class="sr">Out of stock</span>`}</label>`;
+      })}</div></div><i class="cut"></i></fieldset>`)}
+  </section>
+  <section class="send" id="checkout">
+    ${d.error && notice("error", d.error)}
+    ${groups.map((g) => !g.open && html`<div data-shut="${g.n.id}" ${g !== current && html`hidden`}>${notice("warn", html`<b>${niceNetwork(g.n.name)} is being restocked.</b> You can look at prices now. We check for stock every 5 minutes${at}.`, "refresh-cw")}</div>`)}
+    <div class="to">${field("Send it to", "phone", html`type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20" placeholder="024 000 0000" enterkeyhint="next" required ${attr(v.phone)}`,
+      { hint: "Check it well. Data can't be moved once it's sent.", after: html`<button class="button small" type="button" data-contacts hidden>Contacts</button><span class="tick" aria-hidden="true">${icon("check")}</span>` })}
+    <div class="recent" data-recent hidden></div>
+    <div class="mismatch" data-mismatch ${!v.askPorted && html`hidden`}><p data-mismatch-text>This number looks like it's on another network.</p>
+      <button class="button small" type="button" data-switch hidden></button>
+      <label class="switch"><input type="checkbox" name="ported" value="1"><span></span>It was moved to this network and kept its old digits</label></div></div>
+    ${field("Email for the receipt", "email", html`type="email" autocomplete="email" maxlength="200" placeholder="you@example.com" enterkeyhint="done" required ${attr(v.email)}`)}
+  </section>
+  <div class="pay-bar"><p><b data-bar-size>${volume(chosen.mb)}</b><small data-bar-to>Type a number above</small></p>
+    <button class="pay" data-pay ${!chosen.inStock && html`disabled`}><span data-pay-text>${chosen.inStock ? `Pay ${ghs(chosen.price)}` : "Out of stock"}</span></button></div>
 </form>
 
-<dialog id="review" class="sheet" closedby="any" aria-labelledby="review-t">
+<dialog id="review" class="sheet hemmed" closedby="any" aria-labelledby="review-t">
   <h2 id="review-t">Is this the right number?</h2>
   <p class="review-phone" data-review-phone></p>
-  <dl class="facts"><div><dt>Bundle</dt><dd data-review-bundle></dd></div><div><dt>Network</dt><dd data-review-network></dd></div><div><dt>Total</dt><dd data-review-price></dd></div></dl>
-  <div class="sheet-actions"><button type="button" class="button" command="close" commandfor="review">Change it</button><button type="button" class="button pay" data-confirm>Yes, pay now</button></div>
+  <p>It gets <b data-review-bundle></b> on <b data-review-network></b> for <b data-review-price></b>. You pay on Paystack's page, and we never see your PIN or card number.</p>
+  <div class="sheet-actions"><button type="button" class="button" command="close" commandfor="review">Change it</button><button type="button" class="pay" data-confirm>Yes, pay now</button></div>
 </dialog>
+<dialog id="prices" class="sheet hemmed" closedby="any" aria-label="All prices">${groups.map((g) => html`<div data-prices-of="${g.n.id}" ${g !== current && html`hidden`}>
+  <div class="sheet-head"><h2>${niceNetwork(g.n.name)} prices</h2><button class="icon-button" type="button" command="close" commandfor="prices" aria-label="Close">${icon("x")}</button></div>
+  ${g.n.description && html`<p>Validity: ${g.n.description}</p>`}
+  <ul class="price-list">${g.list.map((o) => html`<li>${o.inStock ? html`<a href="${base}?network=${g.n.id}&bundle=${o.id}" data-pick="${o.id}"><b>${volume(o.mb)}</b><small>${rate(o, g.list)}</small><strong>${ghs(o.price)}</strong></a>`
+    : html`<span><b>${volume(o.mb)}</b><small>Out of stock</small><s>${ghs(o.price)}</s></span>`}</li>`)}</ul></div>`)}</dialog>
 
-${priceList(groups, base)}
-
-<section class="wrap band pair">
-  <div><h2>After you pay</h2><ol class="steps">
-    <li><b>You get an order code</b><p>Your order page opens by itself. Keep the code, it's how you find the order again.</p></li>
-    <li><b>We send the bundle to the network</b><p>This happens straight away. How fast it lands depends on the network that day.</p></li>
-    <li><b>The network confirms it</b><p>The page changes to Delivered. If the network can't deliver, we send it again or refund you.</p></li></ol></div>
-  <div class="faq"><h2>Questions</h2>
+<section class="band stages"><div class="wrap"><h2>After you pay</h2></div><ol>
+  <li>${loom("paid")}<div class="wrap"><h3>Paid</h3><p>Your order page opens with a code. Keep it, it's how you find the order again.</p></div></li>
+  <li>${loom("sent")}<div class="wrap"><h3>Sent</h3><p>We place the bundle straight away. How fast it lands depends on the network that day.</p></div></li>
+  <li>${loom("done")}<div class="wrap"><h3>Delivered</h3><p>The network confirms it and the page tells you. If it can't deliver, we send it again or refund you.</p></div></li></ol></section>
+${!d.store && d.offers.length > 0 && calculator(d.offers)}
+<section class="wrap band faq"><h2>Questions</h2><div>
   ${faq("I typed the wrong number. Can you reverse it?", "No. Once the network has sent a bundle, nobody can take it back. That's why we show you the number once more before you pay.")}
   ${faq("I paid and nothing came", "Open your order page and look at the last step. Orders that fail after payment go to a person here, who sends the bundle again or refunds you through Paystack. Please don't pay a second time.")}
   ${faq("Can I load a number that was ported?", "Yes. Pick the network the number is on now, then switch on “It was moved to this network”. A few networks block ported numbers. If that happens, we refund you.")}
-  ${d.store ? html`<details name="faq"><summary>How do I reach ${d.store.store_name}?${icon("chevron-down")}</summary><p>Call <a href="tel:${d.store.phone}">${nicePhone(d.store.phone)}</a> or <a href="${whatsapp(d.store.phone, `Hello ${d.store.store_name}, I have a question about a data bundle.`)}">send a WhatsApp message</a>.</p></details>`
+  ${d.store ? html`<details name="faq"><summary>How do I reach ${d.store.store_name}?${icon("plus")}</summary><p>Call <a href="tel:${d.store.phone}">${nicePhone(d.store.phone)}</a> or <a href="${whatsapp(d.store.phone, `Hello ${d.store.store_name}, I have a question about a data bundle.`)}">send a WhatsApp message</a>.</p></details>`
     : html`${faq("How do sellers get paid?", `Profit is added when an order is delivered. From ${ghs(MIN_WITHDRAWAL)}, sellers can ask for it to be sent to mobile money.`)}
-      ${support("") && html`<details name="faq"><summary>How do I reach you?${icon("chevron-down")}</summary><p>${support("Send us a WhatsApp message")} with your order code.</p></details>`}`}</div>
-</section>
-${!d.store && d.offers.length > 0 && calculator(d.offers)}`, { store: d.store, network: current.n.name, strip });
+      ${support("") && html`<details name="faq"><summary>How do I reach you?${icon("plus")}</summary><p>${support("Send us a WhatsApp message")} with your order code.</p></details>`}`}</div>
+</section>`, { store: d.store, network: current.n.name });
 }
 
-type Group = { n: Network; list: Offer[] };
-/** Every price on one sheet, a row for each size and a column for each network. */
-function priceList(groups: Group[], base: string) {
-  const sizes = [...new Set(groups.flatMap((g) => g.list.map((o) => o.mb)))].sort((a, b) => a - b);
-  return html`<section class="wrap band" id="prices"><div class="band-head"><h2>All prices</h2><p>In Ghana cedis. Tap a price to buy it.</p></div>
-  <table class="prices"><thead><tr><th scope="col">Size</th>${groups.map((g) => html`<th scope="col" data-net="${net(g.n.name)}">${niceNetwork(g.n.name)}</th>`)}</tr></thead>
-  <tbody>${sizes.map((mb) => html`<tr><th scope="row">${volume(mb)}</th>${groups.map((g) => {
-    const o = g.list.find((x) => x.mb === mb && x.inStock) ?? g.list.find((x) => x.mb === mb);
-    return html`<td>${!o ? html`<span aria-label="Not sold">–</span>` : o.inStock ? html`<a href="${base}?network=${g.n.id}&bundle=${o.id}" data-pick="${o.id}" data-of="${g.n.id}">${cedis(o.price)}</a>` : html`<s>${cedis(o.price)}</s><span class="sr"> out of stock</span>`}</td>`;
-  })}</tr>`)}</tbody></table></section>`;
-}
-
-const faq = (question: string, answer: string) => html`<details name="faq"><summary>${question}${icon("chevron-down")}</summary><p>${answer}</p></details>`;
+const faq = (question: string, answer: string) => html`<details name="faq"><summary>${question}${icon("plus")}</summary><p>${answer}</p></details>`;
 
 type Step = [title: string, text: string, state: "done" | "now" | "todo" | "bad"];
 const tracker = (steps: Step[]) => html`<ol class="tracker">${steps.map(([title, text, state]) => html`<li class="${state}"><span class="node">${state === "done" ? icon("check") : state === "bad" ? icon("x") : null}</span><div><b>${title}</b><p>${text}</p></div></li>`)}</ol>`;
@@ -124,21 +106,18 @@ function calculator(offers: Offer[]) {
   const first = offers.find((o) => o.mb === 5000) ?? offers[0]!;
   const top = Math.ceil((first.base * 1.5) / 10) * 10;
   const start = Math.min(Math.ceil((first.base * 1.15) / 10) * 10, top);
-  return html`<section class="sell"><div class="wrap">
+  return html`<section class="sell" data-net="other"><div class="awning" aria-hidden="true"></div><div class="wrap">
   <div><h2>Sell data from your own store</h2>
     <p>If people already ask you for data, give them a link. They pay on your page, we send the bundle, and the profit goes to your balance.</p>
-    <ul><li>Opening a store is free, and there's no wallet to load first.</li><li>You set the price of every bundle.</li><li>Withdraw to MTN MoMo, Telecel Cash or AT Money from ${ghs(MIN_WITHDRAWAL)}.</li></ul>
+    <p>It's free to open. You set every price, and withdraw to MTN MoMo, Telecel Cash or AT Money from ${ghs(MIN_WITHDRAWAL)}.</p>
     <a class="button" href="/register">Open a store</a></div>
-  <div class="calc" data-calc data-fee="${PAYMENT_FEE_BPS}"><h3>What you'd make</h3>
-    <div class="field"><label for="calc-bundle">Bundle</label><div class="control"><select id="calc-bundle">${offers.map((o) =>
+  <div class="calc" data-calc data-fee="${PAYMENT_FEE_BPS}">
+    <p class="total"><b data-roll="calc">${ghs(0)}</b> in 30 days</p>
+    <div class="field"><label for="calc-bundle">If you sell</label><div class="control"><select id="calc-bundle">${offers.map((o) =>
       html`<option data-base="${o.base}" data-floor="${o.floor}" ${o === first && html`selected`}>${niceNetwork(o.network)} ${volume(o.mb)}</option>`)}</select>${icon("chevron-down")}</div></div>
-    <label class="slider"><span>Your price</span><input type="range" data-price-slider min="${first.floor}" max="${top}" step="10" value="${start}"></label>
-    <label class="slider"><span>Sales a day</span><input type="range" data-count-slider min="1" max="50" value="8"></label>
-    <dl class="sum"><div><dt>Your customer pays</dt><dd data-calc-price>${ghs(start)}</dd></div>
-      <div><dt>You pay us for the bundle</dt><dd data-calc-cost></dd></div><div><dt>Payment charge, ${PAYMENT_FEE_BPS / 100}%</dt><dd data-calc-fee></dd></div>
-      <div class="rule"><dt>You keep on each sale</dt><dd data-calc-each></dd></div>
-      <div class="total"><dt><output data-calc-count>8</output> sales a day, for 30 days</dt><dd data-roll="calc">${ghs(0)}</dd></div></dl>
-    <p class="fine">Worked out from today's prices. What you earn depends on what you sell.</p>
+    <label class="slider"><span>For <output data-calc-price>${ghs(start)}</output></span><input type="range" data-price-slider min="${first.floor}" max="${top}" step="10" value="${start}"></label>
+    <label class="slider"><span>To <span><output data-calc-count>8</output> people a day</span></span><input type="range" data-count-slider min="1" max="50" value="8"></label>
+    <p class="fine">You'd keep <b data-calc-each></b> on each sale: the price, less <span data-calc-cost></span> for the bundle and <span data-calc-fee></span> for the ${PAYMENT_FEE_BPS / 100}% payment charge.</p>
   </div></div></section>`;
 }
 
@@ -168,29 +147,28 @@ export function orderPage(ctx: Context, o: Order, store: User | null, validity: 
   const live = ["awaiting_payment", "paid", "processing", "refunding"].includes(o.status);
   const [title, text] = MESSAGE[o.status];
   const again = `${store ? `/s/${store.slug}` : "/"}?network=${o.network_id}`;
-  const bundle = `${volume(o.mb)} ${niceNetwork(o.network)}`;
+  const bundle = `${volume(o.mb)} ${niceNetwork(o.network)}`, [amount, unit] = sizeOf(o.mb);
+  const stage = o.status === "delivered" ? "done" : o.status === "paid" ? "paid" : ["awaiting_payment", "expired"].includes(o.status) ? "none" : "sent";
   return publicPage(ctx, `Order ${o.ref}`, html`<div id="live" data-status="${o.status}" ${live && html`data-live`}
     data-order="${o.ref}" data-label="${bundle}" data-phone="${o.phone}">
-  <section class="paint"><div class="wrap">
-    <div class="intro"><h1>${title}</h1><p role="status">${text}</p></div>
-    <div class="sheet-box order-sheet">
-      <div>${sim({ network: o.network, mb: o.mb, price: o.price, phone: o.phone, stamp: o.status === "delivered" ? "Delivered" : o.status === "refunded" ? "Refunded" : undefined })}
-        <dl class="facts"><div><dt>Order code</dt><dd class="code"><b id="code">${o.ref}</b><button class="text-button" type="button" data-copy="${o.ref}">Copy</button></dd></div>
-          <div><dt>Bundle</dt><dd>${bundle}</dd></div>${validity && html`<div><dt>Validity</dt><dd>${validity}</dd></div>`}<div><dt>${o.paid_at ? "You paid" : "Price"}</dt><dd>${ghs(o.price)}</dd></div><div><dt>Ordered</dt><dd>${dateTime(o.created_at)}</dd></div></dl></div>
-      <div><div class="card-head"><h2>Progress</h2>${statusBadge(o)}</div>
-        ${tracker(steps(o))}
-        ${o.status === "awaiting_payment" && o.payment_url && html`<a class="button pay" href="${o.payment_url}">Pay ${ghs(o.price)}</a>`}
-        <div class="button-row"><a class="button" href="${again}">Buy again</a><a class="button" href="${whatsapp("", `${bundle} for ${nicePhone(o.phone)}. Order ${o.ref}`)}">Share on WhatsApp</a></div>
-        ${store ? html`<p class="fine">Bought from ${store.store_name}. Call <a href="tel:${store.phone}">${nicePhone(store.phone)}</a> with any questions.</p>`
-          : support("") && html`<p class="fine">Something wrong? ${support("Message us on WhatsApp", `Hello ${SITE_NAME}, I have a question about order ${o.ref}.`)}.</p>`}</div>
-    </div></div></section></div>`,
+  <section class="paint order"><div class="wrap">
+    <h1>${title}</h1><p role="status">${text}</p>
+    <div class="read"><p class="size" data-long="${String(amount).length}">${amount}<i>${unit}</i></p><div class="price"><b>${nicePhone(o.phone)}</b><small>${niceNetwork(o.network)}${validity && `, ${validity}`}</small></div></div></div>
+    ${loom(stage, live, o.status === "delivered" ? "Delivered" : o.status === "refunded" ? "Refunded" : undefined)}</section>
+  <section class="wrap order-sheet">
+    <div>${tracker(steps(o))}
+      ${o.status === "awaiting_payment" && o.payment_url && html`<a class="pay" href="${o.payment_url}">Pay ${ghs(o.price)}</a>`}</div>
+    <div><dl class="facts"><div><dt>Order code</dt><dd class="code"><b id="code">${o.ref}</b><button class="text-button" type="button" data-copy="${o.ref}">Copy</button></dd></div>
+        <div><dt>Status</dt><dd>${statusBadge(o)}</dd></div><div><dt>${o.paid_at ? "You paid" : "Price"}</dt><dd>${ghs(o.price)}</dd></div><div><dt>Ordered</dt><dd>${dateTime(o.created_at)}</dd></div></dl>
+      <div class="button-row"><a class="button" href="${again}">Buy again</a><a class="button" href="${whatsapp("", `${bundle} for ${nicePhone(o.phone)}. Order ${o.ref}`)}">Share on WhatsApp</a></div>
+      ${store ? html`<p class="fine">Bought from ${store.store_name}. Call <a href="tel:${store.phone}">${nicePhone(store.phone)}</a> with any questions.</p>`
+        : support("") && html`<p class="fine">Something wrong? ${support("Message us on WhatsApp", `Hello ${SITE_NAME}, I have a question about order ${o.ref}.`)}.</p>`}</div>
+  </section></div>`,
     { store, network: o.network, head: live ? html`<noscript><meta http-equiv="refresh" content="10"></noscript>` : undefined });
 }
 
-export const trackPage = (ctx: Context) => publicPage(ctx, "Track an order", html`<section class="paint"><div class="wrap">
-  <div class="intro"><h1>Track an order</h1><p>Your order code is on the page that opened after you paid. It starts with BY.</p></div>
-  <form method="get" action="/track" class="sheet-box track">${field("Order code", "ref", html`required maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="BY…"`)}<button class="button pay">Track order</button></form></div></section>
-  <section class="wrap band" data-history hidden><h2>Orders from this phone</h2><ul class="rows"></ul><p class="fine">Kept only in this browser. <button class="text-button" type="button" data-forget>Clear the list</button></p></section>`);
+export const trackPage = (ctx: Context) => publicPage(ctx, "Track an order", html`${split("Track an order", "Your order code is on the page that opened after you paid. It starts with BY.",
+  html`<form method="get" action="/track">${field("Order code", "ref", html`class="big" required maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="BY…"`)}<button class="pay">Track order</button></form>
+  <section data-history hidden><h2>Orders from this phone</h2><ul class="rows"></ul><p class="fine">Kept only in this browser. <button class="text-button" type="button" data-forget>Clear the list</button></p></section>`)}`);
 
-export const errorPage = (ctx: Context, title: string, text: string) => publicPage(ctx, title, html`<section class="paint short"><div class="wrap"><div class="intro">
-  <h1>${title}</h1><p>${text}</p><a class="button" href="/">Go to the front page</a></div></div></section>`);
+export const errorPage = (ctx: Context, title: string, text: string) => publicPage(ctx, title, split(title, text, html`<a class="pay" href="/">Go to the front page</a>`));
