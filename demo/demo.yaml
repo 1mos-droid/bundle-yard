@@ -1,0 +1,74 @@
+# The demo in the README. demo/shoot.sh plays it with Showrun and makes both files again.
+# The shop in it is demo/stage.ts: sample prices, no real network and no real payment.
+#
+# Showrun can't read every label on a coloured button, so most clicks are places in the window.
+# They are 0.2% beside where they were in demo-take, so Showrun goes by the place alone and
+# doesn't look for the same picture. When the layout changes, correct the place below its comment.
+
+record:
+  window: Bundle Yard
+  size: 1280x800
+
+look: demo.showrun
+
+steps:
+  - chapter: Buy data
+  - click: Telecel
+    near: AT BigTime
+    note: Pick a network. The page takes its colour.
+  # 10GB
+  - click:
+    at: 23.2% 55%
+    note: Pick a size.
+  - click: 024 000 0000
+    note: Type the number to load.
+  - type: "0240001234"
+  - wait: 1s
+  # Switch to MTN
+  - click:
+    at: 73.2% 67.4%
+    note: An MTN number on a Telecel bundle is caught before you pay.
+  # Email for the receipt
+  - click:
+    at: 80.2% 65.6%
+  - type: buyer@example.com
+  # Pay
+  - click:
+    at: 80.5% 74.6%
+  - wait: 1.5s
+  # Yes, pay now
+  - click:
+    at: 57.9% 65.7%
+    note: Check the number once more, then pay.
+  - wait: 10s
+    note: The order page updates by itself.
+
+  - chapter: Sell data
+  # Sell data
+  - click:
+    at: 81.7% 4%
+    note: Anyone can open a store.
+  # Store name
+  - click:
+    at: 78.6% 24.7%
+  - type: Kofi's Data
+  - wait: 1.5s
+  # Log in
+  - click:
+    at: 87.8% 4%
+  # Email
+  - click:
+    at: 78.6% 24.7%
+  - type: ama@example.com
+  - press: Tab
+  - type: demo-password
+  - press: Enter
+  - wait: 3s
+    note: Sellers see every sale and what they earned.
+
+outputs:
+  - file: demo.mp4
+    size: 720p
+  # GitHub shows pictures up to 10 MB.
+  - file: demo.gif
+    size: small

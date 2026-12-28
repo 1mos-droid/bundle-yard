@@ -83,8 +83,8 @@ const catalogueFor = (store: User | null) => ({
   syncedAt: Number(getSetting("catalogue_synced_at")) || null,
 });
 function shop(ctx: Ctx, store: User | null) {
-  const networkId = Number(new URL(ctx.req.url).searchParams.get("network")) || undefined;
-  return views.shop(ctx, { ...catalogueFor(store), networkId });
+  const query = new URL(ctx.req.url).searchParams;
+  return views.shop(ctx, { ...catalogueFor(store), networkId: Number(query.get("network")) || undefined, values: { packageId: Number(query.get("bundle")) || undefined } });
 }
 
 async function buy(ctx: Ctx, store: User | null) {

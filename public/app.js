@@ -1,7 +1,7 @@
 const $ = (q, root = document) => root.querySelector(q);
 const $$ = (q, root = document) => [...root.querySelectorAll(q)];
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const ghs = (pesewas) => `GHS ${(pesewas / 100).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+const ghs = (pesewas) => `GH₵${(pesewas / 100).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 const digitsOf = (text) => text.replace(/[\s()+-]/g, "").replace(/^233(?=\d{9}$)/, "0");
 const spaced = (d) => [d.slice(0, 3), d.slice(3, 6), d.slice(6)].filter(Boolean).join(" ");
 const store = {
@@ -42,16 +42,8 @@ function roll(el, text) {
 }
 $$("[data-roll]").forEach((el) => roll(el, el.textContent.trim()));
 
-/* The pill that slides behind the current tab. */
-function slide(group) {
-  const on = $("[aria-current]", group);
-  if (!on) return;
-  for (const [k, v] of [["x", on.offsetLeft], ["y", on.offsetTop], ["w", on.offsetWidth], ["h", on.offsetHeight]]) group.style.setProperty(`--${k}`, `${v}px`);
-}
-const slideAll = () => $$("[data-slide]").forEach(slide);
-slideAll();
-addEventListener("resize", slideAll);
-document.fonts?.ready.then(() => { slideAll(); $$("[data-roll]").forEach((el) => { const t = el.dataset.text; el.dataset.text = ""; roll(el, t); }); });
+// Digits are measured, so measure them again once the font is there.
+document.fonts?.ready.then(() => $$("[data-roll]").forEach((el) => { const t = el.dataset.text; el.dataset.text = ""; roll(el, t); }));
 
 function toast(text, kind = "ok") {
   const el = document.createElement("div");
@@ -94,9 +86,9 @@ $("[data-focus]")?.focus();
 document.addEventListener("submit", (e) => { const b = $("[data-busy]", e.target); if (b && !e.defaultPrevented) b.setAttribute("aria-busy", "true"); });
 addEventListener("pageshow", () => $$("[aria-busy]").forEach((b) => b.removeAttribute("aria-busy")));
 
-/* Go-to palette: Ctrl K or the search button. */
+/* Go-to palette on seller and admin pages: Ctrl K or the search button. */
 const palette = $("#palette");
-{
+if (palette) {
   const input = $("input", palette), rows = $$("li", palette), order = $("[data-order]", palette);
   let on = 0;
   const visible = () => rows.filter((r) => !r.hidden);
@@ -119,17 +111,6 @@ const palette = $("#palette");
   addEventListener("keydown", (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); palette.open ? palette.close() : palette.showModal(); } });
   mark();
 }
-
-/* The SIM leans towards the pointer. */
-if (!calm && matchMedia("(hover: hover)").matches) $$("[data-tilt]").forEach((el) => {
-  const card = el.firstElementChild;
-  el.addEventListener("pointermove", (e) => {
-    const r = el.getBoundingClientRect();
-    card.style.setProperty("--ry", `${((e.clientX - r.left) / r.width - .5) * 16}deg`);
-    card.style.setProperty("--rx", `${(.5 - (e.clientY - r.top) / r.height) * 14}deg`);
-  });
-  el.addEventListener("pointerleave", () => { card.style.setProperty("--ry", "0deg"); card.style.setProperty("--rx", "0deg"); });
-});
 
 const PREFIXES = { MTN: ["024", "025", "053", "054", "055", "059"], TELECEL: ["020", "050"], AT: ["026", "027", "056", "057"] };
 const familyOf = (d) => Object.keys(PREFIXES).find((k) => PREFIXES[k].includes(d.slice(0, 3)));
@@ -154,17 +135,12 @@ if (shop) {
     roll($("[data-roll=size]"), t.dataset.amount);
     roll($("[data-roll=price]"), t.dataset.price);
     $("[data-sim-unit]").textContent = t.dataset.unit;
-    $("[data-sim-net]").textContent = g.dataset.name;
-    $("[data-sim-validity]").textContent = g.dataset.validity || "See network";
+    $("[data-sim-net]").textContent = $("[data-net-name]").textContent = g.dataset.name;
     $("[data-bar-size]").textContent = size(t);
     $("[data-bar-price]").textContent = t.dataset.price;
     const open = "stock" in t.dataset;
     $("[data-pay]").disabled = !open;
     $("[data-pay-text]").textContent = open ? `Pay ${t.dataset.price}` : "Out of stock right now";
-    const bars = $(`[data-bars="${g.dataset.group}"]`), i = $$("input[name=package]", g).indexOf(t), range = $("input", bars);
-    range.value = i;
-    range.setAttribute("aria-valuetext", `${size(t)}, ${t.dataset.price}`);
-    $$("rect", bars).forEach((r, n) => r.classList.toggle("on", n <= i));
   }
   function show(id) {
     const link = $(`[data-network="${id}"]`);
@@ -172,14 +148,12 @@ if (shop) {
     const mb = +chosen().dataset.mb;
     $$("[data-network]").forEach((a) => a === link ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
     $$("[data-group]", shop).forEach((g) => { g.hidden = g.disabled = g.dataset.group !== id; });
-    $$("[data-bars]").forEach((b) => { b.hidden = b.dataset.bars !== id; });
     // Radios share one group across networks, so carry the choice over to the closest size here.
     const tiles = $$("input[name=package]", group()), pool = tiles.some((t) => "stock" in t.dataset) ? tiles.filter((t) => "stock" in t.dataset) : tiles;
     pool.reduce((a, b) => (Math.abs(b.dataset.mb - mb) < Math.abs(a.dataset.mb - mb) ? b : a)).checked = true;
     shop.elements.network.value = id;
     document.body.dataset.net = $("[data-sim]").dataset.net = link.dataset.netOf;
     link.scrollIntoView({ block: "nearest", inline: "center", behavior: "instant" });
-    slide(link.parentElement);
     paint(); checkPhone();
   }
   function checkPhone(final) {
@@ -199,9 +173,12 @@ if (shop) {
   shop.noValidate = true; // the messages beside each field say more than the browser's own
 
   shop.addEventListener("change", (e) => { if (e.target.name === "package") paint(); });
-  $$("[data-bars] input").forEach((range) => range.addEventListener("input", () => {
-    const next = $$("input[name=package]", group())[range.value];
-    if (!next.checked) { next.checked = true; navigator.vibrate?.(6); paint(); }
+  // A price in the full list picks that bundle at the counter.
+  $$("[data-pick]").forEach((a) => a.addEventListener("click", (e) => {
+    if (e.metaKey || e.ctrlKey || e.button) return;
+    e.preventDefault(); show(a.dataset.of);
+    $(`input[name=package][value="${a.dataset.pick}"]`).checked = true;
+    paint(); shop.scrollIntoView(); phone.focus({ preventScroll: true });
   }));
   $$("[data-network]").forEach((a) => a.addEventListener("click", (e) => {
     if (e.metaKey || e.ctrlKey || e.button) return;
@@ -265,10 +242,11 @@ const calc = $("[data-calc]");
 if (calc) {
   const bundle = $("select", calc), price = $("[data-price-slider]", calc), count = $("[data-count-slider]", calc), fee = +calc.dataset.fee;
   const paint = () => {
-    const p = +price.value, profit = p - bundle.selectedOptions[0].dataset.base - Math.ceil((p * fee) / 10000);
-    $("[data-calc-price]", calc).textContent = ghs(p);
+    const p = +price.value;
+    const { base } = bundle.selectedOptions[0].dataset, charge = Math.ceil((p * fee) / 10000), each = p - base - charge;
+    for (const [key, value] of [["price", p], ["cost", -base], ["fee", -charge], ["each", each]]) $(`[data-calc-${key}]`, calc).textContent = ghs(value).replace("GH₵-", "-GH₵");
     $("[data-calc-count]", calc).textContent = count.value;
-    roll($("[data-roll=calc]", calc), ghs(Math.max(profit, 0) * count.value * 30));
+    roll($("[data-roll=calc]", calc), ghs(Math.max(each, 0) * count.value * 30));
   };
   bundle.addEventListener("change", () => {
     const { base, floor } = bundle.selectedOptions[0].dataset;
@@ -280,18 +258,6 @@ if (calc) {
 }
 
 /* Order page: remembers the order on this device and swaps in progress as it happens. */
-function burst() {
-  if (calm) return;
-  const c = Object.assign(document.createElement("canvas"), { className: "confetti", width: innerWidth, height: innerHeight }), g = c.getContext("2d");
-  document.body.append(c);
-  const bits = Array.from({ length: 90 }, () => ({ x: innerWidth * (.2 + Math.random() * .3), y: innerHeight * .4, vx: (Math.random() - .4) * 16, vy: -6 - Math.random() * 12, r: Math.random() * 6, s: 5 + Math.random() * 7, c: ["#ffcb05", "#d3001f", "#1d3fb0", "#25c47c", "#ffffff"][Math.random() * 5 | 0] }));
-  const start = performance.now();
-  (function frame(t) {
-    g.clearRect(0, 0, c.width, c.height);
-    for (const b of bits) { b.x += b.vx; b.y += b.vy += .45; b.vx *= .985; b.r += .12; g.save(); g.translate(b.x, b.y); g.rotate(b.r); g.fillStyle = b.c; g.fillRect(-b.s / 2, -b.s / 4, b.s, b.s / 2); g.restore(); }
-    t - start < 2600 ? requestAnimationFrame(frame) : c.remove();
-  })(start);
-}
 if ($("#live")) {
   const { order, label, phone } = $("#live").dataset;
   store.set("orders", [{ order, label, phone, at: Date.now() }, ...store.get("orders").filter((o) => o.order !== order)].slice(0, 10));
@@ -304,7 +270,6 @@ if ($("#live")) {
       if (res.ok && next && next.dataset.status !== now.dataset.status) {
         const swap = () => { now.replaceWith(next); $$("[data-roll]", next).forEach((el) => roll(el, el.textContent.trim())); };
         document.startViewTransition && !calm ? document.startViewTransition(swap) : swap();
-        if (next.dataset.status === "delivered") burst();
       }
     } catch { /* offline: try again on the next round */ }
     setTimeout(check, 8000);
@@ -338,7 +303,6 @@ if (slug) $("#store").addEventListener("input", (e) => {
   const name = e.target.value.trim();
   slug.textContent = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "your-store";
   $("[data-store]").textContent = name || "Your store";
-  $("[data-initials]").textContent = (name || "Your Store").split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
 });
 
 /* Search and status filters over lists. */
@@ -387,7 +351,7 @@ if (markups) {
   const paint = () => {
     const r = +markups.elements.retail.value || 0, s = +markups.elements.seller.value || 0, up = (n) => Math.ceil(Math.round(n * 100) / 1000) * 10;
     const mine = up(1000 * (1 + r / 100));
-    $("[data-example]", markups).textContent = `Example: a bundle that costs you GHS 10.00 sells for ${ghs(mine)} on your store, and you keep ${ghs(mine - 1000 - Math.ceil((mine * markups.dataset.fee) / 10000))}. Sellers get it for ${ghs(up(1000 * (1 + s / 100)))}.`;
+    $("[data-example]", markups).textContent = `Example: a bundle that costs you GH₵10.00 sells for ${ghs(mine)} on your store, and you keep ${ghs(mine - 1000 - Math.ceil((mine * markups.dataset.fee) / 10000))}. Sellers get it for ${ghs(up(1000 * (1 + s / 100)))}.`;
   };
   $$("[data-pair]", markups).forEach((range) => {
     const box = markups.elements[range.dataset.pair];

@@ -24,6 +24,8 @@ export type Offer = {
   sellerProfit: number;
 };
 
+/** Most phones in Ghana are on MTN, then Telecel, so those come first everywhere. */
+const NETWORK_ORDER = "n.name LIKE 'MTN%' DESC, n.name LIKE 'TELECEL%' DESC, n.name";
 const OFFER_SQL = `
   SELECT p.id, p.network_id, n.name AS network, p.mb, p.cost, p.in_stock AND n.active AS in_stock, sp.price AS seller_price
   FROM packages p JOIN networks n ON n.id = p.network_id
@@ -48,14 +50,14 @@ function toOffer(row: OfferRow, sellerId: number | null): Offer {
 }
 
 export const offers = (sellerId: number | null) =>
-  all<OfferRow>(`${OFFER_SQL} ORDER BY n.name, p.mb`, sellerId).map((row) => toOffer(row, sellerId));
+  all<OfferRow>(`${OFFER_SQL} ORDER BY ${NETWORK_ORDER}, p.mb`, sellerId).map((row) => toOffer(row, sellerId));
 
 export function offer(packageId: number, sellerId: number | null): Offer | null {
   const row = get<OfferRow>(`${OFFER_SQL} AND p.id = ?2`, sellerId, packageId);
   return row && toOffer(row, sellerId);
 }
 
-export const networks = () => all<Network>("SELECT * FROM networks ORDER BY name");
+export const networks = () => all<Network>(`SELECT * FROM networks n ORDER BY ${NETWORK_ORDER}`);
 
 export function setSellerPrices(sellerId: number, prices: Map<number, number>) {
   db.transaction(() => {
@@ -63,8 +65,8 @@ export function setSellerPrices(sellerId: number, prices: Map<number, number>) {
       const price = prices.get(o.id);
       if (price === undefined || price === o.price) continue;
       const label = `${o.network} ${o.mb / 1000}GB`;
-      if (price < o.floor) throw new UserError(`${label} must be at least GHS ${(o.floor / 100).toFixed(2)}, or you would lose money on it.`);
-      if (price > o.base * 3) throw new UserError(`${label} can be at most GHS ${((o.base * 3) / 100).toFixed(2)}.`);
+      if (price < o.floor) throw new UserError(`${label} must be at least GH₵${(o.floor / 100).toFixed(2)}, or you would lose money on it.`);
+      if (price > o.base * 3) throw new UserError(`${label} can be at most GH₵${((o.base * 3) / 100).toFixed(2)}.`);
       run("INSERT INTO seller_prices VALUES (?, ?, ?) ON CONFLICT DO UPDATE SET price = excluded.price", sellerId, o.id, price);
     }
   })();

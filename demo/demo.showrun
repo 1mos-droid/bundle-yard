@@ -1,0 +1,520 @@
+{
+  "version": 2,
+  "projectId": "51dffab2-c60f-4068-8890-32525b368d49",
+  "videoPath": "demo-take/recording.webm",
+  "editor": {
+    "wallpaper": "#e9e6dc",
+    "shadowIntensity": 0,
+    "backgroundBlur": 0,
+    "zoomMotionBlur": 0,
+    "connectZooms": true,
+    "zoomInDurationMs": 200,
+    "zoomInOverlapMs": 500,
+    "zoomOutDurationMs": 285.7142857142857,
+    "connectedZoomGapMs": 500,
+    "connectedZoomDurationMs": 1000,
+    "zoomInEasing": "recordly",
+    "zoomOutEasing": "recordly",
+    "connectedZoomEasing": "glide",
+    "showCursor": false,
+    "loopCursor": false,
+    "alwaysUsePointerCursor": false,
+    "cursorStyle": "tahoe",
+    "cursorSize": 2.5,
+    "cursorSmoothing": 0.67,
+    "cursorSpringStiffnessMultiplier": 1.35,
+    "cursorSpringDampingMultiplier": 0.79,
+    "cursorSpringMassMultiplier": 1.29,
+    "cameraSpringStiffnessMultiplier": 1,
+    "cameraSpringDampingMultiplier": 1.13,
+    "cameraSpringMassMultiplier": 1.12,
+    "zoomSmoothness": 0.5,
+    "zoomClassicMode": false,
+    "cursorMotionBlur": 0.6,
+    "cursorClickEffect": "none",
+    "cursorClickEffectColor": "#9CA3AF",
+    "cursorPerButtonClickEffects": {
+      "enabled": false,
+      "buttons": {}
+    },
+    "cursorClickEffectScale": 1,
+    "cursorClickEffectOpacity": 1,
+    "cursorClickEffectDurationMs": 600,
+    "cursorClickBounce": 1.5,
+    "cursorClickBounceDuration": 230,
+    "cursorSway": 0.4,
+    "cursorZoomScaling": 1,
+    "cursorIdleHide": {
+      "enabled": true,
+      "idleThresholdMs": 2000,
+      "fadeDelayMs": 500,
+      "fadeDurationMs": 300,
+      "movementTolerancePx": 2
+    },
+    "borderRadius": 6,
+    "padding": {
+      "top": 10,
+      "bottom": 10,
+      "left": 10,
+      "right": 10,
+      "linked": true
+    },
+    "cropRegion": {
+      "x": 0,
+      "y": 0,
+      "width": 1,
+      "height": 1
+    },
+    "webcam": {
+      "previewFrame": "soft-blur",
+      "shape": "circle",
+      "enabled": false,
+      "sourcePath": null,
+      "loop": false,
+      "mirror": true,
+      "cropRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      },
+      "positionPreset": "bottom-right",
+      "positionX": 1,
+      "positionY": 1,
+      "corner": "bottom-right",
+      "size": 50,
+      "width": 50,
+      "height": 50,
+      "reactToZoom": true,
+      "roundness": 20,
+      "roundnessVersion": 1,
+      "shadow": 0.2,
+      "timeOffsetMs": 0,
+      "margin": 24
+    },
+    "zoomRegions": [
+      {
+        "id": "zoom-1",
+        "startMs": 3994,
+        "endMs": 12373,
+        "depth": 2,
+        "focus": {
+          "cx": 0.8,
+          "cy": 0.62
+        },
+        "focusSpace": "source",
+        "mode": "manual"
+      }
+    ],
+    "trimRegions": [
+      {
+        "id": "trim-gap-1",
+        "startMs": 900,
+        "endMs": 2750
+      },
+      {
+        "id": "trim-gap-2",
+        "startMs": 6350,
+        "endMs": 7477
+      },
+      {
+        "id": "trim-gap-3",
+        "startMs": 10600,
+        "endMs": 11550
+      },
+      {
+        "id": "trim-gap-4",
+        "startMs": 17500,
+        "endMs": 18654
+      },
+      {
+        "id": "trim-gap-5",
+        "startMs": 20750,
+        "endMs": 24300
+      },
+      {
+        "id": "trim-gap-6",
+        "startMs": 25850,
+        "endMs": 30550
+      },
+      {
+        "id": "trim-gap-7",
+        "startMs": 34906,
+        "endMs": 36289
+      },
+      {
+        "id": "trim-gap-8",
+        "startMs": 46412,
+        "endMs": 48081
+      }
+    ],
+    "clipRegions": [
+      {
+        "id": "clip-1",
+        "startMs": 0,
+        "endMs": 3744,
+        "sourceStartMs": 2306,
+        "speed": 1,
+        "muted": false,
+        "showSourceAudio": false
+      },
+      {
+        "id": "clip-2",
+        "startMs": 3744,
+        "endMs": 11888,
+        "sourceStartMs": 7498,
+        "speed": 1,
+        "muted": false,
+        "showSourceAudio": false
+      },
+      {
+        "id": "clip-3",
+        "startMs": 11888,
+        "endMs": 25899,
+        "sourceStartMs": 16069,
+        "speed": 1,
+        "muted": false,
+        "showSourceAudio": false
+      },
+      {
+        "id": "clip-4",
+        "startMs": 25899,
+        "endMs": 32803,
+        "sourceStartMs": 30857,
+        "speed": 1,
+        "muted": false,
+        "showSourceAudio": false
+      },
+      {
+        "id": "clip-5",
+        "startMs": 32803,
+        "endMs": 35092,
+        "sourceStartMs": 37761,
+        "speed": 1,
+        "muted": false,
+        "showSourceAudio": false
+      },
+      {
+        "id": "clip-6",
+        "startMs": 35092,
+        "endMs": 36153,
+        "sourceStartMs": 41169,
+        "speed": 1,
+        "muted": false,
+        "showSourceAudio": false
+      },
+      {
+        "id": "clip-7",
+        "startMs": 36153,
+        "endMs": 40282,
+        "sourceStartMs": 42774,
+        "speed": 1,
+        "muted": false,
+        "showSourceAudio": false
+      }
+    ],
+    "speedRegions": [],
+    "annotationRegions": [],
+    "audioRegions": [],
+    "autoCaptions": [
+      {
+        "id": "note-1",
+        "startMs": 2306,
+        "endMs": 4700,
+        "text": "Pick a network. The page takes its colour."
+      },
+      {
+        "id": "note-2",
+        "startMs": 4750,
+        "endMs": 6050,
+        "text": "Pick a size."
+      },
+      {
+        "id": "note-3",
+        "startMs": 7498,
+        "endMs": 9699,
+        "text": "Type the number to load."
+      },
+      {
+        "id": "note-4",
+        "startMs": 9749,
+        "endMs": 12919,
+        "text": "It spots an MTN number on a Telecel bundle."
+      },
+      {
+        "id": "note-5",
+        "startMs": 16704,
+        "endMs": 19413,
+        "text": "Check the number once more, then pay."
+      },
+      {
+        "id": "note-6",
+        "startMs": 19713,
+        "endMs": 30080,
+        "text": "The order page updates by itself."
+      },
+      {
+        "id": "note-7",
+        "startMs": 31820,
+        "endMs": 36555,
+        "text": "Anyone can open a store."
+      },
+      {
+        "id": "note-8",
+        "startMs": 43074,
+        "endMs": 46903,
+        "text": "Sellers see every sale and what they earned."
+      }
+    ],
+    "autoCaptionSettings": {
+      "style": "reveal",
+      "enabled": true,
+      "timelineQuickAdd": true,
+      "language": "auto",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": 26,
+      "bottomOffset": 3,
+      "horizontalPosition": 50,
+      "maxWidth": 80,
+      "maxRows": 1,
+      "animationStyle": "none",
+      "boxRadius": 5,
+      "textColor": "#FFFFFF",
+      "inactiveTextColor": "#FFFFFF",
+      "backgroundOpacity": 1
+    },
+    "aspectRatio": "native",
+    "sourceAudioTrackSettingsByClip": {},
+    "defaultSourceAudioTrackSettings": {}
+  },
+  "history": {
+    "version": 1,
+    "past": [
+      {
+        "zoomRegions": [],
+        "clipRegions": [
+          0
+        ],
+        "speedRegions": [],
+        "annotationRegions": [],
+        "audioRegions": [],
+        "autoCaptions": [],
+        "sourceAudioTrackSettingsByClip": 1,
+        "defaultSourceAudioTrackSettings": 2,
+        "selectedZoomId": null,
+        "selectedClipId": null,
+        "selectedAnnotationId": null,
+        "selectedAudioId": null
+      },
+      {
+        "zoomRegions": [],
+        "clipRegions": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "speedRegions": [],
+        "annotationRegions": [],
+        "audioRegions": [],
+        "autoCaptions": [],
+        "sourceAudioTrackSettingsByClip": 1,
+        "defaultSourceAudioTrackSettings": 2,
+        "selectedZoomId": null,
+        "selectedClipId": null,
+        "selectedAnnotationId": null,
+        "selectedAudioId": null
+      }
+    ],
+    "current": {
+      "zoomRegions": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "clipRegions": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "speedRegions": [],
+      "annotationRegions": [],
+      "audioRegions": [],
+      "autoCaptions": [],
+      "sourceAudioTrackSettingsByClip": 1,
+      "defaultSourceAudioTrackSettings": 2,
+      "selectedZoomId": null,
+      "selectedClipId": null,
+      "selectedAnnotationId": null,
+      "selectedAudioId": null
+    },
+    "future": [],
+    "values": [
+      {
+        "id": "clip-1",
+        "startMs": 0,
+        "endMs": 48080,
+        "speed": 1,
+        "muted": false,
+        "showSourceAudio": false
+      },
+      {},
+      {},
+      {
+        "id": "clip-1",
+        "startMs": 0,
+        "endMs": 900,
+        "speed": 1,
+        "muted": false,
+        "showSourceAudio": false
+      },
+      {
+        "id": "clip-7b2a7db5-1935-49bb-8be7-c9a8f55f446e",
+        "startMs": 900,
+        "endMs": 4500,
+        "sourceStartMs": 2750,
+        "speed": 1,
+        "muted": false,
+        "showSourceAudio": false
+      },
+      {
+        "id": "clip-55f34ce0-4601-4995-ba45-cf2a711c948a",
+        "startMs": 4500,
+        "endMs": 7623,
+        "sourceStartMs": 7477,
+        "speed": 1,
+        "muted": false,
+        "showSourceAudio": false
+      },
+      {
+        "id": "clip-580fb7e9-e590-4b4f-848e-c5395e2197f5",
+        "startMs": 7623,
+        "endMs": 13573,
+        "sourceStartMs": 11550,
+        "speed": 1,
+        "muted": false,
+        "showSourceAudio": false
+      },
+      {
+        "id": "clip-2e4a3ffa-f70a-438d-ba94-ffc136bdb1e9",
+        "startMs": 13573,
+        "endMs": 15669,
+        "sourceStartMs": 18654,
+        "speed": 1,
+        "muted": false,
+        "showSourceAudio": false
+      },
+      {
+        "id": "clip-da8dff45-921a-433b-ac1b-40fb3adc7475",
+        "startMs": 15669,
+        "endMs": 17219,
+        "sourceStartMs": 24300,
+        "speed": 1,
+        "muted": false,
+        "showSourceAudio": false
+      },
+      {
+        "id": "clip-695f216b-1548-4c1c-84e5-0822d7cf33cf",
+        "startMs": 17219,
+        "endMs": 21575,
+        "sourceStartMs": 30550,
+        "speed": 1,
+        "muted": false,
+        "showSourceAudio": false
+      },
+      {
+        "id": "clip-2d29a054-ffab-47f7-ad6e-0a07f05e0e79",
+        "startMs": 21575,
+        "endMs": 31698,
+        "sourceStartMs": 36289,
+        "speed": 1,
+        "muted": false,
+        "showSourceAudio": false
+      },
+      {
+        "id": "zoom-1",
+        "startMs": 900,
+        "endMs": 4500,
+        "depth": 3,
+        "focus": {
+          "cx": 0.22890625,
+          "cy": 0.37125
+        },
+        "focusSpace": "source",
+        "mode": "auto"
+      },
+      {
+        "id": "zoom-2",
+        "startMs": 4500,
+        "endMs": 7623,
+        "depth": 3,
+        "focus": {
+          "cx": 0.72265625,
+          "cy": 0.51125
+        },
+        "focusSpace": "source",
+        "mode": "auto"
+      },
+      {
+        "id": "zoom-3",
+        "startMs": 7623,
+        "endMs": 13573,
+        "depth": 3,
+        "focus": {
+          "cx": 0.7296875,
+          "cy": 0.67375
+        },
+        "focusSpace": "source",
+        "mode": "auto"
+      },
+      {
+        "id": "zoom-4",
+        "startMs": 13605,
+        "endMs": 15669,
+        "depth": 3,
+        "focus": {
+          "cx": 0.57734375,
+          "cy": 0.6575
+        },
+        "focusSpace": "source",
+        "mode": "auto"
+      },
+      {
+        "id": "zoom-5",
+        "startMs": 17219,
+        "endMs": 21575,
+        "depth": 3,
+        "focus": {
+          "cx": 0.81484375,
+          "cy": 0.04
+        },
+        "focusSpace": "source",
+        "mode": "auto"
+      },
+      {
+        "id": "zoom-6",
+        "startMs": 21784,
+        "endMs": 29280,
+        "depth": 3,
+        "focus": {
+          "cx": 0.87578125,
+          "cy": 0.04
+        },
+        "focusSpace": "source",
+        "mode": "auto"
+      }
+    ]
+  }
+}

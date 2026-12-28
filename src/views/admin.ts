@@ -21,20 +21,20 @@ export const adminOrders = (ctx: Context, d: AdminHome) => appPage(ctx, "/admin"
     <section class="card"><h2>You kept, 30 days</h2><p class="amount">${ghs(d.margin)}</p><p>After bundles, sellers and Paystack</p></section>
     <a class="card" href="/admin/withdrawals"><h2>Withdrawals to review</h2><p class="amount">${d.pendingWithdrawals}</p><p>${d.pendingWithdrawals ? "Sellers are waiting" : "All caught up"}</p></a>
   </div>
-  <section class="list"><h2>Needs your decision</h2>${d.attention.length === 0 ? empty("check", "Nothing is stuck", "Orders that fail after payment show up here.") : html`<ul class="rows">${d.attention.map((o) => html`<li class="row case">
+  <section class="list"><h2>Needs your decision</h2>${d.attention.length === 0 ? empty("Nothing is stuck", "Orders that fail after payment show up here.") : html`<ul class="rows">${d.attention.map((o) => html`<li class="row case">
     <span class="size-tag" data-net="${net(o.network)}">${volume(o.mb)}</span><div class="row-main"><b>${nicePhone(o.phone)}</b><small>${ghs(o.price)} for ${niceNetwork(o.network)}${o.paid_at && `, paid ${dateTime(o.paid_at)}`}. <a href="/orders/${o.ref}">${o.ref}</a></small><p>${o.note}</p></div>
     <div class="button-row">${o.status === "failed" && [
       confirm({ url: `/admin/orders/${o.ref}/retry`, button: "Send again", title: "Send this bundle again?", text: `This buys ${volume(o.mb)} from your Myztadata wallet for about ${ghs(o.cost)}. First check that the last attempt really failed.`, icon: "send" }),
       confirm({ url: `/admin/orders/${o.ref}/delivered`, button: "Mark delivered", title: "Mark as delivered?", text: "Only do this if Myztadata shows it as delivered. The buyer will see it as complete.", icon: "check" })]}
       ${confirm({ url: `/admin/orders/${o.ref}/refund`, button: "Refund buyer", title: `Refund ${ghs(o.price)}?`, text: "The money goes back through Paystack. This can't be undone.", icon: "undo-2", danger: true })}</div></li>`)}</ul>`}</section>
   <section class="card chart-card"><div class="card-head"><h2>Sales, last 14 days</h2><b>${ghs(d.days.reduce((s, x) => s + x.total, 0))}</b></div>${chart(d.days)}</section>
-  <section class="list" data-list><h2>Latest orders</h2>${d.recent.length === 0 ? empty("receipt", "No orders yet", "They'll appear here as soon as someone checks out.") : html`
+  <section class="list" data-list><h2>Latest orders</h2>${d.recent.length === 0 ? empty("No orders yet", "They'll appear here as soon as someone checks out.") : html`
     ${listTools("Search number, code or store", [["good", "Delivered"], ["wait", "In progress"], ["bad", "Needs a look"], ["mute", "Closed"]])}
     <ul class="rows">${d.recent.map((o) => orderRow(o, html`<b>${ghs(o.price)}</b><small>cost ${ghs(o.cost)}</small>`, `${o.store_name ?? SITE_NAME}, ${o.ref}`))}</ul>${noMatches}`}</section>`);
 
 export const adminWithdrawals = (ctx: Context, list: (Withdrawal & { store_name: string; email: string })[]) => appPage(ctx, "/admin/withdrawals", "Withdrawals", html`<section class="list" data-list>
-  ${list.length === 0 ? empty("banknote", "No requests yet", "When a seller asks for their profit, it shows here.") : html`${listTools("Search store, name or number", [["wait", "To review"], ["good", "Sent"], ["bad", "Declined"]])}
-  <ul class="rows">${list.map((w) => html`<li class="row case" data-tone-of="${{ pending: "wait", paid: "good", declined: "bad" }[w.status]}"><span class="size-tag" data-net="${net(w.momo_network)}">${icon("banknote")}</span>
+  ${list.length === 0 ? empty("No requests yet", "When a seller asks for their profit, it shows here.") : html`${listTools("Search store, name or number", [["wait", "To review"], ["good", "Sent"], ["bad", "Declined"]])}
+  <ul class="rows">${list.map((w) => html`<li class="row case" data-tone-of="${{ pending: "wait", paid: "good", declined: "bad" }[w.status]}"><span class="size-tag" data-net="${net(w.momo_network)}">${w.momo_network.split(" ")[0]}</span>
     <div class="row-main"><b>${ghs(w.amount)} to ${w.momo_name}</b><small>${w.momo_network}, ${nicePhone(w.momo_number)}</small><small>${w.store_name}, ${dateTime(w.created_at)}</small></div>${withdrawalBadge(w.status)}
     ${w.status === "pending" && html`<div class="button-row"><button class="button small" type="button" data-copy="${w.momo_number}">${icon("copy")}<span>Copy number</span></button>
       ${confirm({ url: `/admin/withdrawals/${w.id}/paid`, button: "Mark as sent", title: `Have you sent ${ghs(w.amount)}?`, text: `Send it to ${w.momo_name} on ${nicePhone(w.momo_number)} (${w.momo_network}) before you confirm.`, icon: "check" })}
@@ -42,7 +42,7 @@ export const adminWithdrawals = (ctx: Context, list: (Withdrawal & { store_name:
   "Send the money yourself first, then mark the request as sent.");
 
 export const adminSellers = (ctx: Context, list: (User & { balance: number; sold: number })[]) => appPage(ctx, "/admin/sellers", "Sellers", html`<section class="list" data-list>
-  ${list.length === 0 ? empty("users", "No sellers yet", "Share the sign-up page to get your first store.", html`<a class="button primary" href="/register">See the sign-up page</a>`) : html`${listTools("Search store, name, phone or email", [["good", "Open"], ["bad", "Suspended"]])}
+  ${list.length === 0 ? empty("No sellers yet", "Share the sign-up page to get your first store.", html`<a class="button primary" href="/register">See the sign-up page</a>`) : html`${listTools("Search store, name, phone or email", [["good", "Open"], ["bad", "Suspended"]])}
   <ul class="rows">${list.map((s) => html`<li class="row case" data-tone-of="${s.suspended ? "bad" : "good"}"><span class="avatar">${initials(s.store_name!)}</span>
     <div class="row-main"><b><a href="/s/${s.slug}">${s.store_name}</a></b><small>${s.name}, ${nicePhone(s.phone)}</small><small>${s.email}</small></div>
     <div class="row-end"><b>${ghs(s.balance)}</b><small>${s.sold} delivered</small></div>${s.suspended ? badge("bad", "Suspended") : badge("good", "Open")}
