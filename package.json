@@ -1,0 +1,19 @@
+{
+  "name": "bundle-yard",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "bun src/server.ts",
+    "dev": "bun --watch src/server.ts",
+    "create-admin": "bun src/create-admin.ts",
+    "test": "bun test",
+    "check": "tsc"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.5.0",
+    "typescript": "^7.1.2"
+  },
+  "dependencies": {
+    "uqr": "^0.1.3"
+  }
+}
