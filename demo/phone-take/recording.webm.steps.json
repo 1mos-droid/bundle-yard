@@ -13,146 +13,169 @@
 			"id": "script-1",
 			"action": "chapter",
 			"note": "Buy data on a phone",
-			"startMs": 148,
-			"endMs": 148
+			"startMs": 181,
+			"endMs": 181
 		},
 		{
 			"id": "script-2",
 			"action": "wait",
-			"startMs": 941,
-			"endMs": 2450
+			"startMs": 740,
+			"endMs": 2251
 		},
 		{
 			"id": "script-3",
 			"action": "move",
 			"label": "Email for the receipt",
 			"at": {
-				"cx": 0.2185897435897436,
-				"cy": 0.7924342105263158
+				"cx": 0.2455128205128205,
+				"cy": 0.8175986842105263
 			},
 			"box": {
-				"x": 0.04358974358974359,
-				"y": 0.7832236842105263,
-				"width": 0.35,
-				"height": 0.018421052631578946
+				"x": 0.08461538461538462,
+				"y": 0.8092105263157895,
+				"width": 0.3217948717948718,
+				"height": 0.016776315789473684
 			},
-			"startMs": 3735,
-			"endMs": 4291
+			"startMs": 4258,
+			"endMs": 4838
 		},
 		{
 			"id": "script-4",
 			"action": "drag",
-			"note": "An ordinary day. Pull the tape to pick a size.",
+			"note": "An ordinary day. Swipe to a size, and that much is stacked outside.",
 			"at": {
-				"cx": 0.8199999999999998,
-				"cy": 0.47
+				"cx": 0.883,
+				"cy": 0.567
 			},
 			"to": {
-				"cx": 0.22,
-				"cy": 0.47
+				"cx": 0.24,
+				"cy": 0.567
 			},
-			"startMs": 4513,
-			"endMs": 5996,
-			"pressMs": 5132
+			"near": {
+				"text": "G B",
+				"box": {
+					"x": 0.7256410256410256,
+					"y": 0.5575657894736842,
+					"width": 0.04551282051282051,
+					"height": 0.013157894736842105
+				}
+			},
+			"startMs": 7036,
+			"endMs": 8529,
+			"pressMs": 7640
 		},
 		{
 			"id": "script-5",
 			"action": "wait",
-			"startMs": 6779,
-			"endMs": 7591
+			"startMs": 9105,
+			"endMs": 10123
 		},
 		{
 			"id": "script-6",
 			"action": "drag",
+			"label": "1",
 			"at": {
-				"cx": 0.7799999999999999,
-				"cy": 0.47
+				"cx": 0.883,
+				"cy": 0.567
 			},
 			"to": {
-				"cx": 0.37999999999999995,
-				"cy": 0.47
+				"cx": 0.24,
+				"cy": 0.567
 			},
-			"startMs": 7817,
-			"endMs": 9124,
-			"pressMs": 8353
+			"box": {
+				"x": 0.8589743589743589,
+				"y": 0.555921052631579,
+				"width": 0.014102564102564103,
+				"height": 0.020394736842105264
+			},
+			"startMs": 12329,
+			"endMs": 13778,
+			"pressMs": 12899
 		},
 		{
 			"id": "script-7",
 			"action": "wait",
-			"startMs": 9896,
-			"endMs": 11108
+			"startMs": 14624,
+			"endMs": 16035
 		},
 		{
 			"id": "script-8",
 			"action": "click",
-			"note": "Each network has its own colour.",
+			"note": "The kiosk is painted for each network.",
+			"label": "Telggel",
 			"count": 1,
 			"button": "left",
 			"at": {
-				"cx": 0.38199999999999995,
-				"cy": 0.145
+				"cx": 0.38599999999999995,
+				"cy": 0.151
+			},
+			"box": {
+				"x": 0.32564102564102565,
+				"y": 0.14539473684210527,
+				"width": 0.1141025641025641,
+				"height": 0.018421052631578946
 			},
 			"near": {
-				"text": "cata",
+				"text": "MTN",
 				"box": {
-					"x": 0.2987179487179487,
-					"y": 0.07368421052631578,
-					"width": 0.12179487179487179,
-					"height": 0.01611842105263158
+					"x": 0.11153846153846154,
+					"y": 0.14802631578947367,
+					"width": 0.075,
+					"height": 0.0125
 				}
 			},
-			"startMs": 11319,
-			"endMs": 11951,
-			"pressMs": 11880
+			"startMs": 16255,
+			"endMs": 16937,
+			"pressMs": 16858
 		},
 		{
 			"id": "script-9",
 			"action": "wait",
-			"startMs": 12690,
-			"endMs": 13902
+			"startMs": 17744,
+			"endMs": 18956
 		},
 		{
 			"id": "script-10",
 			"action": "click",
 			"note": "Type the number to load.",
-			"label": "024 000",
+			"label": "024 000 G200",
 			"count": 1,
 			"button": "left",
 			"at": {
-				"cx": 0.4,
-				"cy": 0.6969999999999998
+				"cx": 0.403,
+				"cy": 0.7210000000000001
 			},
 			"box": {
-				"x": 0.04487179487179487,
-				"y": 0.6832236842105263,
-				"width": 0.25769230769230766,
-				"height": 0.024342105263157894
+				"x": 0.09102564102564102,
+				"y": 0.7125,
+				"width": 0.4205128205128205,
+				"height": 0.023026315789473683
 			},
 			"near": {
 				"text": "Senditto",
 				"box": {
-					"x": 0.04230769230769231,
-					"y": 0.6486842105263158,
-					"width": 0.1641025641025641,
-					"height": 0.014802631578947368
+					"x": 0.08333333333333333,
+					"y": 0.6822368421052631,
+					"width": 0.15,
+					"height": 0.013486842105263158
 				}
 			},
-			"startMs": 14126,
-			"endMs": 14850,
-			"pressMs": 14780
+			"startMs": 21180,
+			"endMs": 21911,
+			"pressMs": 21837
 		},
 		{
 			"id": "script-11",
 			"action": "type",
 			"text": "0240001234",
-			"startMs": 18994,
-			"endMs": 19629
+			"startMs": 26029,
+			"endMs": 26672
 		},
 		{
 			"id": "script-12",
 			"action": "wait",
-			"startMs": 20401,
-			"endMs": 21916
+			"startMs": 27525,
+			"endMs": 29040
 		},
 		{
 			"id": "script-13",
@@ -161,27 +184,27 @@
 			"count": 1,
 			"button": "left",
 			"at": {
-				"cx": 0.238,
-				"cy": 0.771
+				"cx": 0.248,
+				"cy": 0.753
 			},
 			"near": {
 				"text": "024 000 1234 looks like an MTN number.",
 				"box": {
-					"x": 0.07948717948717948,
-					"y": 0.7072368421052632,
-					"width": 0.7455128205128205,
-					"height": 0.015460526315789473
+					"x": 0.08397435897435897,
+					"y": 0.6858552631578947,
+					"width": 0.8070512820512821,
+					"height": 0.01611842105263158
 				}
 			},
-			"startMs": 26125,
-			"endMs": 26614,
-			"pressMs": 26536
+			"startMs": 33043,
+			"endMs": 33542,
+			"pressMs": 33467
 		},
 		{
 			"id": "script-14",
 			"action": "wait",
-			"startMs": 27311,
-			"endMs": 28327
+			"startMs": 34325,
+			"endMs": 35357
 		},
 		{
 			"id": "script-15",
@@ -190,203 +213,234 @@
 			"count": 1,
 			"button": "left",
 			"at": {
-				"cx": 0.4,
-				"cy": 0.737
+				"cx": 0.403,
+				"cy": 0.7199999999999999
 			},
 			"box": {
-				"x": 0.04230769230769231,
-				"y": 0.7282894736842105,
-				"width": 0.367948717948718,
-				"height": 0.019736842105263157
+				"x": 0.08846153846153847,
+				"y": 0.7069078947368421,
+				"width": 0.38269230769230766,
+				"height": 0.04177631578947368
 			},
 			"near": {
 				"text": "Email for the receipt",
 				"box": {
-					"x": 0.04358974358974359,
-					"y": 0.6898026315789474,
-					"width": 0.35,
-					"height": 0.018421052631578946
+					"x": 0.08461538461538462,
+					"y": 0.675,
+					"width": 0.3217948717948718,
+					"height": 0.016776315789473684
 				}
 			},
-			"startMs": 28647,
-			"endMs": 29124,
-			"pressMs": 29049
+			"startMs": 39372,
+			"endMs": 39859,
+			"pressMs": 39779
 		},
 		{
 			"id": "script-16",
 			"action": "type",
 			"text": "buyer@example.com",
-			"startMs": 29742,
-			"endMs": 30801,
+			"startMs": 44030,
+			"endMs": 45104,
 			"typedAt": {
-				"x": 0.038461538461538464,
-				"y": 0.7263157894736842,
-				"width": 0.4153846153846154,
-				"height": 0.02368421052631579
+				"x": 0.08461538461538462,
+				"y": 0.7026315789473684,
+				"width": 0.43846153846153846,
+				"height": 0.02763157894736842
 			}
 		},
 		{
 			"id": "script-17",
 			"action": "click",
+			"label": "Ferg",
 			"count": 1,
 			"button": "left",
 			"at": {
-				"cx": 0.757,
-				"cy": 0.83
+				"cx": 0.751,
+				"cy": 0.81
+			},
+			"box": {
+				"x": 0.5884615384615385,
+				"y": 0.8,
+				"width": 0.08974358974358974,
+				"height": 0.021052631578947368
 			},
 			"near": {
-				"text": "Pay",
+				"text": "to 024 000 1234",
 				"box": {
-					"x": 0.5666666666666667,
-					"y": 0.8210526315789474,
-					"width": 0.09743589743589744,
-					"height": 0.019736842105263157
+					"x": 0.041025641025641026,
+					"y": 0.8138157894736842,
+					"width": 0.28397435897435896,
+					"height": 0.013157894736842105
 				}
 			},
-			"startMs": 31496,
-			"endMs": 32073,
-			"pressMs": 32000
+			"startMs": 49155,
+			"endMs": 49741,
+			"pressMs": 49658
 		},
 		{
 			"id": "script-18",
 			"action": "wait",
-			"startMs": 32779,
-			"endMs": 34293
+			"startMs": 50540,
+			"endMs": 52059
 		},
 		{
 			"id": "script-19",
 			"action": "click",
 			"note": "Check the number once more, then pay.",
-			"label": "Yes, pay how",
+			"label": "Yes, pay mow",
 			"count": 1,
 			"button": "left",
 			"at": {
-				"cx": 0.702,
-				"cy": 0.936
+				"cx": 0.705,
+				"cy": 0.933
 			},
 			"box": {
-				"x": 0.5384615384615384,
-				"y": 0.9276315789473685,
-				"width": 0.3282051282051282,
-				"height": 0.019078947368421053
+				"x": 0.5692307692307692,
+				"y": 0.9203947368421053,
+				"width": 0.2641025641025641,
+				"height": 0.026973684210526316
 			},
-			"near": {
-				"text": "Change it",
-				"box": {
-					"x": 0.16153846153846155,
-					"y": 0.9266447368421052,
-					"width": 0.1762820512820513,
-					"height": 0.019407894736842107
-				}
-			},
-			"startMs": 34599,
-			"endMs": 35089,
-			"pressMs": 35011
+			"startMs": 54078,
+			"endMs": 54614,
+			"pressMs": 54532
 		},
 		{
 			"id": "script-20",
 			"action": "wait",
-			"note": "The bar fills as the order moves.",
-			"startMs": 35785,
-			"endMs": 43795
+			"note": "A taxi takes the bundles to the phone.",
+			"startMs": 55396,
+			"endMs": 63408
 		},
 		{
 			"id": "script-21",
 			"action": "wait",
-			"note": "On public holidays, the shop dresses up.",
-			"startMs": 44584,
-			"endMs": 59594
+			"note": "On public holidays, the yard is dressed for the day.",
+			"startMs": 63547,
+			"endMs": 81559
 		}
 	],
 	"labelsRead": true,
 	"still": [
 		{
 			"startMs": 0,
-			"endMs": 3750
+			"endMs": 4250
 		},
 		{
-			"startMs": 4200,
-			"endMs": 4550
+			"startMs": 4715,
+			"endMs": 7050
 		},
 		{
-			"startMs": 6150,
-			"endMs": 7800
+			"startMs": 8750,
+			"endMs": 12350
 		},
 		{
-			"startMs": 9300,
-			"endMs": 11342
+			"startMs": 13950,
+			"endMs": 16279
 		},
 		{
-			"startMs": 12250,
-			"endMs": 14150
+			"startMs": 17350,
+			"endMs": 21200
 		},
 		{
-			"startMs": 14800,
-			"endMs": 19000
+			"startMs": 21850,
+			"endMs": 26000
 		},
 		{
-			"startMs": 19750,
-			"endMs": 26150
+			"startMs": 26850,
+			"endMs": 33100
 		},
 		{
-			"startMs": 26900,
-			"endMs": 28650
-		},
-		{
-			"startMs": 29100,
-			"endMs": 29700
-		},
-		{
-			"startMs": 30750,
-			"endMs": 31500
-		},
-		{
-			"startMs": 32250,
-			"endMs": 34600
-		},
-		{
-			"startMs": 36050,
-			"endMs": 36400
-		},
-		{
-			"startMs": 36950,
-			"endMs": 37300
-		},
-		{
-			"startMs": 38300,
-			"endMs": 38750
-		},
-		{
-			"startMs": 39150,
+			"startMs": 34050,
 			"endMs": 39400
 		},
 		{
-			"startMs": 41050,
-			"endMs": 44450
+			"startMs": 39800,
+			"endMs": 44000
 		},
 		{
-			"startMs": 44850,
-			"endMs": 46350
+			"startMs": 45050,
+			"endMs": 49150
 		},
 		{
-			"startMs": 46700,
-			"endMs": 48300
+			"startMs": 49900,
+			"endMs": 54100
 		},
 		{
-			"startMs": 48650,
-			"endMs": 50200
+			"startMs": 58100,
+			"endMs": 58350
 		},
 		{
-			"startMs": 50550,
-			"endMs": 52100
+			"startMs": 61350,
+			"endMs": 65750
 		},
 		{
-			"startMs": 52450,
-			"endMs": 54000
+			"startMs": 66200,
+			"endMs": 67650
 		},
 		{
-			"startMs": 54350,
-			"endMs": 61100
+			"startMs": 68000,
+			"endMs": 69550
+		},
+		{
+			"startMs": 69850,
+			"endMs": 71450
+		},
+		{
+			"startMs": 71750,
+			"endMs": 73350
+		},
+		{
+			"startMs": 73650,
+			"endMs": 75250
+		},
+		{
+			"startMs": 75600,
+			"endMs": 82400
 		}
-	]
+	],
+	"reshot": {
+		"from": "phone",
+		"notes": [
+			{
+				"about": "steps",
+				"text": "All 11 steps are there again.",
+				"key": "stepsAll",
+				"vars": {
+					"count": 11
+				}
+			},
+			{
+				"about": "steps",
+				"text": "“024 000” is called “024 000 G200” now.",
+				"key": "renamed",
+				"vars": {
+					"was": "024 000",
+					"is": "024 000 G200"
+				},
+				"atMs": 21837
+			},
+			{
+				"about": "steps",
+				"text": "“Yes, pay how” is called “Yes, pay mow” now.",
+				"key": "renamed",
+				"vars": {
+					"was": "Yes, pay how",
+					"is": "Yes, pay mow"
+				},
+				"atMs": 54532
+			},
+			{
+				"about": "cut",
+				"text": "6 seconds of extra waiting are left out.",
+				"key": "waiting",
+				"vars": {
+					"seconds": 6
+				}
+			}
+		],
+		"lengthMs": {
+			"before": 33891,
+			"after": 36608
+		}
+	}
 }

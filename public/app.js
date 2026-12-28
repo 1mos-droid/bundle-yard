@@ -165,7 +165,7 @@ if (shop) {
 
   function paint() {
     const t = chosen(), g = group();
-    $("[data-rate]").textContent = t.dataset.rate;
+    $("[data-rate-text]").textContent = t.dataset.rate;
     $("[data-net-name]").textContent = g.dataset.name;
     $("[data-bar-size]").textContent = `${size(t)} ${g.dataset.name}`;
     const open = "stock" in t.dataset;

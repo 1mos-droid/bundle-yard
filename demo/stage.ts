@@ -55,7 +55,7 @@ async function delivered(key: string, code: string) {
   const stamp = String(Math.floor(Date.now() / 1000));
   await fetch(`${BASE}/webhooks/myztadata`, { method: "POST", body, headers: {
     "x-myztadata-timestamp": stamp, "x-myztadata-signature": createHmac("sha256", SECRET).update(`${stamp}.${body}`).digest("hex") } });
-  if (show) { setTimeout(parade, 4500, show); show = undefined; }
+  if (show) { setTimeout(parade, 7500, show); show = undefined; }
 }
 
 let show: ((script: string) => void) | undefined;

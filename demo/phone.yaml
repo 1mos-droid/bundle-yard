@@ -58,7 +58,7 @@ steps:
   - wait: 8s
     note: A taxi takes the bundles to the phone.
   # demo/stage.ts changes the day by itself now.
-  - wait: 15s
+  - wait: 18s
     note: On public holidays, the yard is dressed for the day.
 
 outputs:

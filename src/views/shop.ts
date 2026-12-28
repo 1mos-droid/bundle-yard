@@ -53,7 +53,7 @@ export function shop(ctx: Context, d: ShopData) {
           data-mb="${o.mb}" data-amount="${amount}" data-unit="${unit}" data-price="${ghs(o.price)}" data-rate="${rate(o, g.list)}" data-pile="${pile(g.n.name, o.mb)}" ${o.inStock && html`data-stock`}>
           <b>${amount}<i>${unit}</i></b><small>${cedis(o.price)}</small>${!o.inStock && html`<span class="sr">Out of stock</span>`}</label>`;
       })}</div></fieldset>`)}
-    <p class="rate"><span data-rate>${rate(chosen, current.list)}</span><button class="text-button" type="button" command="show-modal" commandfor="prices">All prices</button></p>
+    <p class="rate"><span data-rate-text>${rate(chosen, current.list)}</span><button class="text-button" type="button" command="show-modal" commandfor="prices">All prices</button></p>
     <div class="to">${field("Send it to", "phone", html`type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20" placeholder="024 000 0000" enterkeyhint="next" required ${attr(v.phone)}`,
       { hint: "Check it well. Sent data can't be moved.", after: html`<button class="button small" type="button" data-contacts hidden>Contacts</button><span class="tick" aria-hidden="true">${icon("check")}</span>` })}
     <div class="recent" data-recent hidden></div>
