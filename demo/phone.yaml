@@ -1,0 +1,69 @@
+# The phone film in the README. demo/shoot.sh plays it with Showrun and makes both files again.
+# The shop in it is demo/stage.ts: sample prices, no real network and no real payment.
+#
+# Showrun's own phones only open public pages, so demo/stage.ts --phone makes a window into one:
+# a phone's size and sharpness, and every click and drag is a finger on the glass.
+# Places are parts of that window. When the layout changes, correct the place below its comment.
+# They're a hair off the ones in the saved take on purpose: then Showrun goes by the place alone,
+# and doesn't look for the old picture on a part of the page that is only a flat colour.
+
+record:
+  window: Bundle Yard
+
+look: phone.showrun
+
+steps:
+  - chapter: Buy data on a phone
+  - wait: 1.5s
+  # Showrun starts once it can read this.
+  - point at: Email for the receipt
+  # The bar above the tape
+  - drag:
+    at: 82.3% 47%
+    to: 22% 47%
+    note: An ordinary day. Pull the tape to pick a size.
+  - wait: 0.8s
+  - drag:
+    at: 78.3% 47%
+    to: 38% 47%
+  - wait: 1.2s
+  # Telecel
+  - click:
+    at: 38.5% 14.5%
+    note: Each network has its own colour.
+  - wait: 1.2s
+  # Send it to
+  - click:
+    at: 40.3% 69.7%
+    note: Type the number to load.
+  - type: "0240001234"
+  - wait: 1.5s
+  # Switch to MTN
+  - click:
+    at: 24.1% 77.1%
+    note: A number on another network is caught before you pay.
+  - wait: 1s
+  # Email for the receipt
+  - click:
+    at: 40.3% 73.7%
+  - type: buyer@example.com
+  # Pay
+  - click:
+    at: 76.0% 83%
+  - wait: 1.5s
+  # Yes, pay now
+  - click:
+    at: 70.5% 93.6%
+    note: Check the number once more, then pay.
+  - wait: 8s
+    note: The bar fills as the order moves.
+  # demo/stage.ts changes the day by itself now.
+  - wait: 15s
+    note: On public holidays, the shop dresses up.
+
+outputs:
+  - file: phone.mp4
+    size: 720p
+  # GitHub shows pictures up to 10 MB.
+  - file: phone.gif
+    size: large

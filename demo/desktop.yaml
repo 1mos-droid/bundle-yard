@@ -1,0 +1,83 @@
+# The wide-screen film in the README. demo/shoot.sh plays it with Showrun and makes both files again.
+# It plays on Independence Day, so the shop is dressed for it.
+# The shop in it is demo/stage.ts: sample prices, no real network and no real payment.
+#
+# Showrun can't read every label on a coloured button, so clicks are places in the window.
+# When the layout changes, correct the place below its comment.
+# They're a hair off the ones in the saved take on purpose: then Showrun goes by the place alone,
+# and doesn't look for the old picture on a part of the page that is only a flat colour.
+
+record:
+  window: Bundle Yard
+  size: 1280x800
+
+look: desktop.showrun
+
+steps:
+  - chapter: Buy data
+  - wait: 1s
+  # Showrun starts once it can read this.
+  - point at: Email for the receipt
+  # The picture above the tape
+  - drag:
+    at: 72.3% 52%
+    to: 47% 52%
+    note: It is Independence Day. Pull the tape to pick a size.
+  - wait: 1s
+  # Telecel
+  - click:
+    at: 70.2% 13%
+    note: Networks keep their colours, so nobody gets lost.
+  - wait: 1s
+  # MTN
+  - click:
+    at: 59.5% 13%
+  # Send it to
+  - click:
+    at: 19.2% 81.5%
+    note: Type the number to load.
+  - type: "0240001234"
+  # Email for the receipt
+  - click:
+    at: 50.3% 81.5%
+  - type: buyer@example.com
+  # Pay
+  - click:
+    at: 84.1% 80.5%
+  - wait: 1.5s
+  # Yes, pay now
+  - click:
+    at: 57.2% 65.2%
+    note: Check the number once more, then pay.
+  - wait: 11s
+    note: The picture fills in as the order moves.
+
+  - chapter: Sell data
+  # Sell data
+  - click:
+    at: 82.2% 4%
+    note: Anyone can open a store.
+  # Store name
+  - click:
+    at: 70.3% 22.9%
+  - type: Kofi's Data
+  - wait: 1.5s
+  # Log in
+  - click:
+    at: 88.4% 4%
+  # Email
+  - click:
+    at: 70.3% 22.9%
+  - type: ama@example.com
+  - press: Tab
+  - type: demo-password
+  - press: Enter
+  - wait: 3s
+    note: Sellers see every sale and what they earned.
+
+outputs:
+  - file: desktop.mp4
+    size: 720p
+  # GitHub shows pictures up to 10 MB.
+  - file: desktop.gif
+    size: medium

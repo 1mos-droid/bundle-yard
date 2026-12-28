@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "projectId": "51dffab2-c60f-4068-8890-32525b368d49",
-  "videoPath": "demo-take/recording.webm",
+  "projectId": "a9308000-4c6a-4948-a4f0-936b344138c6",
+  "videoPath": "phone-take/recording.webm",
   "editor": {
     "wallpaper": "#e9e6dc",
     "shadowIntensity": 0,
@@ -51,13 +51,13 @@
       "fadeDurationMs": 300,
       "movementTolerancePx": 2
     },
-    "borderRadius": 6,
+    "borderRadius": 22,
     "padding": {
-      "top": 10,
-      "bottom": 10,
-      "left": 10,
-      "right": 10,
-      "linked": true
+      "top": 0,
+      "bottom": 70,
+      "left": 0,
+      "right": 0,
+      "linked": false
     },
     "cropRegion": {
       "x": 0,
@@ -92,122 +92,140 @@
       "timeOffsetMs": 0,
       "margin": 24
     },
-    "zoomRegions": [
-      {
-        "id": "zoom-1",
-        "startMs": 3994,
-        "endMs": 12373,
-        "depth": 2,
-        "focus": {
-          "cx": 0.8,
-          "cy": 0.62
-        },
-        "focusSpace": "source",
-        "mode": "manual"
-      }
-    ],
+    "zoomRegions": [],
     "trimRegions": [
       {
         "id": "trim-gap-1",
         "startMs": 900,
-        "endMs": 2750
+        "endMs": 3634
       },
       {
         "id": "trim-gap-2",
-        "startMs": 6350,
-        "endMs": 7477
+        "startMs": 7300,
+        "endMs": 8198
       },
       {
         "id": "trim-gap-3",
-        "startMs": 10600,
-        "endMs": 11550
+        "startMs": 12850,
+        "endMs": 15794
       },
       {
         "id": "trim-gap-4",
-        "startMs": 17500,
-        "endMs": 18654
+        "startMs": 17800,
+        "endMs": 22950
       },
       {
         "id": "trim-gap-5",
-        "startMs": 20750,
-        "endMs": 24300
+        "startMs": 25050,
+        "endMs": 25450
       },
       {
         "id": "trim-gap-6",
-        "startMs": 25850,
-        "endMs": 30550
+        "startMs": 30250,
+        "endMs": 31450
       },
       {
         "id": "trim-gap-7",
-        "startMs": 34906,
-        "endMs": 36289
-      },
-      {
-        "id": "trim-gap-8",
-        "startMs": 46412,
-        "endMs": 48081
+        "startMs": 39700,
+        "endMs": 45413
       }
     ],
     "clipRegions": [
       {
         "id": "clip-1",
         "startMs": 0,
-        "endMs": 3744,
-        "sourceStartMs": 2306,
+        "endMs": 2883,
+        "sourceStartMs": 3613,
         "speed": 1,
         "muted": false,
         "showSourceAudio": false
       },
       {
         "id": "clip-2",
-        "startMs": 3744,
-        "endMs": 11888,
-        "sourceStartMs": 7498,
+        "startMs": 2883,
+        "endMs": 5190,
+        "sourceStartMs": 7717,
         "speed": 1,
         "muted": false,
         "showSourceAudio": false
       },
       {
         "id": "clip-3",
-        "startMs": 11888,
-        "endMs": 25899,
-        "sourceStartMs": 16069,
+        "startMs": 5190,
+        "endMs": 7122,
+        "sourceStartMs": 11319,
         "speed": 1,
         "muted": false,
         "showSourceAudio": false
       },
       {
         "id": "clip-4",
-        "startMs": 25899,
-        "endMs": 32803,
-        "sourceStartMs": 30857,
+        "startMs": 7122,
+        "endMs": 8146,
+        "sourceStartMs": 14126,
         "speed": 1,
         "muted": false,
         "showSourceAudio": false
       },
       {
         "id": "clip-5",
-        "startMs": 32803,
-        "endMs": 35092,
-        "sourceStartMs": 37761,
+        "startMs": 8146,
+        "endMs": 10781,
+        "sourceStartMs": 18894,
         "speed": 1,
         "muted": false,
         "showSourceAudio": false
       },
       {
         "id": "clip-6",
-        "startMs": 35092,
-        "endMs": 36153,
-        "sourceStartMs": 41169,
+        "startMs": 10781,
+        "endMs": 12270,
+        "sourceStartMs": 26025,
         "speed": 1,
         "muted": false,
         "showSourceAudio": false
       },
       {
         "id": "clip-7",
-        "startMs": 36153,
-        "endMs": 40282,
-        "sourceStartMs": 42774,
+        "startMs": 12270,
+        "endMs": 14624,
+        "sourceStartMs": 28647,
+        "speed": 1,
+        "muted": false,
+        "showSourceAudio": false
+      },
+      {
+        "id": "clip-8",
+        "startMs": 14624,
+        "endMs": 16501,
+        "sourceStartMs": 31496,
+        "speed": 1,
+        "muted": false,
+        "showSourceAudio": false
+      },
+      {
+        "id": "clip-9",
+        "startMs": 16501,
+        "endMs": 18691,
+        "sourceStartMs": 34599,
+        "speed": 1,
+        "muted": false,
+        "showSourceAudio": false
+      },
+      {
+        "id": "clip-10",
+        "startMs": 18691,
+        "endMs": 21291,
+        "sourceStartMs": 39685,
+        "speed": 1,
+        "muted": false,
+        "showSourceAudio": false
+      },
+      {
+        "id": "clip-11",
+        "startMs": 21291,
+        "endMs": 33891,
+        "sourceStartMs": 44535,
         "speed": 1,
         "muted": false,
         "showSourceAudio": false
@@ -219,51 +237,45 @@
     "autoCaptions": [
       {
         "id": "note-1",
-        "startMs": 2306,
-        "endMs": 4700,
-        "text": "Pick a network. The page takes its colour."
+        "startMs": 3613,
+        "endMs": 10024,
+        "text": "Pull the tape to pick a size."
       },
       {
         "id": "note-2",
-        "startMs": 4750,
-        "endMs": 6050,
-        "text": "Pick a size."
+        "startMs": 11619,
+        "endMs": 13251,
+        "text": "Each network has its colour."
       },
       {
         "id": "note-3",
-        "startMs": 7498,
-        "endMs": 9699,
+        "startMs": 14126,
+        "endMs": 19829,
         "text": "Type the number to load."
       },
       {
         "id": "note-4",
-        "startMs": 9749,
-        "endMs": 12919,
-        "text": "It spots an MTN number on a Telecel bundle."
+        "startMs": 20129,
+        "endMs": 27314,
+        "text": "Wrong network? It says so."
       },
       {
         "id": "note-5",
-        "startMs": 16704,
-        "endMs": 19413,
-        "text": "Check the number once more, then pay."
+        "startMs": 32300,
+        "endMs": 35011,
+        "text": "One last look before you pay."
       },
       {
         "id": "note-6",
-        "startMs": 19713,
-        "endMs": 30080,
-        "text": "The order page updates by itself."
+        "startMs": 35789,
+        "endMs": 42285,
+        "text": "The bar fills as it moves."
       },
       {
         "id": "note-7",
-        "startMs": 31820,
-        "endMs": 36555,
-        "text": "Anyone can open a store."
-      },
-      {
-        "id": "note-8",
-        "startMs": 43074,
-        "endMs": 46903,
-        "text": "Sellers see every sale and what they earned."
+        "startMs": 44635,
+        "endMs": 57135,
+        "text": "On holidays, it dresses up."
       }
     ],
     "autoCaptionSettings": {
@@ -272,10 +284,10 @@
       "timelineQuickAdd": true,
       "language": "auto",
       "fontFamily": "Inter, sans-serif",
-      "fontSize": 26,
+      "fontSize": 44,
       "bottomOffset": 3,
       "horizontalPosition": 50,
-      "maxWidth": 80,
+      "maxWidth": 94,
       "maxRows": 1,
       "animationStyle": "none",
       "boxRadius": 5,
@@ -283,7 +295,7 @@
       "inactiveTextColor": "#FFFFFF",
       "backgroundOpacity": 1
     },
-    "aspectRatio": "native",
+    "aspectRatio": "9:16",
     "sourceAudioTrackSettingsByClip": {},
     "defaultSourceAudioTrackSettings": {}
   },
@@ -315,8 +327,7 @@
           6,
           7,
           8,
-          9,
-          10
+          9
         ],
         "speedRegions": [],
         "annotationRegions": [],
@@ -332,6 +343,7 @@
     ],
     "current": {
       "zoomRegions": [
+        10,
         11,
         12,
         13,
@@ -346,8 +358,7 @@
         6,
         7,
         8,
-        9,
-        10
+        9
       ],
       "speedRegions": [],
       "annotationRegions": [],
@@ -365,7 +376,7 @@
       {
         "id": "clip-1",
         "startMs": 0,
-        "endMs": 48080,
+        "endMs": 45410,
         "speed": 1,
         "muted": false,
         "showSourceAudio": false
@@ -381,136 +392,139 @@
         "showSourceAudio": false
       },
       {
-        "id": "clip-7b2a7db5-1935-49bb-8be7-c9a8f55f446e",
+        "id": "clip-18e5f36c-376d-49f5-8f75-0a09f0f30032",
         "startMs": 900,
-        "endMs": 4500,
-        "sourceStartMs": 2750,
+        "endMs": 4566,
+        "sourceStartMs": 3634,
         "speed": 1,
         "muted": false,
         "showSourceAudio": false
       },
       {
-        "id": "clip-55f34ce0-4601-4995-ba45-cf2a711c948a",
-        "startMs": 4500,
-        "endMs": 7623,
-        "sourceStartMs": 7477,
+        "id": "clip-90b07555-6f6b-4aa8-8e7a-1c3b76c4a393",
+        "startMs": 4566,
+        "endMs": 9218,
+        "sourceStartMs": 8198,
         "speed": 1,
         "muted": false,
         "showSourceAudio": false
       },
       {
-        "id": "clip-580fb7e9-e590-4b4f-848e-c5395e2197f5",
-        "startMs": 7623,
-        "endMs": 13573,
-        "sourceStartMs": 11550,
+        "id": "clip-d5d62ad2-3ebb-4d41-b57e-5007191d239f",
+        "startMs": 9218,
+        "endMs": 11224,
+        "sourceStartMs": 15794,
         "speed": 1,
         "muted": false,
         "showSourceAudio": false
       },
       {
-        "id": "clip-2e4a3ffa-f70a-438d-ba94-ffc136bdb1e9",
-        "startMs": 13573,
-        "endMs": 15669,
-        "sourceStartMs": 18654,
+        "id": "clip-01b086d7-643d-4e01-8c8f-acb7c5f484ae",
+        "startMs": 11224,
+        "endMs": 13324,
+        "sourceStartMs": 22950,
         "speed": 1,
         "muted": false,
         "showSourceAudio": false
       },
       {
-        "id": "clip-da8dff45-921a-433b-ac1b-40fb3adc7475",
-        "startMs": 15669,
-        "endMs": 17219,
-        "sourceStartMs": 24300,
+        "id": "clip-681f9302-41b9-4c03-b66a-ade5eb733237",
+        "startMs": 13324,
+        "endMs": 18124,
+        "sourceStartMs": 25450,
         "speed": 1,
         "muted": false,
         "showSourceAudio": false
       },
       {
-        "id": "clip-695f216b-1548-4c1c-84e5-0822d7cf33cf",
-        "startMs": 17219,
-        "endMs": 21575,
-        "sourceStartMs": 30550,
-        "speed": 1,
-        "muted": false,
-        "showSourceAudio": false
-      },
-      {
-        "id": "clip-2d29a054-ffab-47f7-ad6e-0a07f05e0e79",
-        "startMs": 21575,
-        "endMs": 31698,
-        "sourceStartMs": 36289,
+        "id": "clip-ad4a4dc1-d810-4e3c-9d1f-385296cc540e",
+        "startMs": 18124,
+        "endMs": 26374,
+        "sourceStartMs": 31450,
         "speed": 1,
         "muted": false,
         "showSourceAudio": false
       },
       {
         "id": "zoom-1",
-        "startMs": 900,
-        "endMs": 4500,
+        "startMs": 1539,
+        "endMs": 4566,
         "depth": 3,
         "focus": {
-          "cx": 0.22890625,
-          "cy": 0.37125
+          "cx": 0.8205128205128205,
+          "cy": 0.45
         },
         "focusSpace": "source",
         "mode": "auto"
       },
       {
         "id": "zoom-2",
-        "startMs": 4500,
-        "endMs": 7623,
+        "startMs": 4886,
+        "endMs": 7011,
         "depth": 3,
         "focus": {
-          "cx": 0.72265625,
-          "cy": 0.51125
+          "cx": 0.382051282051282,
+          "cy": 0.14473684210526316
         },
         "focusSpace": "source",
         "mode": "auto"
       },
       {
         "id": "zoom-3",
-        "startMs": 7623,
-        "endMs": 13573,
+        "startMs": 7198,
+        "endMs": 9218,
         "depth": 3,
         "focus": {
-          "cx": 0.7296875,
-          "cy": 0.67375
+          "cx": 0.4,
+          "cy": 0.7309210526315789
         },
         "focusSpace": "source",
         "mode": "auto"
       },
       {
         "id": "zoom-4",
-        "startMs": 13605,
-        "endMs": 15669,
+        "startMs": 11344,
+        "endMs": 13324,
         "depth": 3,
         "focus": {
-          "cx": 0.57734375,
-          "cy": 0.6575
+          "cx": 0.23846153846153847,
+          "cy": 0.7710526315789473
         },
         "focusSpace": "source",
         "mode": "auto"
       },
       {
         "id": "zoom-5",
-        "startMs": 17219,
-        "endMs": 21575,
+        "startMs": 13324,
+        "endMs": 16374,
         "depth": 3,
         "focus": {
-          "cx": 0.81484375,
-          "cy": 0.04
+          "cx": 0.2461538461538462,
+          "cy": 0.7381578947368421
+        },
+        "focusSpace": "source",
+        "mode": "manual"
+      },
+      {
+        "id": "zoom-6",
+        "startMs": 16374,
+        "endMs": 18124,
+        "depth": 3,
+        "focus": {
+          "cx": 0.7564102564102564,
+          "cy": 0.8302631578947368
         },
         "focusSpace": "source",
         "mode": "auto"
       },
       {
-        "id": "zoom-6",
-        "startMs": 21784,
-        "endMs": 29280,
+        "id": "zoom-7",
+        "startMs": 18332,
+        "endMs": 20345,
         "depth": 3,
         "focus": {
-          "cx": 0.87578125,
-          "cy": 0.04
+          "cx": 0.7025641025641025,
+          "cy": 0.9361842105263158
         },
         "focusSpace": "source",
         "mode": "auto"

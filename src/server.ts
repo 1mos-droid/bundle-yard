@@ -3,6 +3,7 @@ import * as accounts from "./accounts.ts";
 import * as catalogue from "./catalogue.ts";
 import { BASE_URL, MYZTA_API_KEY, PAYSTACK_SECRET_KEY, PORT, TRUST_PROXY } from "./config.ts";
 import { all, db, get, getSetting, run, setSetting, type User } from "./db.ts";
+import { chooseToday } from "./days.ts";
 import type { Html } from "./html.ts";
 import { DAY, MINUTE, now, randomCode, toPesewas, UserError } from "./lib.ts";
 import * as myzta from "./myzta.ts";
@@ -272,6 +273,10 @@ export const server = Bun.serve({
       const enabled = new Set(ctx.form.getAll("network").map(Number));
       db.transaction(() => { for (const n of catalogue.networks()) run("UPDATE networks SET enabled = ? WHERE id = ?", Number(enabled.has(n.id)), n.id); })();
       return flash(ctx, "ok", "Networks saved.", "/admin/settings");
+    }, "admin") },
+    "/admin/settings/look": { POST: handle((ctx) => {
+      chooseToday(text(ctx, "look"));
+      return flash(ctx, "ok", "Look saved.", "/admin/settings");
     }, "admin") },
     "/admin/settings/webhook": { POST: handle(async (ctx) => {
       if (!secure) throw new UserError("Updates need a public https address. Set BASE_URL once the site is online.");

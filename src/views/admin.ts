@@ -1,8 +1,9 @@
 import { markups, PAYMENT_FEE_BPS } from "../catalogue.ts";
 import { SITE_NAME } from "../config.ts";
 import type { Network, Order, User, Withdrawal } from "../db.ts";
+import { chosenToday, LOOKS, lookOn, upcoming } from "../days.ts";
 import { html } from "../html.ts";
-import { ghs, volume } from "../lib.ts";
+import { ghs, now, volume } from "../lib.ts";
 import { passwordForm, withdrawalBadge } from "./seller.ts";
 import { appPage, attr, badge, chart, confirm, type Context, dateTime, type Day, empty, icon, initials, listTools, net, niceNetwork, nicePhone, noMatches, notice, orderRow } from "./ui.ts";
 
@@ -50,7 +51,8 @@ export const adminSellers = (ctx: Context, list: (User & { balance: number; sold
       ${confirm({ url: `/admin/sellers/${s.id}/password`, button: "Reset password", title: "Set a new password?", text: "They're logged out everywhere, and you'll see a new password to pass on.", icon: "lock" })}</div></li>`)}</ul>${noMatches}`}</section>`);
 
 export function adminSettings(ctx: Context, d: { networks: Network[]; syncedAt: number | null; webhook: boolean }) {
-  const { retail, seller } = markups();
+  const { retail, seller } = markups(), scheduled = lookOn(now());
+  const longDate = (ms: number) => new Date(ms).toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" });
   const slider = (label: string, name: string, bps: number, hint: string) => html`<div class="markup-field"><label class="slider"><span>${label} <output>${bps / 100}%</output></span>
     <input type="range" min="0" max="50" step="0.5" ${attr(bps / 100)} data-pair="${name}" aria-label="${label}"></label><div class="control"><input name="${name}" inputmode="decimal" required aria-label="${label}, exact percentage" ${attr(bps / 100)}><span class="unit">%</span></div><small>${hint}</small></div>`;
   return appPage(ctx, "/admin/settings", "Settings", html`<div class="bento">
@@ -60,6 +62,13 @@ export function adminSettings(ctx: Context, d: { networks: Network[]; syncedAt: 
   <form method="post" action="/admin/settings/networks" class="card"><h2>Networks on sale</h2><p>${d.syncedAt ? `Bundles updated ${dateTime(d.syncedAt)}.` : "Bundles haven't loaded from Myztadata yet."}</p>
     <div class="switches">${d.networks.map((n) => html`<label class="switch"><input type="checkbox" name="network" value="${n.id}" ${n.enabled ? html`checked` : null}><span></span><div><b>${niceNetwork(n.name)}</b><small>${n.description}${!n.active && ", paused by Myztadata"}</small></div></label>`)}</div>
     <button class="button primary" data-busy>Save networks</button></form>
+  <form method="post" action="/admin/settings/look" class="card"><h2>Today's look</h2>
+    <p>The shop is plain on ordinary days and dresses up on public holidays. Choose a look yourself when the government moves a holiday, or when the moon moves Eid.</p>
+    <div class="field"><label for="look">Today</label><div class="control"><select id="look" name="look">${[
+      ["", `Follow the calendar (${scheduled ? LOOKS[scheduled][0] : "plain"})`], ["plain", "Plain"], ...Object.entries(LOOKS).map(([id, [name]]) => [id, name])].map(([id, name]) =>
+      html`<option value="${id}" ${id === (chosenToday() ?? "") && html`selected`}>${name}</option>`)}</select>${icon("chevron-down")}</div><small>Your choice ends at midnight.</small></div>
+    <p>Next: ${upcoming(3).map(({ id, at }) => `${LOOKS[id][0]}, ${longDate(at)}`).join(". ")}.</p>
+    <button class="button primary" data-busy>Save look</button></form>
   <section class="card"><h2>Live delivery updates</h2><p>${d.webhook ? "Connected. Myztadata tells this site as soon as an order changes." : "Not connected. Orders are checked on a timer until you connect."}</p>
     ${confirm({ url: "/admin/settings/webhook", button: d.webhook ? "Reconnect" : "Connect", title: "Connect live updates?", text: "This replaces any webhook address already saved on your Myztadata account.", icon: "plug" })}</section>
   ${passwordForm("admin")}</div>`);

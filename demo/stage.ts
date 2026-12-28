@@ -3,10 +3,14 @@
 //
 //   bun demo/stage.ts            serve the shop on http://localhost:3000
 //   bun demo/stage.ts --window   and open it in a Chromium window, ready for Showrun
+//   bun demo/stage.ts --phone    the same, as a phone: its size, its sharpness, and a finger for a pointer.
+//                                Once the first order is delivered, it walks through some holidays
+//   ... --day=christmas          dressed for a holiday, whatever today is. src/days.ts has the names
 import { createHmac } from "node:crypto";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { Database } from "bun:sqlite";
 
 const PORT = Number(process.env.PORT || 3000);
 const BASE = `http://localhost:${PORT}`;
@@ -51,6 +55,18 @@ async function delivered(key: string, code: string) {
   const stamp = String(Math.floor(Date.now() / 1000));
   await fetch(`${BASE}/webhooks/myztadata`, { method: "POST", body, headers: {
     "x-myztadata-timestamp": stamp, "x-myztadata-signature": createHmac("sha256", SECRET).update(`${stamp}.${body}`).digest("hex") } });
+  if (show) { setTimeout(parade, 4500, show); show = undefined; }
+}
+
+let show: ((script: string) => void) | undefined;
+/** Puts the open page through a year of holidays, for the end of the phone film. */
+async function parade(run: (script: string) => void) {
+  const shop = new Database(env.DATABASE_PATH), date = new Date().toISOString().slice(0, 10);
+  for (const day of ["newyear", "independence", "easter", "eid", "farmers", "christmas"]) {
+    shop.run("UPDATE settings SET value = ? WHERE key = 'look'", [`${date} ${day}`]);
+    run("location.assign('/?network=1')");
+    await Bun.sleep(1900);
+  }
 }
 
 const env = {
@@ -90,6 +106,8 @@ db.transaction(() => {
 const owner = get<import("../src/db.ts").User>("SELECT * FROM users WHERE id = ?", seller)!;
 for (const amount of [2000, 1500]) accounts.requestWithdrawal(owner, { amount, network: "MTN MoMo", number: owner.phone, name: owner.name });
 accounts.resolveWithdrawal(1, "paid");
+// The films must look the same whenever they're made, so without --day it's an ordinary day.
+(await import("../src/days.ts")).chooseToday(process.argv.find((a) => a.startsWith("--day="))?.slice(6) ?? "plain");
 db.close();
 
 const server = Bun.spawn(["bun", join(import.meta.dir, "../src/server.ts")], { env, stdio: ["ignore", "inherit", "inherit"] });
@@ -103,12 +121,42 @@ while (!(await fetch(BASE).then((r) => r.ok, () => false))) await Bun.sleep(100)
 console.log(`Sample shop at ${BASE}
 Seller: ama@example.com, admin: admin@example.com. The password is demo-password for both.`);
 
-if (process.argv.includes("--window")) {
+const PHONE = { width: 390, height: 760, scale: 2 };
+const phone = process.argv.includes("--phone");
+if (phone || process.argv.includes("--window")) {
   const chromium = process.env.CHROMIUM || ["google-chrome", "chromium", "chromium-browser"].map((name) => Bun.which(name)).find(Boolean);
   if (!chromium) throw new Error("No Chromium found. Set CHROMIUM to its path.");
   // Without this, Chromium offers to save the password in the middle of the demo.
-  mkdirSync(join(folder, "chromium/Default"), { recursive: true });
-  writeFileSync(join(folder, "chromium/Default/Preferences"), JSON.stringify({ credentials_enable_service: false, profile: { password_manager_enabled: false } }));
-  children.push(Bun.spawn([chromium, `--app=${BASE}`, `--user-data-dir=${join(folder, "chromium")}`, "--no-first-run", "--disable-features=Translate",
-    "--password-store=basic", "--test-type", "--disable-infobars", "--disable-background-networking", "--disable-component-update", "--hide-scrollbars", "--window-size=1280,800", ...(process.getuid?.() === 0 ? ["--no-sandbox"] : [])], { stdio: ["ignore", "ignore", "ignore"] }));
+  const profile = join(folder, "chromium");
+  mkdirSync(join(profile, "Default"), { recursive: true });
+  writeFileSync(join(profile, "Default/Preferences"), JSON.stringify({ credentials_enable_service: false, profile: { password_manager_enabled: false } }));
+  // The phone starts on an empty page, so that the shop's first look is already a phone's.
+  children.push(Bun.spawn([chromium, `--app=${phone ? "data:text/html,<title>Bundle Yard</title>" : BASE}`, `--user-data-dir=${profile}`, "--no-first-run", "--disable-features=Translate",
+    "--password-store=basic", "--test-type", "--disable-infobars", "--disable-background-networking", "--disable-component-update", "--hide-scrollbars",
+    ...(phone ? [`--window-size=${PHONE.width},${PHONE.height}`, `--force-device-scale-factor=${PHONE.scale}`, "--remote-debugging-port=0"] : ["--window-size=1280,800"]),
+    ...(process.getuid?.() === 0 ? ["--no-sandbox"] : [])], { stdio: ["ignore", "ignore", "ignore"] }));
+  if (phone) await becomePhone(profile);
+}
+
+/** Asks Chromium, over its own debugging port, to show a phone's page and turn the mouse into a finger. */
+async function becomePhone(profile: string) {
+  const portFile = Bun.file(join(profile, "DevToolsActivePort"));
+  let page: { type: string; webSocketDebuggerUrl: string } | undefined;
+  while (!page) {
+    await Bun.sleep(50);
+    const port = (await portFile.text().catch(() => "")).split("\n")[0];
+    if (port) page = (await fetch(`http://127.0.0.1:${port}/json/list`).then((r) => r.json(), () => [])).find((t: any) => t.type === "page");
+  }
+  // The page is a phone for as long as this stays open.
+  const socket = new WebSocket(page.webSocketDebuggerUrl);
+  await new Promise((done, fail) => { socket.onopen = done; socket.onerror = fail; });
+  const steps: [string, object][] = [
+    ["Emulation.setDeviceMetricsOverride", { width: PHONE.width, height: PHONE.height, deviceScaleFactor: PHONE.scale, mobile: true }],
+    ["Emulation.setTouchEmulationEnabled", { enabled: true }],
+    ["Emulation.setEmitTouchEventsForMouse", { enabled: true, configuration: "mobile" }],
+    ["Page.navigate", { url: BASE }]];
+  let id = 0;
+  const send = (method: string, params: object) => socket.send(JSON.stringify({ id: ++id, method, params }));
+  for (const [method, params] of steps) send(method, params);
+  show = (expression) => send("Runtime.evaluate", { expression });
 }
